@@ -1,6 +1,14 @@
 {
   "id": "umami",
   "title": "Umami",
+  "web": {
+    "categories": [
+      "Marketing"
+    ]
+  },
+  "categories": [
+    "Marketing"
+  ],
   "agentUrl": "https://weppa.ai/d/umami",
   "agentPath": "generated/agent/umami.md",
   "agentPrompt": "Despliega Umami con Weppa: https://weppa.ai/d/umami",
@@ -21,7 +29,7 @@
       }
     }
   },
-  "recommendedEngine": null,
+  "recommendedEngine": "lite",
   "manifest": {
     "name": "weppa.solo-umami",
     "version": "1.0.0",
@@ -53,6 +61,7 @@
       "id": "probar",
       "who": "owner",
       "action": "test",
+      "text": "Abrir la app y hacer una prueba corta",
       "target": "app"
     }
   ],

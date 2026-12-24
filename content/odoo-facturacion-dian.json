@@ -1,0 +1,27 @@
+{
+  "slug": "probar-factura-electronica-dian-odoo-community",
+  "title": "Probar la factura electrónica DIAN en Odoo Community",
+  "description": "Odoo 20 Community para probar la facturación electrónica de Colombia con tus módulos DIAN. Es un entorno de prueba con estado simulado.",
+  "body": [
+    "Monta un Odoo 20 Community e instala tus módulos DIAN para probar la facturación electrónica.",
+    "La prueba que trae el paquete termina con una factura de demostración en estado «Aceptado (simulado)» y su PDF. No es una habilitación ante la DIAN."
+  ],
+  "useCases": [
+    "Tu empresa es colombiana y usa Odoo Community.",
+    "Quieres probar tus módulos DIAN antes de tocar tu Odoo en uso."
+  ],
+  "faq": [
+    {
+      "question": "¿Incluye los módulos DIAN?",
+      "answer": "No. Aportas tu repositorio, el commit y la carpeta de tus módulos. El paquete incluye la lista de módulos."
+    },
+    {
+      "question": "¿Sirve para facturar de verdad?",
+      "answer": "No. El resultado de la prueba es simulado."
+    },
+    {
+      "question": "¿Usa Odoo Enterprise?",
+      "answer": "No. Usa Odoo 20 Community."
+    }
+  ]
+}

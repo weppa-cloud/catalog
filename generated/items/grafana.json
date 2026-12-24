@@ -1,6 +1,14 @@
 {
   "id": "grafana",
   "title": "Grafana",
+  "web": {
+    "categories": [
+      "Datos"
+    ]
+  },
+  "categories": [
+    "Datos"
+  ],
   "agentUrl": "https://weppa.ai/d/grafana",
   "agentPath": "generated/agent/grafana.md",
   "agentPrompt": "Despliega Grafana con Weppa: https://weppa.ai/d/grafana",
@@ -21,7 +29,7 @@
       }
     }
   },
-  "recommendedEngine": null,
+  "recommendedEngine": "lite",
   "manifest": {
     "name": "weppa.solo-grafana",
     "version": "1.0.0",
@@ -53,6 +61,7 @@
       "id": "probar",
       "who": "owner",
       "action": "test",
+      "text": "Abrir la app y hacer una prueba corta",
       "target": "app"
     }
   ],

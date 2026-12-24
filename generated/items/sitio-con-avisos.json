@@ -1,6 +1,65 @@
 {
   "id": "sitio-con-avisos",
   "title": "Una página que te avisa cuando te escriben",
+  "seo": {
+    "slug": "pagina-con-formulario-y-aviso-por-correo",
+    "title": "Página con formulario que te avisa por correo",
+    "description": "Publica una página con formulario y recibe un correo cada vez que alguien te escribe. Tu agente la crea en tu cuenta de Weppa.",
+    "body": [
+      "Tu agente crea la página, tú la confirmas y queda publicada con un formulario. Cada envío llega a tu correo.",
+      "Si ya tienes un dominio, puedes conectarlo."
+    ],
+    "useCases": [
+      "Necesitas una página para tu negocio o servicio.",
+      "Quieres enterarte de cada contacto sin revisar un panel."
+    ],
+    "faq": [
+      {
+        "question": "¿Necesito un dominio propio?",
+        "answer": "No. Si ya tienes uno, lo puedes conectar."
+      },
+      {
+        "question": "¿Cómo compruebo que funciona?",
+        "answer": "Abre la página, envía el formulario y revisa que te llegue el correo."
+      },
+      {
+        "question": "¿Qué usa el formulario?",
+        "answer": "Usa Weppa Sites en el nodo Front del proyecto."
+      }
+    ]
+  },
+  "web": {
+    "profiles": [
+      "creador",
+      "consultor"
+    ],
+    "goals": [
+      "pagina",
+      "atender"
+    ],
+    "order": 2,
+    "nodes": {
+      "sitio": {
+        "name": "Weppa Site",
+        "description": "Tu página, hecha con tu agente"
+      },
+      "avisos": {
+        "name": "Aviso por correo",
+        "description": "Te escribe con cada contacto"
+      }
+    },
+    "asks": [
+      "Tu dominio, si ya tienes uno",
+      "Tu sí para publicar",
+      "Tu sí para recibir un correo por contacto"
+    ],
+    "categories": [
+      "Ventas y clientes"
+    ]
+  },
+  "categories": [
+    "Ventas y clientes"
+  ],
   "agentUrl": "https://weppa.ai/d/sitio-con-avisos",
   "agentPath": "generated/agent/sitio-con-avisos.md",
   "agentPrompt": "Despliega «Una página que te avisa cuando te escriben» con Weppa: https://weppa.ai/d/sitio-con-avisos",
@@ -28,7 +87,7 @@
       }
     }
   },
-  "recommendedEngine": null,
+  "recommendedEngine": "lite",
   "manifest": {
     "name": "weppa.sitio-con-avisos",
     "version": "1.0.0",
@@ -96,12 +155,14 @@
       "id": "disenar",
       "who": "agent",
       "action": "build-site",
+      "text": "Armar la página",
       "target": "sitio"
     },
     {
       "id": "publicar",
       "who": "owner",
       "action": "confirm",
+      "text": "Publicar el sitio",
       "target": "sitio",
       "dependsOn": [
         "disenar"
@@ -111,12 +172,14 @@
       "id": "conectar",
       "who": "agent",
       "action": "connect-domain",
+      "text": "Conectar el dominio",
       "target": "dominio-routes-sitio"
     },
     {
       "id": "encender",
       "who": "owner",
       "action": "confirm",
+      "text": "Recibir un correo por cada contacto",
       "target": "avisos",
       "dependsOn": [
         "publicar"
@@ -126,6 +189,7 @@
       "id": "activar",
       "who": "agent",
       "action": "connect-automations",
+      "text": "Activar las automatizaciones",
       "target": "sitio-notifies-avisos",
       "dependsOn": [
         "encender"

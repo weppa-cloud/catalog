@@ -1,6 +1,14 @@
 {
   "id": "evolution-api",
   "title": "Evolution API",
+  "web": {
+    "categories": [
+      "Atención y chat"
+    ]
+  },
+  "categories": [
+    "Atención y chat"
+  ],
   "agentUrl": "https://weppa.ai/d/evolution-api",
   "agentPath": "generated/agent/evolution-api.md",
   "agentPrompt": "Despliega Evolution API con Weppa: https://weppa.ai/d/evolution-api",
@@ -21,7 +29,7 @@
       }
     }
   },
-  "recommendedEngine": null,
+  "recommendedEngine": "lite",
   "manifest": {
     "name": "weppa.solo-evolution-api",
     "version": "1.0.0",
@@ -53,6 +61,7 @@
       "id": "probar",
       "who": "owner",
       "action": "test",
+      "text": "Abrir la app y hacer una prueba corta",
       "target": "app"
     }
   ],

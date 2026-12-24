@@ -1,6 +1,14 @@
 {
   "id": "postiz",
   "title": "Postiz",
+  "web": {
+    "categories": [
+      "Marketing"
+    ]
+  },
+  "categories": [
+    "Marketing"
+  ],
   "agentUrl": "https://weppa.ai/d/postiz",
   "agentPath": "generated/agent/postiz.md",
   "agentPrompt": "Despliega Postiz con Weppa: https://weppa.ai/d/postiz",
@@ -21,7 +29,7 @@
       }
     }
   },
-  "recommendedEngine": null,
+  "recommendedEngine": "pro",
   "manifest": {
     "name": "weppa.solo-postiz",
     "version": "1.0.0",
@@ -53,6 +61,7 @@
       "id": "probar",
       "who": "owner",
       "action": "test",
+      "text": "Abrir la app y hacer una prueba corta",
       "target": "app"
     }
   ],

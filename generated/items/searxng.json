@@ -1,6 +1,14 @@
 {
   "id": "searxng",
   "title": "SearXNG",
+  "web": {
+    "categories": [
+      "Desarrollo y operación"
+    ]
+  },
+  "categories": [
+    "Desarrollo y operación"
+  ],
   "agentUrl": "https://weppa.ai/d/searxng",
   "agentPath": "generated/agent/searxng.md",
   "agentPrompt": "Despliega SearXNG con Weppa: https://weppa.ai/d/searxng",
@@ -21,7 +29,7 @@
       }
     }
   },
-  "recommendedEngine": null,
+  "recommendedEngine": "lite",
   "manifest": {
     "name": "weppa.solo-searxng",
     "version": "1.0.0",
@@ -53,6 +61,7 @@
       "id": "probar",
       "who": "owner",
       "action": "test",
+      "text": "Abrir la app y hacer una prueba corta",
       "target": "app"
     }
   ],

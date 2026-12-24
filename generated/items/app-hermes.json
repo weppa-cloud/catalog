@@ -1,6 +1,14 @@
 {
   "id": "app-hermes",
   "title": "Hermes",
+  "web": {
+    "categories": [
+      "IA y agentes"
+    ]
+  },
+  "categories": [
+    "IA y agentes"
+  ],
   "agentUrl": "https://weppa.ai/d/app-hermes",
   "agentPath": "generated/agent/app-hermes.md",
   "agentPrompt": "Despliega Hermes con Weppa: https://weppa.ai/d/app-hermes",
@@ -21,7 +29,7 @@
       }
     }
   },
-  "recommendedEngine": null,
+  "recommendedEngine": "pro",
   "manifest": {
     "name": "weppa.solo-hermes",
     "version": "1.0.0",
@@ -53,6 +61,7 @@
       "id": "probar",
       "who": "owner",
       "action": "test",
+      "text": "Abrir la app y hacer una prueba corta",
       "target": "app"
     }
   ],

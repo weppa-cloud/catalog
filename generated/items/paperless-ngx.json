@@ -1,6 +1,14 @@
 {
   "id": "paperless-ngx",
   "title": "Paperless-ngx",
+  "web": {
+    "categories": [
+      "Trabajo y documentos"
+    ]
+  },
+  "categories": [
+    "Trabajo y documentos"
+  ],
   "agentUrl": "https://weppa.ai/d/paperless-ngx",
   "agentPath": "generated/agent/paperless-ngx.md",
   "agentPrompt": "Despliega Paperless-ngx con Weppa: https://weppa.ai/d/paperless-ngx",
@@ -21,7 +29,7 @@
       }
     }
   },
-  "recommendedEngine": null,
+  "recommendedEngine": "pro",
   "manifest": {
     "name": "weppa.solo-paperless-ngx",
     "version": "1.0.0",
@@ -53,6 +61,7 @@
       "id": "probar",
       "who": "owner",
       "action": "test",
+      "text": "Abrir la app y hacer una prueba corta",
       "target": "app"
     }
   ],

@@ -1,6 +1,36 @@
 {
   "id": "m5-agente-postgres-colas",
   "title": "Una API que trabaja en segundo plano",
+  "web": {
+    "profiles": [
+      "tecnico"
+    ],
+    "goals": [
+      "app"
+    ],
+    "order": 8,
+    "nodes": {
+      "base": {
+        "name": "PostgreSQL",
+        "description": "La fila de trabajos y tus datos"
+      },
+      "api": {
+        "name": "Tu API",
+        "description": "Recibe los trabajos y los hace"
+      }
+    },
+    "asks": [
+      "Tu correo de Weppa",
+      "La clave de tu base y una clave de arranque que inventas tú",
+      "Registrarte de primero"
+    ],
+    "categories": [
+      "IA y agentes"
+    ]
+  },
+  "categories": [
+    "IA y agentes"
+  ],
   "agentUrl": "https://weppa.ai/d/m5-agente-postgres-colas",
   "agentPath": "generated/agent/m5-agente-postgres-colas.md",
   "agentPrompt": "Despliega «Una API que trabaja en segundo plano» con Weppa: https://weppa.ai/d/m5-agente-postgres-colas",
@@ -28,7 +58,7 @@
       }
     }
   },
-  "recommendedEngine": null,
+  "recommendedEngine": "lite",
   "manifest": {
     "name": "weppa.backend-agentes",
     "version": "1.1.2",
@@ -152,12 +182,14 @@
       "id": "pegar-clave-base",
       "who": "owner",
       "action": "paste-secret",
+      "text": "El dueño pega, en UN solo formulario de claves de la app api (no de la base), nombre db-password (guion), con DATABASE_PASSWORD (clave inicial), DATABASE_USER y OWNER_EMAIL (su correo de Weppa) y BOOTSTRAP_TOKEN (24+ caracteres que inventa él; Weppa no lo genera)",
       "target": "usa-clave-base"
     },
     {
       "id": "desplegar",
       "who": "agent",
       "action": "deploy-code",
+      "text": "Desplegar el código",
       "target": "api",
       "dependsOn": [
         "pegar-clave-base"
@@ -167,6 +199,7 @@
       "id": "handoff",
       "who": "owner",
       "action": "manual",
+      "text": "Son 2 apps. Regístrate ya con tu correo y tu token de arranque: solo tú invitas, y cada invitación lleva un token de un solo uso. Para publicar un cambio, pide a tu agente que lo despliegue; hacer push no publica solo",
       "target": "api",
       "dependsOn": [
         "desplegar"

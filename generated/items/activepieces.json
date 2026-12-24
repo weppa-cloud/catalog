@@ -1,6 +1,14 @@
 {
   "id": "activepieces",
   "title": "Activepieces",
+  "web": {
+    "categories": [
+      "Automatización"
+    ]
+  },
+  "categories": [
+    "Automatización"
+  ],
   "agentUrl": "https://weppa.ai/d/activepieces",
   "agentPath": "generated/agent/activepieces.md",
   "agentPrompt": "Despliega Activepieces con Weppa: https://weppa.ai/d/activepieces",
@@ -21,7 +29,7 @@
       }
     }
   },
-  "recommendedEngine": null,
+  "recommendedEngine": "pro",
   "manifest": {
     "name": "weppa.solo-activepieces",
     "version": "1.0.0",
@@ -53,6 +61,7 @@
       "id": "probar",
       "who": "owner",
       "action": "test",
+      "text": "Abrir la app y hacer una prueba corta",
       "target": "app"
     }
   ],

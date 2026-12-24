@@ -1,6 +1,67 @@
 {
   "id": "n8n-atencion",
   "title": "Atiende tus chats con n8n detrás",
+  "seo": {
+    "slug": "chatwoot-n8n-respuestas-con-ia",
+    "title": "Chatwoot con n8n: respuestas con IA en tu bandeja",
+    "description": "Chatwoot y un flujo de n8n que responde con IA y etiqueta mensajes. Un punto de partida que tu agente monta en tu cuenta de Weppa.",
+    "body": [
+      "Este proyecto une una bandeja de Chatwoot con un flujo de ejemplo en n8n. El flujo recibe cada mensaje, responde con IA y lo etiqueta.",
+      "Sirve como base: puedes cambiar el flujo en n8n según tu forma de atender."
+    ],
+    "useCases": [
+      "Quieres probar respuestas con IA en tu bandeja de atención.",
+      "Ya piensas en usar n8n y quieres un flujo conectado para empezar.",
+      "Quieres que los mensajes lleguen etiquetados."
+    ],
+    "faq": [
+      {
+        "question": "¿Qué necesito tener?",
+        "answer": "Una clave de OpenAI y un token de Chatwoot, que creas durante el montaje."
+      },
+      {
+        "question": "¿Puedo cambiar lo que responde?",
+        "answer": "Sí. El flujo vive en tu n8n y puedes editarlo."
+      },
+      {
+        "question": "¿Incluye la conexión con WhatsApp?",
+        "answer": "No. Para eso está el asistente de WhatsApp para tomar pedidos."
+      }
+    ]
+  },
+  "web": {
+    "profiles": [
+      "consultor"
+    ],
+    "goals": [
+      "atender"
+    ],
+    "order": 3,
+    "nodes": {
+      "bandeja": {
+        "name": "Chatwoot",
+        "description": "Todos tus chats en una bandeja"
+      },
+      "flujos": {
+        "name": "n8n",
+        "description": "El flujo que responde"
+      }
+    },
+    "externals": {
+      "openai": "OpenAI"
+    },
+    "asks": [
+      "Crear tu cuenta en Chatwoot y copiar su clave",
+      "Una clave de OpenAI",
+      "Revisar el flujo y encenderlo"
+    ],
+    "categories": [
+      "Atención y chat"
+    ]
+  },
+  "categories": [
+    "Atención y chat"
+  ],
   "agentUrl": "https://weppa.ai/d/n8n-atencion",
   "agentPath": "generated/agent/n8n-atencion.md",
   "agentPrompt": "Despliega «Atiende tus chats con n8n detrás» con Weppa: https://weppa.ai/d/n8n-atencion",
@@ -25,7 +86,7 @@
       }
     }
   },
-  "recommendedEngine": null,
+  "recommendedEngine": "pro",
   "manifest": {
     "name": "weppa.n8n-atencion",
     "version": "1.0.1",
@@ -118,12 +179,14 @@
       "id": "crear-cuenta",
       "who": "owner",
       "action": "manual",
+      "text": "Entrar a Chatwoot y crear tu cuenta",
       "target": "bandeja"
     },
     {
       "id": "cred-chatwoot",
       "who": "owner",
       "action": "create-credential",
+      "text": "Credencial de cabecera llamada chatwoot",
       "target": "flujos-uses-secret-chatwoot-token",
       "dependsOn": [
         "crear-cuenta"
@@ -133,24 +196,28 @@
       "id": "cred-openai",
       "who": "owner",
       "action": "create-credential",
+      "text": "Credencial de cabecera llamada openai",
       "target": "flujos-uses-secret-openai-key"
     },
     {
       "id": "bandeja-prueba",
       "who": "agent",
       "action": "connect-inbox",
+      "text": "Conectar la bandeja",
       "target": "bandeja"
     },
     {
       "id": "webhook",
       "who": "agent",
       "action": "create-webhook",
+      "text": "Crear el aviso automático (webhook)",
       "target": "bandeja-notifies-flujos"
     },
     {
       "id": "encender",
       "who": "owner",
       "action": "enable",
+      "text": "Revisar destinos de red y activar el flujo",
       "target": "flujos",
       "dependsOn": [
         "cred-chatwoot",

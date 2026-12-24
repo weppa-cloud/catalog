@@ -32,6 +32,8 @@ function inventory(path, relative = '') {
 const visualsPath = 'assets/visuals.json';
 const visuals = JSON.parse(readFileSync(join(root, visualsPath), 'utf8'));
 
+// Cómo se lee cada acción de un paso; el sitio y el visor muestran este texto.
+const stepText = JSON.parse(readFileSync(join(root, 'assets/steps.json'), 'utf8'));
 for (const [id, icon] of Object.entries(visuals.icons)) {
   const paths = [`assets/icons/${id}.svg`, `assets/icons/${id}.png`];
   if (!paths.includes(icon.path) || hash(readFileSync(join(root, icon.path))) !== icon.sha256) {
@@ -67,9 +69,36 @@ const projectCards = JSON.parse(readFileSync(join(root, 'project-cards.json'), '
 if (JSON.stringify(Object.keys(projectCards).sort()) !== JSON.stringify(results.map(({id}) => id).sort())) {
   throw new Error('Cada paquete de projects/ debe tener su ficha editorial');
 }
+// Contenido editorial y SEO (content/<id>.json). Opcional; las reglas están en CONTRIBUTING.md.
+const contentDir = join(root, 'content');
+const content = Object.fromEntries(readdirSync(contentDir).map((name) => {
+  if (!name.endsWith('.json')) throw new Error(`Contenido no reconocido: ${name}`);
+  return [name.slice(0, -5), JSON.parse(readFileSync(join(contentDir, name), 'utf8'))];
+}));
+const slugs = new Set();
+const titles = new Set();
+const text = (value) => typeof value === 'string' && value.trim() !== '';
+for (const [id, {slug, title, description, body, useCases, faq, ...extra}] of Object.entries(content)) {
+  const fail = (reason) => { throw new Error(`content/${id}.json: ${reason}`); };
+  if (Object.keys(extra).length) fail(`campos desconocidos: ${Object.keys(extra)}`);
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug ?? '') || slugs.has(slug)) fail('slug inválido o repetido');
+  if (!text(title) || title.length < 20 || title.length > 60 || titles.has(title)) fail('title: 20 a 60 caracteres, sin repetir');
+  if (!text(description) || description.length < 70 || description.length > 160) fail('description: 70 a 160 caracteres');
+  if (!body?.length || !body.every(text)) fail('body: al menos un párrafo');
+  if (!(useCases?.length >= 2) || !useCases.every(text)) fail('useCases: al menos dos');
+  if (!(faq?.length >= 3) || !faq.every(({question, answer}) => text(question) && text(answer))) fail('faq: al menos tres preguntas con respuesta');
+  slugs.add(slug);
+  titles.add(title);
+}
+
+// Presentación en la web (assets/web.json): perfiles, filtros, orden, categoría y nombres de las piezas.
+const web = JSON.parse(readFileSync(join(root, 'assets/web.json'), 'utf8'));
+
 const names = new Set();
+const SIZES = ['cero', 'lite', 'pro', 'max', 'ultra'];
 function detail({id, nivel, path, manifest, files, title, knownIssue, requirements, certification, origin = 'project-manifest'}) {
   const {apiVersion, metadata, spec} = manifest;
+  const card = id;
   if (names.has(metadata.name)) throw new Error(`Nombre de manifiesto repetido: ${metadata.name}`);
   names.add(metadata.name);
   const sha256 = hash(JSON.stringify({files, pieces}));
@@ -84,6 +113,13 @@ function detail({id, nivel, path, manifest, files, title, knownIssue, requiremen
   return {
     id,
     title,
+    ...(content[id] && {seo: content[id]}),
+    ...(web[id] && {web: web[id]}),
+    categories: (() => {
+      const list = web[id]?.categories ?? [];
+      if (list.length > 1) throw new Error(`Una sola categoría por ficha: ${id}`);
+      return list;
+    })(),
     ...agentReference(id, origin === 'project-manifest' ? `«${title}»` : title),
     ...(knownIssue && {knownIssue}),
     ...(requirements && {requirements}),
@@ -97,7 +133,10 @@ function detail({id, nivel, path, manifest, files, title, knownIssue, requiremen
     minimumManifestLevel: nivel,
     certification: certification ? {...certification, evidencePath} : null,
     visuals: visuals.cards[id] ?? null,
-    recommendedEngine: null,
+    // El mayor tamaño mínimo de sus apps; si ninguna lo declara, null.
+    recommendedEngine: Object.values(spec.apps ?? {})
+      .map((app) => app.size?.min ?? piecesData.items.find((piece) => piece.id === (app.recipe ?? app.template))?.minSize)
+      .reduce((top, size) => SIZES.indexOf(size) > SIZES.indexOf(top) ? size : top, null),
     manifest: {
       name: metadata.name, version: metadata.version, apiVersion,
       formatVersion: VERSION, path, sha256, files,
@@ -108,8 +147,16 @@ function detail({id, nivel, path, manifest, files, title, knownIssue, requiremen
     automations: Object.keys(spec.automations ?? {}),
     externals: spec.externals ?? {},
     links: spec.links ?? [],
-    steps: (spec.steps ?? []).map(({id, who, do: action, target, dependsOn}) => ({id, who, action, target, dependsOn})),
-    checks: spec.checks ?? [],
+    steps: (spec.steps ?? []).flatMap(({id: stepId, who, do: action, text, target, dependsOn}) => {
+      if (!stepText[action]) throw new Error(`Paso sin texto en assets/steps.json: ${action}`);
+      // web.json puede reescribir un paso o quitarlo (null) sin tocar el paquete publicado.
+      const override = web[card]?.steps?.[stepId];
+      if (override === null) return [];
+      // Los pasos del dueño se leen como los escribió el manifiesto; los demás, con la frase de su acción.
+      const own = override ?? (who === 'owner' ? text : undefined);
+      return [{id: stepId, who, action, text: own ?? stepText[action], target, dependsOn}];
+    }),
+    checks: (spec.checks ?? []).map((check) => ({...check, expect: web[card]?.checks?.[check.id] ?? check.expect})),
   };
 }
 
@@ -134,12 +181,20 @@ const details = [
     files: [{path: 'project.yaml', bytes: Buffer.byteLength(app.bytes), sha256: hash(app.bytes)}],
   })),
 ];
+for (const [id, {nodes = {}}] of Object.entries(web)) {
+  const item = details.find((one) => one.id === id);
+  if (!item && !JSON.parse(readFileSync(join(root, 'candidates.json'), 'utf8')).some((one) => one.id === id)) throw new Error(`assets/web.json: no existe ${id}`);
+  const unknown = Object.keys(nodes).filter((node) => !item?.visuals?.nodes?.[node]);
+  if (unknown.length) throw new Error(`assets/web.json: ${id} no tiene las piezas ${unknown}`);
+}
+const orphan = Object.keys(content).filter((id) => !details.some((item) => item.id === id));
+if (orphan.length) throw new Error(`Contenido sin ficha: ${orphan.join(', ')}`);
 
-const index = details.map(({id, title, kind, outcome, useWhen, origin, manifestValidation, verification, verificationLabel, knownIssue, certification, agentUrl, agentPath, agentPrompt}) => ({
-  id, title, kind, outcome, useWhen, origin, manifestValidation, verification, verificationLabel, knownIssue, ...(certification && {certification}), agentUrl, agentPath, agentPrompt, detail: `items/${id}.json`,
+const index = details.map(({id, title, kind, outcome, useWhen, origin, manifestValidation, verification, verificationLabel, knownIssue, certification, agentUrl, agentPath, agentPrompt, categories}) => ({
+  id, title, kind, outcome, useWhen, origin, manifestValidation, verification, verificationLabel, knownIssue, ...(certification && {certification}), agentUrl, agentPath, agentPrompt, categories, detail: `items/${id}.json`,
 }));
 const candidates = JSON.parse(readFileSync(join(root, 'candidates.json'), 'utf8'))
-  .map((candidate) => ({...candidate, visuals: visuals.cards[candidate.id] ?? null}));
+  .map((candidate) => ({...candidate, categories: web[candidate.id]?.categories ?? [], visuals: visuals.cards[candidate.id] ?? null}));
 const publishedIds = new Set(index.map(({id}) => id));
 if (publishedIds.size !== index.length) throw new Error('ID de ficha repetido');
 for (const candidate of candidates) {

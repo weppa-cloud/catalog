@@ -1,6 +1,14 @@
 {
   "id": "app-n8n",
   "title": "n8n",
+  "web": {
+    "categories": [
+      "Automatización"
+    ]
+  },
+  "categories": [
+    "Automatización"
+  ],
   "agentUrl": "https://weppa.ai/d/app-n8n",
   "agentPath": "generated/agent/app-n8n.md",
   "agentPrompt": "Despliega n8n con Weppa: https://weppa.ai/d/app-n8n",
@@ -21,7 +29,7 @@
       }
     }
   },
-  "recommendedEngine": null,
+  "recommendedEngine": "lite",
   "manifest": {
     "name": "weppa.solo-n8n",
     "version": "1.0.0",
@@ -53,6 +61,7 @@
       "id": "probar",
       "who": "owner",
       "action": "test",
+      "text": "Abrir la app y hacer una prueba corta",
       "target": "app"
     }
   ],

@@ -1,6 +1,14 @@
 {
   "id": "docmost",
   "title": "Docmost",
+  "web": {
+    "categories": [
+      "Trabajo y documentos"
+    ]
+  },
+  "categories": [
+    "Trabajo y documentos"
+  ],
   "agentUrl": "https://weppa.ai/d/docmost",
   "agentPath": "generated/agent/docmost.md",
   "agentPrompt": "Despliega Docmost con Weppa: https://weppa.ai/d/docmost",
@@ -21,7 +29,7 @@
       }
     }
   },
-  "recommendedEngine": null,
+  "recommendedEngine": "lite",
   "manifest": {
     "name": "weppa.solo-docmost",
     "version": "1.0.0",
@@ -53,6 +61,7 @@
       "id": "probar",
       "who": "owner",
       "action": "test",
+      "text": "Abrir la app y hacer una prueba corta",
       "target": "app"
     }
   ],

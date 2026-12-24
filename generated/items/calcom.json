@@ -1,6 +1,14 @@
 {
   "id": "calcom",
   "title": "Cal.com",
+  "web": {
+    "categories": [
+      "Ventas y clientes"
+    ]
+  },
+  "categories": [
+    "Ventas y clientes"
+  ],
   "agentUrl": "https://weppa.ai/d/calcom",
   "agentPath": "generated/agent/calcom.md",
   "agentPrompt": "Despliega Cal.com con Weppa: https://weppa.ai/d/calcom",
@@ -21,7 +29,7 @@
       }
     }
   },
-  "recommendedEngine": null,
+  "recommendedEngine": "pro",
   "manifest": {
     "name": "weppa.solo-calcom",
     "version": "1.0.0",
@@ -53,6 +61,7 @@
       "id": "probar",
       "who": "owner",
       "action": "test",
+      "text": "Abrir la app y hacer una prueba corta",
       "target": "app"
     }
   ],

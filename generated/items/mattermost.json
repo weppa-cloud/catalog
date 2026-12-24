@@ -1,6 +1,14 @@
 {
   "id": "mattermost",
   "title": "Mattermost",
+  "web": {
+    "categories": [
+      "Atención y chat"
+    ]
+  },
+  "categories": [
+    "Atención y chat"
+  ],
   "agentUrl": "https://weppa.ai/d/mattermost",
   "agentPath": "generated/agent/mattermost.md",
   "agentPrompt": "Despliega Mattermost con Weppa: https://weppa.ai/d/mattermost",
@@ -21,7 +29,7 @@
       }
     }
   },
-  "recommendedEngine": null,
+  "recommendedEngine": "lite",
   "manifest": {
     "name": "weppa.solo-mattermost",
     "version": "1.0.0",
@@ -53,6 +61,7 @@
       "id": "probar",
       "who": "owner",
       "action": "test",
+      "text": "Abrir la app y hacer una prueba corta",
       "target": "app"
     }
   ],

@@ -1,6 +1,14 @@
 {
   "id": "vaultwarden",
   "title": "Vaultwarden",
+  "web": {
+    "categories": [
+      "Trabajo y documentos"
+    ]
+  },
+  "categories": [
+    "Trabajo y documentos"
+  ],
   "agentUrl": "https://weppa.ai/d/vaultwarden",
   "agentPath": "generated/agent/vaultwarden.md",
   "agentPrompt": "Despliega Vaultwarden con Weppa: https://weppa.ai/d/vaultwarden",
@@ -21,7 +29,7 @@
       }
     }
   },
-  "recommendedEngine": null,
+  "recommendedEngine": "lite",
   "manifest": {
     "name": "weppa.solo-vaultwarden",
     "version": "1.0.0",
@@ -53,6 +61,7 @@
       "id": "probar",
       "who": "owner",
       "action": "test",
+      "text": "Abrir la app y hacer una prueba corta",
       "target": "app"
     }
   ],

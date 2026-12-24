@@ -1,6 +1,88 @@
 {
   "id": "whatsapp-ia-pedidos",
   "title": "Toma pedidos por WhatsApp con IA",
+  "seo": {
+    "slug": "asistente-whatsapp-pedidos",
+    "title": "Asistente de WhatsApp con IA para tomar pedidos",
+    "description": "Responde por WhatsApp, envía fotos y cotiza desde Odoo, con pase a una persona. Un proyecto que tu agente monta en tu cuenta de Weppa.",
+    "body": [
+      "Este proyecto conecta WhatsApp, Chatwoot y Odoo. El asistente responde con tu catálogo de Odoo y una hoja de preguntas y reglas que tú publicas.",
+      "Cuando un pedido queda confirmado, genera la cotización en PDF y la envía en la conversación. Si hay una queja, la deja para una persona."
+    ],
+    "useCases": [
+      "Recibes pedidos por WhatsApp y no alcanzas a responderlos todos.",
+      "Tu catálogo y tus precios ya están en Odoo, o quieres ponerlos ahí.",
+      "Quieres ver cada conversación en una bandeja y poder tomarla tú."
+    ],
+    "faq": [
+      {
+        "question": "¿Qué necesito tener?",
+        "answer": "Un número de WhatsApp, el nombre de tu negocio, una hoja publicada con preguntas y reglas, el país, la moneda, el impuesto de venta y una clave de OpenAI."
+      },
+      {
+        "question": "¿Es la API oficial de WhatsApp?",
+        "answer": "No. La conexión usa Evolution API, una integración no oficial. WhatsApp puede bloquear el número."
+      },
+      {
+        "question": "¿Puedo responder yo en lugar del asistente?",
+        "answer": "Sí. Con la etiqueta «humano» en la conversación, el asistente deja de responder."
+      },
+      {
+        "question": "¿Dónde escribo las claves?",
+        "answer": "En Weppa. No las pegues en el chat con tu agente."
+      }
+    ]
+  },
+  "web": {
+    "steps": {
+      "handoff": null
+    },
+    "profiles": [
+      "consultor"
+    ],
+    "goals": [
+      "atender",
+      "vender"
+    ],
+    "order": 1,
+    "nodes": {
+      "bandeja": {
+        "name": "Chatwoot",
+        "description": "La bandeja donde tu equipo ve todo"
+      },
+      "whatsapp": {
+        "name": "Evolution API",
+        "description": "Conecta tu número de WhatsApp"
+      },
+      "erp": {
+        "name": "Odoo 20",
+        "description": "Productos, precios y cotizaciones"
+      },
+      "asistente": {
+        "name": "Asistente con IA",
+        "description": "Responde, cotiza y pasa a una persona"
+      }
+    },
+    "externals": {
+      "hojas": "Hoja de Google",
+      "openai": "OpenAI"
+    },
+    "asks": [
+      "Un número de WhatsApp y escanear su código QR",
+      "Una clave de OpenAI",
+      "Crear tu cuenta en Chatwoot y copiar dos claves, la de Chatwoot y la de Odoo",
+      "Tu hoja de preguntas, publicada en Google",
+      "Nombre, país, moneda e impuesto de tu empresa",
+      "La foto de al menos un producto",
+      "Tu sí para empezar a responder, y una prueba desde otro teléfono"
+    ],
+    "categories": [
+      "Ventas y clientes"
+    ]
+  },
+  "categories": [
+    "Ventas y clientes"
+  ],
   "agentUrl": "https://weppa.ai/d/whatsapp-ia-pedidos",
   "agentPath": "generated/agent/whatsapp-ia-pedidos.md",
   "agentPrompt": "Despliega «Toma pedidos por WhatsApp con IA» con Weppa: https://weppa.ai/d/whatsapp-ia-pedidos",
@@ -37,7 +119,7 @@
       }
     }
   },
-  "recommendedEngine": null,
+  "recommendedEngine": "pro",
   "manifest": {
     "name": "weppa.whatsapp-ia-pedidos",
     "version": "1.0.1",
@@ -258,18 +340,21 @@
       "id": "crear-cuenta",
       "who": "owner",
       "action": "manual",
+      "text": "Entrar a Chatwoot con la contraseña inicial y crear la cuenta del negocio",
       "target": "bandeja"
     },
     {
       "id": "pegar-evolution-key",
       "who": "owner",
       "action": "paste-secret",
+      "text": "Pegar una clave en Weppa",
       "target": "whatsapp-uses-key"
     },
     {
       "id": "enlazar",
       "who": "agent",
       "action": "configure-app",
+      "text": "Configurar",
       "target": "whatsapp",
       "dependsOn": [
         "crear-cuenta",
@@ -282,6 +367,7 @@
       "id": "webhook",
       "who": "agent",
       "action": "create-webhook",
+      "text": "Crear el aviso automático (webhook)",
       "target": "bandeja-notifies-whatsapp",
       "dependsOn": [
         "enlazar"
@@ -291,6 +377,7 @@
       "id": "escanear",
       "who": "owner",
       "action": "scan-qr",
+      "text": "Escanear el código QR",
       "target": "whatsapp",
       "dependsOn": [
         "webhook"
@@ -300,6 +387,7 @@
       "id": "etiqueta",
       "who": "agent",
       "action": "configure-app",
+      "text": "Configurar",
       "target": "bandeja",
       "dependsOn": [
         "crear-cuenta"
@@ -309,12 +397,14 @@
       "id": "empresa",
       "who": "agent",
       "action": "configure-app",
+      "text": "Configurar",
       "target": "erp"
     },
     {
       "id": "fotos",
       "who": "owner",
       "action": "manual",
+      "text": "Subir la foto de al menos un producto",
       "target": "erp",
       "dependsOn": [
         "empresa"
@@ -324,6 +414,7 @@
       "id": "pegar-token",
       "who": "owner",
       "action": "paste-secret",
+      "text": "Pegar una clave en Weppa",
       "target": "asistente-uses-chatwoot",
       "dependsOn": [
         "crear-cuenta"
@@ -333,6 +424,7 @@
       "id": "pegar-odoo",
       "who": "owner",
       "action": "paste-secret",
+      "text": "Pegar una clave en Weppa",
       "target": "asistente-uses-odoo",
       "dependsOn": [
         "empresa"
@@ -342,30 +434,35 @@
       "id": "pegar-openai",
       "who": "owner",
       "action": "paste-secret",
+      "text": "Pegar una clave en Weppa",
       "target": "asistente-uses-openai"
     },
     {
       "id": "conectar-bandeja",
       "who": "agent",
       "action": "connect-automations",
+      "text": "Activar las automatizaciones",
       "target": "asistente-calls-bandeja"
     },
     {
       "id": "conectar-erp",
       "who": "agent",
       "action": "connect-automations",
+      "text": "Activar las automatizaciones",
       "target": "asistente-calls-erp"
     },
     {
       "id": "encender",
       "who": "owner",
       "action": "confirm",
+      "text": "Responder a clientes; los mensajes se envían a OpenAI y se crean cotizaciones en Odoo",
       "target": "asistente"
     },
     {
       "id": "activar",
       "who": "agent",
       "action": "connect-automations",
+      "text": "Activar las automatizaciones",
       "target": "bandeja-notifies-asistente",
       "dependsOn": [
         "etiqueta",
@@ -381,20 +478,12 @@
       "id": "probar",
       "who": "owner",
       "action": "test",
+      "text": "Pedir por WhatsApp desde otro teléfono: precio, foto, pedido, PDF y queja",
       "target": "bandeja",
       "dependsOn": [
         "activar",
         "escanear",
         "fotos"
-      ]
-    },
-    {
-      "id": "handoff",
-      "who": "owner",
-      "action": "manual",
-      "target": "erp",
-      "dependsOn": [
-        "probar"
       ]
     }
   ],

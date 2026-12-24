@@ -1,6 +1,14 @@
 {
   "id": "dolibarr",
   "title": "Dolibarr",
+  "web": {
+    "categories": [
+      "Ventas y clientes"
+    ]
+  },
+  "categories": [
+    "Ventas y clientes"
+  ],
   "agentUrl": "https://weppa.ai/d/dolibarr",
   "agentPath": "generated/agent/dolibarr.md",
   "agentPrompt": "Despliega Dolibarr con Weppa: https://weppa.ai/d/dolibarr",
@@ -21,7 +29,7 @@
       }
     }
   },
-  "recommendedEngine": null,
+  "recommendedEngine": "lite",
   "manifest": {
     "name": "weppa.solo-dolibarr",
     "version": "1.0.0",
@@ -53,6 +61,7 @@
       "id": "probar",
       "who": "owner",
       "action": "test",
+      "text": "Abrir la app y hacer una prueba corta",
       "target": "app"
     }
   ],

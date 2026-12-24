@@ -1,6 +1,14 @@
 {
   "id": "app-postgres-17",
   "title": "PostgreSQL",
+  "web": {
+    "categories": [
+      "Datos"
+    ]
+  },
+  "categories": [
+    "Datos"
+  ],
   "agentUrl": "https://weppa.ai/d/app-postgres-17",
   "agentPath": "generated/agent/app-postgres-17.md",
   "agentPrompt": "Despliega PostgreSQL con Weppa: https://weppa.ai/d/app-postgres-17",
@@ -21,7 +29,7 @@
       }
     }
   },
-  "recommendedEngine": null,
+  "recommendedEngine": "lite",
   "manifest": {
     "name": "weppa.solo-postgres-17",
     "version": "1.0.0",
@@ -53,6 +61,7 @@
       "id": "probar",
       "who": "owner",
       "action": "test",
+      "text": "Abrir la app y hacer una prueba corta",
       "target": "app"
     }
   ],

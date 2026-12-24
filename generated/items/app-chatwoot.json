@@ -1,6 +1,14 @@
 {
   "id": "app-chatwoot",
   "title": "Chatwoot",
+  "web": {
+    "categories": [
+      "Atención y chat"
+    ]
+  },
+  "categories": [
+    "Atención y chat"
+  ],
   "agentUrl": "https://weppa.ai/d/app-chatwoot",
   "agentPath": "generated/agent/app-chatwoot.md",
   "agentPrompt": "Despliega Chatwoot con Weppa: https://weppa.ai/d/app-chatwoot",
@@ -21,7 +29,7 @@
       }
     }
   },
-  "recommendedEngine": null,
+  "recommendedEngine": "pro",
   "manifest": {
     "name": "weppa.solo-chatwoot",
     "version": "1.0.0",
@@ -53,6 +61,7 @@
       "id": "probar",
       "who": "owner",
       "action": "test",
+      "text": "Abrir la app y hacer una prueba corta",
       "target": "app"
     }
   ],

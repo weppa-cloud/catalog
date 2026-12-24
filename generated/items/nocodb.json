@@ -1,6 +1,14 @@
 {
   "id": "nocodb",
   "title": "NocoDB",
+  "web": {
+    "categories": [
+      "Datos"
+    ]
+  },
+  "categories": [
+    "Datos"
+  ],
   "agentUrl": "https://weppa.ai/d/nocodb",
   "agentPath": "generated/agent/nocodb.md",
   "agentPrompt": "Despliega NocoDB con Weppa: https://weppa.ai/d/nocodb",
@@ -21,7 +29,7 @@
       }
     }
   },
-  "recommendedEngine": null,
+  "recommendedEngine": "lite",
   "manifest": {
     "name": "weppa.solo-nocodb",
     "version": "1.0.0",
@@ -53,6 +61,7 @@
       "id": "probar",
       "who": "owner",
       "action": "test",
+      "text": "Abrir la app y hacer una prueba corta",
       "target": "app"
     }
   ],

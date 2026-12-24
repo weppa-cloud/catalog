@@ -1,6 +1,14 @@
 {
   "id": "kimai",
   "title": "Kimai",
+  "web": {
+    "categories": [
+      "Facturación y finanzas"
+    ]
+  },
+  "categories": [
+    "Facturación y finanzas"
+  ],
   "agentUrl": "https://weppa.ai/d/kimai",
   "agentPath": "generated/agent/kimai.md",
   "agentPrompt": "Despliega Kimai con Weppa: https://weppa.ai/d/kimai",
@@ -21,7 +29,7 @@
       }
     }
   },
-  "recommendedEngine": null,
+  "recommendedEngine": "lite",
   "manifest": {
     "name": "weppa.solo-kimai",
     "version": "1.0.0",
@@ -53,6 +61,7 @@
       "id": "probar",
       "who": "owner",
       "action": "test",
+      "text": "Abrir la app y hacer una prueba corta",
       "target": "app"
     }
   ],

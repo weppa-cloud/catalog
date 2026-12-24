@@ -1,6 +1,14 @@
 {
   "id": "ollama",
   "title": "Ollama",
+  "web": {
+    "categories": [
+      "IA y agentes"
+    ]
+  },
+  "categories": [
+    "IA y agentes"
+  ],
   "agentUrl": "https://weppa.ai/d/ollama",
   "agentPath": "generated/agent/ollama.md",
   "agentPrompt": "Despliega Ollama con Weppa: https://weppa.ai/d/ollama",
@@ -21,7 +29,7 @@
       }
     }
   },
-  "recommendedEngine": null,
+  "recommendedEngine": "max",
   "manifest": {
     "name": "weppa.solo-ollama",
     "version": "1.0.0",
@@ -53,6 +61,7 @@
       "id": "probar",
       "who": "owner",
       "action": "test",
+      "text": "Abrir la app y hacer una prueba corta",
       "target": "app"
     }
   ],
