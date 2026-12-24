@@ -1,0 +1,31 @@
+apiVersion: 'weppa.co/v1alpha2'
+kind: 'Project'
+metadata:
+  name: 'weppa.solo-ghost'
+  version: '1.0.0'
+  card:
+    outcome: 'Publica tu blog y envía tu boletín a tus suscriptores desde una plataforma hecha para escribir.'
+    use_when: 'Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes'
+spec:
+  apps:
+    app:
+      template: 'ghost'
+      digest: 'sha256:3a052ac4c0a74566700ec30283f7f702b81e65ae179e46ce18cca159c8b98702'
+  links: []
+  steps:
+    - id: 'probar'
+      who: 'owner'
+      target: 'app'
+      do: 'test'
+      text: 'Abrir la app y hacer una prueba corta'
+  checks:
+    - id: 'abre'
+      kind: 'ready'
+      target: 'app'
+      expect: 'La app abre en su dirección'
+    - id: 'usar'
+      kind: 'e2e'
+      target: 'app'
+      expect: 'La prueba del dueño funciona tras reiniciar la app'
+      covers:
+        - 'probar'

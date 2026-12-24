@@ -1,0 +1,67 @@
+{
+  "id": "anythingllm",
+  "title": "AnythingLLM",
+  "agentUrl": "https://weppa.ai/d/anythingllm",
+  "agentPath": "generated/agent/anythingllm.md",
+  "agentPrompt": "Despliega AnythingLLM con Weppa: https://weppa.ai/d/anythingllm",
+  "origin": "community-template",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "kind": "app",
+  "outcome": "Chatea con tus documentos usando IA, conectada al proveedor que elijas con tu propia clave.",
+  "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.solo-anythingllm",
+    "version": "1.0.0",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "generated/manifests/anythingllm/project.yaml",
+    "sha256": "a3a2374b3074af1772ff0a9c96549219f886c4d8a9b76a8df12894eb85cba9bf",
+    "files": [
+      {
+        "path": "project.yaml",
+        "bytes": 869,
+        "sha256": "2c8540ce5a2cc8b5ce99a87e4461fb70e6c00507f1a444472572898f9753ea89"
+      }
+    ]
+  },
+  "inputs": {},
+  "secretNames": [],
+  "apps": [
+    {
+      "id": "app",
+      "template": "anythingllm"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [],
+  "steps": [
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "target": "app"
+    }
+  ],
+  "checks": [
+    {
+      "id": "abre",
+      "kind": "ready",
+      "target": "app",
+      "expect": "La app abre en su dirección"
+    },
+    {
+      "id": "usar",
+      "kind": "e2e",
+      "target": "app",
+      "expect": "La prueba del dueño funciona tras reiniciar la app",
+      "covers": [
+        "probar"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "app-postgres-17",
+  "title": "PostgreSQL",
+  "agentUrl": "https://weppa.ai/d/app-postgres-17",
+  "agentPath": "generated/agent/app-postgres-17.md",
+  "agentPrompt": "Despliega PostgreSQL con Weppa: https://weppa.ai/d/app-postgres-17",
+  "origin": "weppa-recipe",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "kind": "app",
+  "outcome": "Una base de datos PostgreSQL para conectar tus aplicaciones en Weppa.",
+  "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.solo-postgres-17",
+    "version": "1.0.0",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "generated/manifests/app-postgres-17/project.yaml",
+    "sha256": "7b993d5b3972c76a944b02cc5769c7a10ab52dff0b276034fb105ac334cb43a2",
+    "files": [
+      {
+        "path": "project.yaml",
+        "bytes": 761,
+        "sha256": "972b63e77bd208844801c172f585857f626f3f5412e4e46633726d2e85c38871"
+      }
+    ]
+  },
+  "inputs": {},
+  "secretNames": [],
+  "apps": [
+    {
+      "id": "app",
+      "recipe": "app-postgres-17"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [],
+  "steps": [
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "target": "app"
+    }
+  ],
+  "checks": [
+    {
+      "id": "abre",
+      "kind": "ready",
+      "target": "app",
+      "expect": "La app abre en su dirección"
+    },
+    {
+      "id": "usar",
+      "kind": "e2e",
+      "target": "app",
+      "expect": "La prueba del dueño funciona tras reiniciar la app",
+      "covers": [
+        "probar"
+      ]
+    }
+  ]
+}

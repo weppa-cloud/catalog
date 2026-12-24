@@ -1,0 +1,760 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://weppa.co/schemas/project/4.4.0/schema.json",
+ "$defs": {
+  "id": {
+   "description": "Id lógico dentro del proyecto.",
+   "type": "string",
+   "pattern": "^[a-z][a-z0-9_-]{0,39}$"
+  },
+  "linkType": {
+   "description": "Vocabulario cerrado de tipos de relación.",
+   "type": "string",
+   "enum": [
+    "calls",
+    "notifies",
+    "uses_secret",
+    "reads_input",
+    "egress",
+    "routes",
+    "mcp",
+    "derive"
+   ]
+  },
+  "via": {
+   "description": "Vocabulario cerrado del camino de red.",
+   "type": "string",
+   "enum": [
+    "public-url",
+    "automations",
+    "account-db"
+   ]
+  },
+  "inputType": {
+   "description": "Vocabulario cerrado de tipos de dato del dueño.",
+   "type": "string",
+   "enum": [
+    "text",
+    "locale",
+    "url",
+    "choice",
+    "ai-provider",
+    "domain"
+   ]
+  },
+  "who": {
+   "description": "Quién hace el paso.",
+   "type": "string",
+   "enum": [
+    "owner",
+    "agent"
+   ]
+  },
+  "verb": {
+   "description": "Lista cerrada publicada en verbos.json.",
+   "type": "string",
+   "enum": [
+    "confirm",
+    "paste-secret",
+    "configure-ai",
+    "configure-model",
+    "create-credential",
+    "scan-qr",
+    "enable",
+    "test",
+    "manual",
+    "read-public-key",
+    "connect-automations",
+    "schedule-automation",
+    "connect-inbox",
+    "create-webhook",
+    "configure-app",
+    "install-addon",
+    "build-site",
+    "deploy-code",
+    "connect-domain"
+   ]
+  },
+  "apply": {
+   "description": "Cuándo se aplica una semilla.",
+   "type": "string",
+   "enum": [
+    "once",
+    "ensure"
+   ]
+  },
+  "path": {
+   "description": "Ruta dentro de semillas/, skills/, automatizaciones/ o codigo/.",
+   "type": "string",
+   "pattern": "^(\\./)?([a-z0-9-]+\\.files/)?(semillas|skills|automatizaciones|codigo)(/[A-Za-z0-9._-]+)*/?$",
+   "maxLength": 160
+  },
+  "host": {
+   "description": "Nombre DNS sin esquema, puerto ni ruta.",
+   "type": "string",
+   "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)+$",
+   "maxLength": 253
+  }
+ },
+ "description": "Manifiesto de proyecto de Weppa.",
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "apiVersion": {
+   "description": "Versión del formato.",
+   "type": "string",
+   "const": "weppa.co/v1alpha2"
+  },
+  "kind": {
+   "description": "Tipo.",
+   "type": "string",
+   "const": "Project"
+  },
+  "metadata": {
+   "description": "Identidad.",
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "name": {
+     "description": "publicador.id",
+     "type": "string",
+     "pattern": "^[a-z0-9-]+\\.[a-z0-9-]+$",
+     "maxLength": 80
+    },
+    "version": {
+     "description": "SemVer.",
+     "type": "string",
+     "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "card": {
+     "description": "Contexto de nivel 1.",
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "outcome": {
+       "description": "Resultado.",
+       "type": "string",
+       "maxLength": 120
+      },
+      "use_when": {
+       "description": "Cuándo usarlo.",
+       "type": "string",
+       "maxLength": 160
+      }
+     },
+     "required": [
+      "outcome",
+      "use_when"
+     ]
+    }
+   },
+   "required": [
+    "name",
+    "version",
+    "card"
+   ]
+  },
+  "spec": {
+   "description": "Estado deseado.",
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "inputs": {
+     "description": "Datos del dueño.",
+     "type": "object",
+     "propertyNames": {
+      "$ref": "#/$defs/id"
+     },
+     "additionalProperties": {
+      "description": "Dato que pone el dueño.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "description": "Tipo del dato.",
+        "$ref": "#/$defs/inputType"
+       },
+       "label": {
+        "description": "Pregunta corta al dueño, sin URL.",
+        "type": "string",
+        "maxLength": 120
+       },
+       "options": {
+        "description": "Opciones, solo con type choice.",
+        "type": "array",
+        "items": {
+         "description": "Opción.",
+         "type": "string",
+         "maxLength": 60
+        }
+       }
+      },
+      "required": [
+       "type",
+       "label"
+      ],
+      "allOf": [
+       {
+        "if": {
+         "properties": {
+          "type": {
+           "const": "choice"
+          }
+         },
+         "required": [
+          "type"
+         ]
+        },
+        "then": {
+         "required": [
+          "options"
+         ]
+        },
+        "else": {
+         "not": {
+          "required": [
+           "options"
+          ]
+         }
+        }
+       }
+      ]
+     }
+    },
+    "secrets": {
+     "description": "Claves. Nunca llevan valor.",
+     "type": "object",
+     "propertyNames": {
+      "$ref": "#/$defs/id"
+     },
+     "additionalProperties": {
+      "description": "Clave del proyecto.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "issuer": {
+        "description": "Dónde nace la clave: id de una app, id de un externo, «external» u «owner».",
+        "$ref": "#/$defs/id"
+       },
+       "generate": {
+        "description": "La genera Weppa.",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "format": {
+          "description": "Formato del generador real.",
+          "type": "string",
+          "enum": [
+           "base64url",
+           "hex",
+           "fernet"
+          ]
+         }
+        },
+        "required": [
+         "format"
+        ]
+       },
+       "ask": {
+        "description": "La pone el dueño.",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "help": {
+          "description": "Dónde conseguirla, sin URL.",
+          "type": "string",
+          "maxLength": 200
+         },
+         "helpUrl": {
+          "description": "Enlace que valida Weppa.",
+          "type": "string",
+          "pattern": "^https://",
+          "maxLength": 200
+         }
+        },
+        "required": [
+         "help"
+        ]
+       },
+       "derive": {
+        "description": "La emite el servidor desde la app emisora.",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "kind": {
+          "description": "Tipo de credencial.",
+          "type": "string",
+          "enum": [
+           "bot-token",
+           "api-key",
+           "user-token"
+          ]
+         }
+        },
+        "required": [
+         "kind"
+        ]
+       },
+       "fallback": {
+        "description": "Obligatorio con derive.",
+        "type": "string",
+        "enum": [
+         "ask"
+        ]
+       }
+      },
+      "required": [
+       "issuer"
+      ],
+      "oneOf": [
+       {
+        "required": [
+         "generate"
+        ],
+        "not": {
+         "anyOf": [
+          {
+           "required": [
+            "ask"
+           ]
+          },
+          {
+           "required": [
+            "derive"
+           ]
+          }
+         ]
+        }
+       },
+       {
+        "required": [
+         "ask"
+        ],
+        "not": {
+         "anyOf": [
+          {
+           "required": [
+            "generate"
+           ]
+          },
+          {
+           "required": [
+            "derive"
+           ]
+          }
+         ]
+        }
+       },
+       {
+        "required": [
+         "derive",
+         "fallback",
+         "ask"
+        ],
+        "not": {
+         "required": [
+          "generate"
+         ]
+        }
+       }
+      ]
+     }
+    },
+    "apps": {
+     "description": "Nodos.",
+     "type": "object",
+     "propertyNames": {
+      "$ref": "#/$defs/id"
+     },
+     "additionalProperties": {
+      "description": "Nodo de app.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "recipe": {
+        "description": "Receta publicada.",
+        "type": "string",
+        "pattern": "^app-[a-z0-9-]+$"
+       },
+       "template": {
+        "description": "Plantilla publicada.",
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+       },
+       "version": {
+        "description": "Rango de versión, solo recetas.",
+        "type": "string",
+        "pattern": "^[<>=0-9. ]+$",
+        "maxLength": 40
+       },
+       "image": {
+        "description": "Imagen con digest, solo app propia.",
+        "type": "string",
+        "pattern": "^[^ ]+@sha256:[a-f0-9]{64}$"
+       },
+       "size": {
+        "description": "Tamaño mínimo.",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "min": {
+          "description": "S, M, L.",
+          "type": "string",
+          "enum": [
+           "lite",
+           "pro",
+           "max"
+          ]
+         }
+        },
+        "required": [
+         "min"
+        ]
+       },
+       "seeds": {
+        "description": "Semillas.",
+        "type": "array",
+        "items": {
+         "description": "Archivo en el formato nativo de la app.",
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "description": "Lista cerrada de la guía §7.",
+           "type": "string",
+           "enum": [
+            "chatwoot.labels",
+            "chatwoot.canned-responses",
+            "n8n.workflow",
+            "odoo.modules",
+            "odoo.csv-import",
+            "site.collections"
+           ]
+          },
+          "file": {
+           "description": "Archivo de la semilla.",
+           "$ref": "#/$defs/path"
+          },
+          "apply": {
+           "description": "once por defecto.",
+           "$ref": "#/$defs/apply"
+          },
+          "model": {
+           "description": "Modelo de Odoo, solo odoo.csv-import.",
+           "type": "string",
+           "maxLength": 80
+          }
+         },
+         "required": [
+          "kind",
+          "file"
+         ],
+         "allOf": [
+          {
+           "if": {
+            "required": [
+             "model"
+            ]
+           },
+           "then": {
+            "properties": {
+             "kind": {
+              "const": "odoo.csv-import"
+             }
+            }
+           }
+          }
+         ]
+        }
+       },
+       "agent": {
+        "description": "Solo apps de agente. El modelo lo pone el dueño con el paso configure-model.",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "skills": {
+          "description": "Skills.",
+          "type": "array",
+          "items": {
+           "description": "Skill.",
+           "type": "object",
+           "additionalProperties": false,
+           "properties": {
+            "file": {
+             "description": "SKILL.md.",
+             "$ref": "#/$defs/path"
+            }
+           },
+           "required": [
+            "file"
+           ]
+          }
+         }
+        }
+       },
+       "digest": {
+        "description": "Digest de la plantilla, copiado del catálogo.",
+        "type": "string",
+        "pattern": "^sha256:[a-f0-9]{64}$"
+       },
+       "code": {
+        "description": "Solo app-custom y app-custom-agent: código propio y cómo arranca.",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "dir",
+         "start"
+        ],
+        "properties": {
+         "dir": {
+          "$ref": "#/$defs/path"
+         },
+         "start": {
+          "type": "string",
+          "maxLength": 200
+         }
+        }
+       },
+       "env": {
+        "description": "Solo apps propias. Variables sin claves; admite marcadores.",
+        "type": "object",
+        "propertyNames": {
+         "type": "string",
+         "pattern": "^[A-Z_][A-Z0-9_]*$"
+        },
+        "additionalProperties": {
+         "type": "string",
+         "maxLength": 160
+        }
+       }
+      },
+      "oneOf": [
+       {
+        "required": [
+         "recipe"
+        ]
+       },
+       {
+        "required": [
+         "template"
+        ]
+       }
+      ]
+     }
+    },
+    "automations": {
+     "description": "Fragmentos de la app única de Automatizaciones.",
+     "type": "object",
+     "propertyNames": {
+      "$ref": "#/$defs/id"
+     },
+     "additionalProperties": {
+      "description": "Fragmento.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "code": {
+        "description": "Carpeta con automations.json y .mjs.",
+        "$ref": "#/$defs/path"
+       },
+       "idPrefix": {
+        "description": "Prefijo de ids.",
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]{0,20}$"
+       }
+      },
+      "required": [
+       "code",
+       "idPrefix"
+      ]
+     }
+    },
+    "externals": {
+     "description": "Servicios fuera de Weppa.",
+     "type": "object",
+     "propertyNames": {
+      "$ref": "#/$defs/id"
+     },
+     "additionalProperties": {
+      "description": "Externo.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "host": {
+        "description": "Host.",
+        "$ref": "#/$defs/host"
+       },
+       "secret": {
+        "description": "Clave o entrada que usa.",
+        "$ref": "#/$defs/id"
+       }
+      },
+      "required": [
+       "host"
+      ]
+     }
+    },
+    "links": {
+     "description": "Relaciones.",
+     "type": "array",
+     "items": {
+      "description": "Relación tipada.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "description": "Id único del link.",
+        "$ref": "#/$defs/id"
+       },
+       "from": {
+        "description": "app, automatización, externo, entrada o clave.",
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_-]{0,39}$"
+       },
+       "to": {
+        "description": "app, automatización, externo, entrada o clave.",
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_-]{0,39}$"
+       },
+       "type": {
+        "description": "Tipo.",
+        "$ref": "#/$defs/linkType"
+       },
+       "via": {
+        "description": "Camino de red.",
+        "$ref": "#/$defs/via"
+       },
+       "auth": {
+        "description": "Id de una entrada de secrets.",
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_-]{0,39}$"
+       },
+       "as": {
+        "description": "Nombre con que la consumidora recibe la clave.",
+        "type": "string",
+        "pattern": "^([A-Za-z]|\\{\\{app\\.)[A-Za-z0-9_{}. -]{0,80}$"
+       },
+       "permission": {
+        "description": "Solo en mcp.",
+        "type": "string",
+        "enum": [
+         "view",
+         "operate"
+        ]
+       }
+      },
+      "required": [
+       "id",
+       "from",
+       "to",
+       "type"
+      ]
+     }
+    },
+    "steps": {
+     "description": "Paradas y capacidades.",
+     "type": "array",
+     "items": {
+      "description": "Solo lo que no es estado.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "description": "Id del paso.",
+        "$ref": "#/$defs/id"
+       },
+       "who": {
+        "description": "Quién.",
+        "$ref": "#/$defs/who"
+       },
+       "target": {
+        "description": "Id de app, automatización o link.",
+        "$ref": "#/$defs/id"
+       },
+       "do": {
+        "description": "Verbo.",
+        "$ref": "#/$defs/verb"
+       },
+       "dependsOn": {
+        "description": "Ids de pasos anteriores.",
+        "type": "array",
+        "items": {
+         "description": "Paso.",
+         "$ref": "#/$defs/id"
+        }
+       },
+       "text": {
+        "description": "Texto para la persona, sin URL.",
+        "type": "string",
+        "maxLength": 280
+       }
+      },
+      "required": [
+       "id",
+       "who",
+       "target",
+       "do"
+      ]
+     }
+    },
+    "checks": {
+     "description": "Comprobaciones.",
+     "type": "array",
+     "items": {
+      "description": "Comprobación.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "description": "Id.",
+        "$ref": "#/$defs/id"
+       },
+       "kind": {
+        "description": "ready o end-to-end.",
+        "type": "string",
+        "enum": [
+         "ready",
+         "e2e"
+        ]
+       },
+       "target": {
+        "description": "Id de app, automatización o link.",
+        "$ref": "#/$defs/id"
+       },
+       "expect": {
+        "description": "Resultado observable, sin URL.",
+        "type": "string",
+        "maxLength": 200
+       },
+       "covers": {
+        "description": "Qué pieza declarada produce el resultado. Obligatorio en e2e.",
+        "type": "array",
+        "items": {
+         "type": "string",
+         "maxLength": 90
+        }
+       }
+      },
+      "required": [
+       "id",
+       "kind",
+       "target",
+       "expect"
+      ]
+     }
+    }
+   },
+   "required": [
+    "apps",
+    "links",
+    "checks"
+   ]
+  }
+ },
+ "required": [
+  "apiVersion",
+  "kind",
+  "metadata",
+  "spec"
+ ]
+}

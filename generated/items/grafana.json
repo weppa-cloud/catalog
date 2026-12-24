@@ -1,0 +1,67 @@
+{
+  "id": "grafana",
+  "title": "Grafana",
+  "agentUrl": "https://weppa.ai/d/grafana",
+  "agentPath": "generated/agent/grafana.md",
+  "agentPrompt": "Despliega Grafana con Weppa: https://weppa.ai/d/grafana",
+  "origin": "community-template",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "kind": "app",
+  "outcome": "Arma tableros y alertas para ver en vivo las métricas de tu negocio y de tus sistemas.",
+  "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.solo-grafana",
+    "version": "1.0.0",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "generated/manifests/grafana/project.yaml",
+    "sha256": "088e9d7e81f2f4ddcd3a8c05442d9ce39ce090c2a334ee6b9eb4e2a9c3217192",
+    "files": [
+      {
+        "path": "project.yaml",
+        "bytes": 857,
+        "sha256": "f2040c106a01e1df5f43910b7bd9fbec2bed4cffb497994262b4b84a90787fbe"
+      }
+    ]
+  },
+  "inputs": {},
+  "secretNames": [],
+  "apps": [
+    {
+      "id": "app",
+      "template": "grafana"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [],
+  "steps": [
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "target": "app"
+    }
+  ],
+  "checks": [
+    {
+      "id": "abre",
+      "kind": "ready",
+      "target": "app",
+      "expect": "La app abre en su dirección"
+    },
+    {
+      "id": "usar",
+      "kind": "e2e",
+      "target": "app",
+      "expect": "La prueba del dueño funciona tras reiniciar la app",
+      "covers": [
+        "probar"
+      ]
+    }
+  ]
+}

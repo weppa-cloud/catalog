@@ -1,0 +1,67 @@
+{
+  "id": "umami",
+  "title": "Umami",
+  "agentUrl": "https://weppa.ai/d/umami",
+  "agentPath": "generated/agent/umami.md",
+  "agentPrompt": "Despliega Umami con Weppa: https://weppa.ai/d/umami",
+  "origin": "community-template",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "kind": "app",
+  "outcome": "Mide las visitas de tu sitio web sin cookies y con los datos en tu propia app.",
+  "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.solo-umami",
+    "version": "1.0.0",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "generated/manifests/umami/project.yaml",
+    "sha256": "266946be981e95d95c58514dc2e44e777bae94e1e9ba72f4537529406f49e0fe",
+    "files": [
+      {
+        "path": "project.yaml",
+        "bytes": 844,
+        "sha256": "74723286ec1ba71f799b47a867102a9491bca01e541b94295b112f648f27acac"
+      }
+    ]
+  },
+  "inputs": {},
+  "secretNames": [],
+  "apps": [
+    {
+      "id": "app",
+      "template": "umami"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [],
+  "steps": [
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "target": "app"
+    }
+  ],
+  "checks": [
+    {
+      "id": "abre",
+      "kind": "ready",
+      "target": "app",
+      "expect": "La app abre en su dirección"
+    },
+    {
+      "id": "usar",
+      "kind": "e2e",
+      "target": "app",
+      "expect": "La prueba del dueño funciona tras reiniciar la app",
+      "covers": [
+        "probar"
+      ]
+    }
+  ]
+}

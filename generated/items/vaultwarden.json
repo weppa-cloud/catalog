@@ -1,0 +1,67 @@
+{
+  "id": "vaultwarden",
+  "title": "Vaultwarden",
+  "agentUrl": "https://weppa.ai/d/vaultwarden",
+  "agentPath": "generated/agent/vaultwarden.md",
+  "agentPrompt": "Despliega Vaultwarden con Weppa: https://weppa.ai/d/vaultwarden",
+  "origin": "community-template",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "kind": "app",
+  "outcome": "Guarda y comparte las contraseñas de tu equipo en tu propio gestor, compatible con Bitwarden.",
+  "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.solo-vaultwarden",
+    "version": "1.0.0",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "generated/manifests/vaultwarden/project.yaml",
+    "sha256": "af8118d866432fad37c5a38903a21acf034702407ec77f5d4aa4240c19fb3412",
+    "files": [
+      {
+        "path": "project.yaml",
+        "bytes": 872,
+        "sha256": "a1f741d975b6d94f2979260c143ce0ecdfa16ba6aabfbf49da08496040b176a9"
+      }
+    ]
+  },
+  "inputs": {},
+  "secretNames": [],
+  "apps": [
+    {
+      "id": "app",
+      "template": "vaultwarden"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [],
+  "steps": [
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "target": "app"
+    }
+  ],
+  "checks": [
+    {
+      "id": "abre",
+      "kind": "ready",
+      "target": "app",
+      "expect": "La app abre en su dirección"
+    },
+    {
+      "id": "usar",
+      "kind": "e2e",
+      "target": "app",
+      "expect": "La prueba del dueño funciona tras reiniciar la app",
+      "covers": [
+        "probar"
+      ]
+    }
+  ]
+}

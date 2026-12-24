@@ -1,0 +1,67 @@
+{
+  "id": "app-openclaw",
+  "title": "OpenClaw",
+  "agentUrl": "https://weppa.ai/d/app-openclaw",
+  "agentPath": "generated/agent/app-openclaw.md",
+  "agentPrompt": "Despliega OpenClaw con Weppa: https://weppa.ai/d/app-openclaw",
+  "origin": "weppa-recipe",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "kind": "app",
+  "outcome": "Tu asistente de inteligencia artificial con memoria y herramientas, accesible desde la web con tu cuenta Weppa",
+  "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.solo-openclaw",
+    "version": "1.0.0",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "generated/manifests/app-openclaw/project.yaml",
+    "sha256": "c731e243cb7299dcb87c3911c653a38f3a2833e576bfd3f5456de65533cd6ada",
+    "files": [
+      {
+        "path": "project.yaml",
+        "bytes": 796,
+        "sha256": "6b5aad05601d87c30e179a95a3e571ec25d847a6881152da8a4cd73bb8b68546"
+      }
+    ]
+  },
+  "inputs": {},
+  "secretNames": [],
+  "apps": [
+    {
+      "id": "app",
+      "recipe": "app-openclaw"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [],
+  "steps": [
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "target": "app"
+    }
+  ],
+  "checks": [
+    {
+      "id": "abre",
+      "kind": "ready",
+      "target": "app",
+      "expect": "La app abre en su dirección"
+    },
+    {
+      "id": "usar",
+      "kind": "e2e",
+      "target": "app",
+      "expect": "La prueba del dueño funciona tras reiniciar la app",
+      "covers": [
+        "probar"
+      ]
+    }
+  ]
+}

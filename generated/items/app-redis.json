@@ -1,0 +1,67 @@
+{
+  "id": "app-redis",
+  "title": "Redis",
+  "agentUrl": "https://weppa.ai/d/app-redis",
+  "agentPath": "generated/agent/app-redis.md",
+  "agentPrompt": "Despliega Redis con Weppa: https://weppa.ai/d/app-redis",
+  "origin": "weppa-recipe",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "kind": "app",
+  "outcome": "Redis para caché, colas y sesiones de tus aplicaciones.",
+  "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.solo-redis",
+    "version": "1.0.0",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "generated/manifests/app-redis/project.yaml",
+    "sha256": "ca9d05157780cb38dffb40f32a8c08b419d18337a9e9a6b4f1caeed4e6c9ded3",
+    "files": [
+      {
+        "path": "project.yaml",
+        "bytes": 736,
+        "sha256": "450e47051dd5d862a4c7c6970cf60517b8c519b2e8d1eea52ee3ffcad3dc0912"
+      }
+    ]
+  },
+  "inputs": {},
+  "secretNames": [],
+  "apps": [
+    {
+      "id": "app",
+      "recipe": "app-redis"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [],
+  "steps": [
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "target": "app"
+    }
+  ],
+  "checks": [
+    {
+      "id": "abre",
+      "kind": "ready",
+      "target": "app",
+      "expect": "La app abre en su dirección"
+    },
+    {
+      "id": "usar",
+      "kind": "e2e",
+      "target": "app",
+      "expect": "La prueba del dueño funciona tras reiniciar la app",
+      "covers": [
+        "probar"
+      ]
+    }
+  ]
+}

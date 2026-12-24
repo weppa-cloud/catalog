@@ -1,0 +1,67 @@
+{
+  "id": "twenty",
+  "title": "Twenty",
+  "agentUrl": "https://weppa.ai/d/twenty",
+  "agentPath": "generated/agent/twenty.md",
+  "agentPrompt": "Despliega Twenty con Weppa: https://weppa.ai/d/twenty",
+  "origin": "community-template",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "kind": "app",
+  "outcome": "Organiza tus contactos, empresas y oportunidades de venta en un CRM moderno, rápido y fácil de usar.",
+  "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.solo-twenty",
+    "version": "1.0.0",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "generated/manifests/twenty/project.yaml",
+    "sha256": "1f9cb5c226097b6743a430baffd5960152027d4212545c059644e7d091de1fc2",
+    "files": [
+      {
+        "path": "project.yaml",
+        "bytes": 870,
+        "sha256": "2e26bbe7c94e987952f9c54251a473fbcdf0a6255e21060ee07b2e26aa57f5ae"
+      }
+    ]
+  },
+  "inputs": {},
+  "secretNames": [],
+  "apps": [
+    {
+      "id": "app",
+      "template": "twenty"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [],
+  "steps": [
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "target": "app"
+    }
+  ],
+  "checks": [
+    {
+      "id": "abre",
+      "kind": "ready",
+      "target": "app",
+      "expect": "La app abre en su dirección"
+    },
+    {
+      "id": "usar",
+      "kind": "e2e",
+      "target": "app",
+      "expect": "La prueba del dueño funciona tras reiniciar la app",
+      "covers": [
+        "probar"
+      ]
+    }
+  ]
+}

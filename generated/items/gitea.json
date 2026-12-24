@@ -1,0 +1,67 @@
+{
+  "id": "gitea",
+  "title": "Gitea",
+  "agentUrl": "https://weppa.ai/d/gitea",
+  "agentPath": "generated/agent/gitea.md",
+  "agentPrompt": "Despliega Gitea con Weppa: https://weppa.ai/d/gitea",
+  "origin": "community-template",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "kind": "app",
+  "outcome": "Guarda los repositorios Git de tu equipo con incidencias, revisiones de código y wiki, en tu propia app.",
+  "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.solo-gitea",
+    "version": "1.0.0",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "generated/manifests/gitea/project.yaml",
+    "sha256": "6ec757e6a11f18b7211ef4fc1694f5a1661e0e719b8443f3b2d22a00f5b85570",
+    "files": [
+      {
+        "path": "project.yaml",
+        "bytes": 871,
+        "sha256": "917ac2a9bb6175f4558e30c7ce6feab47059908656eb8dce8785c6896b6ae5a1"
+      }
+    ]
+  },
+  "inputs": {},
+  "secretNames": [],
+  "apps": [
+    {
+      "id": "app",
+      "template": "gitea"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [],
+  "steps": [
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "target": "app"
+    }
+  ],
+  "checks": [
+    {
+      "id": "abre",
+      "kind": "ready",
+      "target": "app",
+      "expect": "La app abre en su dirección"
+    },
+    {
+      "id": "usar",
+      "kind": "e2e",
+      "target": "app",
+      "expect": "La prueba del dueño funciona tras reiniciar la app",
+      "covers": [
+        "probar"
+      ]
+    }
+  ]
+}

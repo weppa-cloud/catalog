@@ -1,0 +1,157 @@
+[
+ {
+  "do": "confirm",
+  "who": "owner",
+  "runs": [
+   "manual"
+  ],
+  "use_when": "El dueño aprueba publicar, cobrar, borrar, dar permiso o encender una automatización."
+ },
+ {
+  "do": "paste-secret",
+  "who": "owner",
+  "runs": [
+   "weppa_app_secret_request"
+  ],
+  "use_when": "Una automatización o app consume una clave que la persona puede leer en su origen. Target: id del link uses_secret."
+ },
+ {
+  "do": "configure-ai",
+  "who": "owner",
+  "runs": [
+   "weppa_app_secret_request",
+   "manual"
+  ],
+  "use_when": "Una automatización usa IA: pegar AI_API_KEY en ai-provider y elegir proveedor y modelo en Conexiones."
+ },
+ {
+  "do": "configure-model",
+  "who": "owner",
+  "runs": [
+   "manual"
+  ],
+  "use_when": "Un agente necesita modelo y clave en su panel."
+ },
+ {
+  "do": "create-credential",
+  "who": "owner",
+  "runs": [
+   "manual"
+  ],
+  "use_when": "n8n: el dueño crea la credencial dentro de n8n. Los formularios de Weppa no la llenan. Target: id del link uses_secret."
+ },
+ {
+  "do": "scan-qr",
+  "who": "owner",
+  "runs": [
+   "manual"
+  ],
+  "use_when": "Vincular un teléfono con un código QR."
+ },
+ {
+  "do": "enable",
+  "who": "owner",
+  "runs": [
+   "manual"
+  ],
+  "use_when": "Activar un flujo dentro de n8n. No vale para automatizaciones de Weppa."
+ },
+ {
+  "do": "test",
+  "who": "owner",
+  "runs": [
+   "manual"
+  ],
+  "use_when": "El dueño prueba el resultado."
+ },
+ {
+  "do": "manual",
+  "who": "owner",
+  "runs": [
+   "manual"
+  ],
+  "use_when": "Ningún otro verbo sirve. Exige text."
+ },
+ {
+  "do": "read-public-key",
+  "who": "owner",
+  "runs": [
+   "v1"
+  ],
+  "use_when": "Entregar al dueño una clave pública que la app genera y no muestra (ANON_KEY de Supabase)."
+ },
+ {
+  "do": "connect-automations",
+  "who": "agent",
+  "runs": [
+   "weppa_automations_connect"
+  ],
+  "use_when": "Conectar una app o un site a Automatizaciones e instalar su aviso firmado. Target: id del link."
+ },
+ {
+  "do": "schedule-automation",
+  "who": "agent",
+  "runs": [
+   "resources_create_or_update"
+  ],
+  "use_when": "Crear el CronJob de una automatización con trigger cron."
+ },
+ {
+  "do": "connect-inbox",
+  "who": "agent",
+  "runs": [
+   "pods_exec"
+  ],
+  "use_when": "Crear la bandeja de Chatwoot que recibe un canal o una prueba."
+ },
+ {
+  "do": "create-webhook",
+  "who": "agent",
+  "runs": [
+   "pods_exec"
+  ],
+  "use_when": "Registrar en una app un webhook hacia otra app que no es Automatizaciones. Target: id del link notifies."
+ },
+ {
+  "do": "configure-app",
+  "who": "agent",
+  "runs": [
+   "pods_exec"
+  ],
+  "use_when": "Ajustar dentro de una app algo que no es semilla (incluye crear una etiqueta)."
+ },
+ {
+  "do": "install-addon",
+  "who": "agent",
+  "runs": [
+   "pods_exec"
+  ],
+  "use_when": "Instalar un módulo que no viene en la app. Necesita origen: un paso manual previo del dueño."
+ },
+ {
+  "do": "build-site",
+  "who": "agent",
+  "runs": [
+   "weppa_site_upload_begin",
+   "weppa_site_upload_part",
+   "weppa_site_upload_commit"
+  ],
+  "use_when": "Subir el sitio como borrador."
+ },
+ {
+  "do": "deploy-code",
+  "who": "agent",
+  "runs": [
+   "resources_create_or_update"
+  ],
+  "use_when": "Desplegar la carpeta code de una app-custom."
+ },
+ {
+  "do": "connect-domain",
+  "who": "agent",
+  "runs": [
+   "weppa_domain_connect"
+  ],
+  "use_when": "Conectar un dominio que el dueño ya tiene."
+ }
+]

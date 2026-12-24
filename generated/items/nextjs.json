@@ -1,0 +1,67 @@
+{
+  "id": "nextjs",
+  "title": "Next.js",
+  "agentUrl": "https://weppa.ai/d/nextjs",
+  "agentPath": "generated/agent/nextjs.md",
+  "agentPrompt": "Despliega Next.js con Weppa: https://weppa.ai/d/nextjs",
+  "origin": "community-template",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "kind": "app",
+  "outcome": "Publica tu sitio o aplicación de Next.js con una dirección propia.",
+  "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.solo-nextjs",
+    "version": "1.0.0",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "generated/manifests/nextjs/project.yaml",
+    "sha256": "7b0c865ffc9eee5bb4043f15af65600381f96b0b1aed24b75eb697c007015c6f",
+    "files": [
+      {
+        "path": "project.yaml",
+        "bytes": 836,
+        "sha256": "83236c7e9391427a6f080f0c48ccfde1509dadd2159a4e4e5d33d88b2d294ef9"
+      }
+    ]
+  },
+  "inputs": {},
+  "secretNames": [],
+  "apps": [
+    {
+      "id": "app",
+      "template": "nextjs"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [],
+  "steps": [
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "target": "app"
+    }
+  ],
+  "checks": [
+    {
+      "id": "abre",
+      "kind": "ready",
+      "target": "app",
+      "expect": "La app abre en su dirección"
+    },
+    {
+      "id": "usar",
+      "kind": "e2e",
+      "target": "app",
+      "expect": "La prueba del dueño funciona tras reiniciar la app",
+      "covers": [
+        "probar"
+      ]
+    }
+  ]
+}

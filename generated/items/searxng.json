@@ -1,0 +1,67 @@
+{
+  "id": "searxng",
+  "title": "SearXNG",
+  "agentUrl": "https://weppa.ai/d/searxng",
+  "agentPath": "generated/agent/searxng.md",
+  "agentPrompt": "Despliega SearXNG con Weppa: https://weppa.ai/d/searxng",
+  "origin": "community-template",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "kind": "app",
+  "outcome": "Busca en la web con tu propio buscador privado, sin rastreo ni anuncios.",
+  "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.solo-searxng",
+    "version": "1.0.0",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "generated/manifests/searxng/project.yaml",
+    "sha256": "dabb6a0f151ab0c7671ce7f7570642ee53c83b5402404aecfbf2588ed29ab608",
+    "files": [
+      {
+        "path": "project.yaml",
+        "bytes": 842,
+        "sha256": "2c722f683a62de9d20b7a66502b1991c7a7a31a4014ce9deccc6e19c21398529"
+      }
+    ]
+  },
+  "inputs": {},
+  "secretNames": [],
+  "apps": [
+    {
+      "id": "app",
+      "template": "searxng"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [],
+  "steps": [
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "target": "app"
+    }
+  ],
+  "checks": [
+    {
+      "id": "abre",
+      "kind": "ready",
+      "target": "app",
+      "expect": "La app abre en su dirección"
+    },
+    {
+      "id": "usar",
+      "kind": "e2e",
+      "target": "app",
+      "expect": "La prueba del dueño funciona tras reiniciar la app",
+      "covers": [
+        "probar"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "app-chatwoot",
+  "title": "Chatwoot",
+  "agentUrl": "https://weppa.ai/d/app-chatwoot",
+  "agentPath": "generated/agent/app-chatwoot.md",
+  "agentPrompt": "Despliega Chatwoot con Weppa: https://weppa.ai/d/app-chatwoot",
+  "origin": "weppa-recipe",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "kind": "app",
+  "outcome": "Atiende a tus clientes desde una sola bandeja para chat, correo y otros canales.",
+  "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.solo-chatwoot",
+    "version": "1.0.0",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "generated/manifests/app-chatwoot/project.yaml",
+    "sha256": "164a67ccb832c537e2ca4759eb646eb3d0321ad9365b3df323cce3cf0b20d589",
+    "files": [
+      {
+        "path": "project.yaml",
+        "bytes": 766,
+        "sha256": "ff96f6501fdbe85a45cff707a746982a882c4d281c1b5da3dbf9677cd47015e0"
+      }
+    ]
+  },
+  "inputs": {},
+  "secretNames": [],
+  "apps": [
+    {
+      "id": "app",
+      "recipe": "app-chatwoot"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [],
+  "steps": [
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "target": "app"
+    }
+  ],
+  "checks": [
+    {
+      "id": "abre",
+      "kind": "ready",
+      "target": "app",
+      "expect": "La app abre en su dirección"
+    },
+    {
+      "id": "usar",
+      "kind": "e2e",
+      "target": "app",
+      "expect": "La prueba del dueño funciona tras reiniciar la app",
+      "covers": [
+        "probar"
+      ]
+    }
+  ]
+}

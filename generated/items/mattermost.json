@@ -1,0 +1,67 @@
+{
+  "id": "mattermost",
+  "title": "Mattermost",
+  "agentUrl": "https://weppa.ai/d/mattermost",
+  "agentPath": "generated/agent/mattermost.md",
+  "agentPrompt": "Despliega Mattermost con Weppa: https://weppa.ai/d/mattermost",
+  "origin": "community-template",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "kind": "app",
+  "outcome": "Conversa con tu equipo en canales y mensajes directos, con archivos y búsqueda, en tu propia app.",
+  "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.solo-mattermost",
+    "version": "1.0.0",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "generated/manifests/mattermost/project.yaml",
+    "sha256": "593a48f5e23e76da1bf746c2ae6979d62937186a6237886ca87629af0e2917ba",
+    "files": [
+      {
+        "path": "project.yaml",
+        "bytes": 874,
+        "sha256": "23490ec1fd2ae995ffe021f7f78faf81285ebc34055c29ad82c8d19c382cb835"
+      }
+    ]
+  },
+  "inputs": {},
+  "secretNames": [],
+  "apps": [
+    {
+      "id": "app",
+      "template": "mattermost"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [],
+  "steps": [
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "target": "app"
+    }
+  ],
+  "checks": [
+    {
+      "id": "abre",
+      "kind": "ready",
+      "target": "app",
+      "expect": "La app abre en su dirección"
+    },
+    {
+      "id": "usar",
+      "kind": "e2e",
+      "target": "app",
+      "expect": "La prueba del dueño funciona tras reiniciar la app",
+      "covers": [
+        "probar"
+      ]
+    }
+  ]
+}

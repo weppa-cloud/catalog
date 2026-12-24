@@ -1,0 +1,67 @@
+{
+  "id": "app-n8n",
+  "title": "n8n",
+  "agentUrl": "https://weppa.ai/d/app-n8n",
+  "agentPath": "generated/agent/app-n8n.md",
+  "agentPrompt": "Despliega n8n con Weppa: https://weppa.ai/d/app-n8n",
+  "origin": "weppa-recipe",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "kind": "app",
+  "outcome": "Automatiza tareas repetitivas conectando tus apps y servicios, con flujos que armas sin programar.",
+  "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.solo-n8n",
+    "version": "1.0.0",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "generated/manifests/app-n8n/project.yaml",
+    "sha256": "e3c05e6faac2ece8ed363ed0d3aa0947c10fe55e0c04db83fa59a4ea23c7aba7",
+    "files": [
+      {
+        "path": "project.yaml",
+        "bytes": 774,
+        "sha256": "3ca038ed43f94f159704e15be70be0458a669a26055b4e1687be47505f3c4c33"
+      }
+    ]
+  },
+  "inputs": {},
+  "secretNames": [],
+  "apps": [
+    {
+      "id": "app",
+      "recipe": "app-n8n"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [],
+  "steps": [
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "target": "app"
+    }
+  ],
+  "checks": [
+    {
+      "id": "abre",
+      "kind": "ready",
+      "target": "app",
+      "expect": "La app abre en su dirección"
+    },
+    {
+      "id": "usar",
+      "kind": "e2e",
+      "target": "app",
+      "expect": "La prueba del dueño funciona tras reiniciar la app",
+      "covers": [
+        "probar"
+      ]
+    }
+  ]
+}
