@@ -14,7 +14,7 @@ Manifiestos: 44 (6 proyectos y 38 apps). Apps candidatas: 5.
 2. Abre únicamente el detalle indicado. Consulta las entradas requeridas, los responsables y las comprobaciones.
 3. Lee el manifiesto y sus archivos desde el mismo commit que el índice. Comprueba las huellas del inventario y valida el paquete antes de iniciar cambios. Consulta la cuenta y el destino antes de reintentar. Los nombres de clave identifican secretos que se configuran por el canal de Weppa.
 
-El sitio, el visor y el agente pueden leer los mismos archivos generados desde una revisión fijada. El grupo de la ficha se calcula a partir de las apps y automatizaciones declaradas. La versión inicial deja sin asignar la certificación y el motor recomendado hasta vincular sus fuentes.
+El sitio, el visor y el agente pueden leer los mismos archivos generados desde una revisión fijada. El grupo de la ficha se calcula a partir de las apps y automatizaciones declaradas. El catálogo muestra la certificación cuando la evidencia coincide con la versión y la huella del paquete.
 
 ## Pedido para el agente
 
@@ -26,7 +26,7 @@ La ficha Markdown explica cómo autorizar el MCP de Weppa y referencia un manifi
 
 `standalone-apps.json` selecciona las 7 recetas y 30 plantillas del prototipo. El generador deriva el manifiesto en `generated/manifests/<id>/project.yaml` y lo valida con el mismo esquema que los paquetes de `projects/`. Las fichas muestran el origen `weppa-recipe` («Receta de Weppa») o `community-template` («Plantilla de Comunidad»).
 
-`manifestValidation: passed` indica que el YAML pasó el validador. `verification: not-established` se muestra como «Sin evidencia de despliegue vinculada». La verificación se refiere al paquete, a su versión y a sus dependencias. Las fichas muestran «Sin certificación» o «Con un error conocido» cuando el paquete tiene un fallo identificado. Las candidatas sin paquete mantienen `untested` («Sin probar»).
+`manifestValidation: passed` indica que el YAML pasó el validador. `verification: not-established` se muestra como «Sin evidencia de despliegue vinculada». La verificación se refiere al paquete, a su versión y a sus dependencias. Las fichas muestran «Certificada», «Sin certificación» o «Con un error conocido» cuando el paquete tiene un fallo identificado. Las candidatas sin paquete mantienen `untested` («Sin probar»).
 
 ## Apps candidatas
 
