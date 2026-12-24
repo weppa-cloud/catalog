@@ -1,28 +1,64 @@
 {
   "families": {
     "app": {
-      "name": "Aplicaciones",
-      "shape": "planeta",
-      "color": "app"
+      "name": "Aplicaciones"
     },
     "auto": {
-      "name": "Automatizaciones",
-      "shape": "satelite"
+      "name": "Automatizaciones"
     },
     "sitio": {
-      "name": "Páginas y sitios",
-      "shape": "pagina"
+      "name": "Páginas y sitios"
     },
     "chat": {
-      "name": "Conversación",
-      "shape": "planeta",
-      "color": "chat"
+      "name": "Conversación"
     },
     "dato": {
-      "name": "Datos",
-      "shape": "planeta",
-      "color": "dato"
+      "name": "Datos"
     }
+  },
+  "letters": {
+    "app-odoo-20": "Od",
+    "app-chatwoot": "Ch",
+    "twenty": "Tw",
+    "dolibarr": "Dl",
+    "calcom": "Cc",
+    "kimai": "Ki",
+    "mautic": "Mu",
+    "listmonk": "Li",
+    "postiz": "Pz",
+    "nextcloud": "Nc",
+    "docmost": "Dm",
+    "mattermost": "Mm",
+    "paperless-ngx": "Pp",
+    "vaultwarden": "Vw",
+    "wordpress": "Wp",
+    "ghost": "Gh",
+    "nextjs": "Nx",
+    "umami": "Um",
+    "app-postgres-17": "Pg",
+    "app-redis": "Re",
+    "nocodb": "Nb",
+    "metabase": "Mb",
+    "grafana": "Gr",
+    "uptime-kuma": "Uk",
+    "gitea": "Gt",
+    "searxng": "Sx",
+    "app-hermes": "He",
+    "app-openclaw": "Oc",
+    "open-webui": "Ow",
+    "anythingllm": "Al",
+    "flowise": "Fw",
+    "langflow": "Lf",
+    "ollama": "Ol",
+    "app-n8n": "N8",
+    "activepieces": "Ap",
+    "evolution-api": "Ev",
+    "waha": "Wa",
+    "documenso": "Dc",
+    "erpnext": "En",
+    "frappe-crm": "Fc",
+    "payload": "Py",
+    "plane": "Pl"
   },
   "icons": {},
   "cards": {
