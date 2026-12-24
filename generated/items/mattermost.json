@@ -2,8 +2,16 @@
   "id": "mattermost",
   "title": "Mattermost",
   "web": {
-    "category": "Equipo"
+    "category": "Equipo",
+    "categories": [
+      "Atención y chat",
+      "Trabajo y documentos"
+    ]
   },
+  "categories": [
+    "Atención y chat",
+    "Trabajo y documentos"
+  ],
   "agentUrl": "https://weppa.ai/d/mattermost",
   "agentPath": "generated/agent/mattermost.md",
   "agentPrompt": "Despliega Mattermost con Weppa: https://weppa.ai/d/mattermost",

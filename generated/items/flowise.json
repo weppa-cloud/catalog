@@ -2,8 +2,16 @@
   "id": "flowise",
   "title": "Flowise",
   "web": {
-    "category": "Agentes"
+    "category": "Agentes",
+    "categories": [
+      "IA y agentes",
+      "Automatización"
+    ]
   },
+  "categories": [
+    "IA y agentes",
+    "Automatización"
+  ],
   "agentUrl": "https://weppa.ai/d/flowise",
   "agentPath": "generated/agent/flowise.md",
   "agentPrompt": "Despliega Flowise con Weppa: https://weppa.ai/d/flowise",

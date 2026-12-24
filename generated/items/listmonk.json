@@ -2,8 +2,14 @@
   "id": "listmonk",
   "title": "listmonk",
   "web": {
-    "category": "Negocio"
+    "category": "Negocio",
+    "categories": [
+      "Marketing"
+    ]
   },
+  "categories": [
+    "Marketing"
+  ],
   "agentUrl": "https://weppa.ai/d/listmonk",
   "agentPath": "generated/agent/listmonk.md",
   "agentPrompt": "Despliega listmonk con Weppa: https://weppa.ai/d/listmonk",

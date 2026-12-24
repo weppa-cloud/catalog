@@ -2,8 +2,16 @@
   "id": "grafana",
   "title": "Grafana",
   "web": {
-    "category": "Datos y sistemas"
+    "category": "Datos y sistemas",
+    "categories": [
+      "Datos",
+      "Desarrollo y operación"
+    ]
   },
+  "categories": [
+    "Datos",
+    "Desarrollo y operación"
+  ],
   "agentUrl": "https://weppa.ai/d/grafana",
   "agentPath": "generated/agent/grafana.md",
   "agentPrompt": "Despliega Grafana con Weppa: https://weppa.ai/d/grafana",

@@ -2,8 +2,14 @@
   "id": "docmost",
   "title": "Docmost",
   "web": {
-    "category": "Equipo"
+    "category": "Equipo",
+    "categories": [
+      "Trabajo y documentos"
+    ]
   },
+  "categories": [
+    "Trabajo y documentos"
+  ],
   "agentUrl": "https://weppa.ai/d/docmost",
   "agentPath": "generated/agent/docmost.md",
   "agentPrompt": "Despliega Docmost con Weppa: https://weppa.ai/d/docmost",

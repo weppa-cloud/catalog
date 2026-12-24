@@ -72,8 +72,16 @@
       "Nombre, país, moneda e impuesto de tu empresa",
       "La foto de al menos un producto",
       "Tu sí para empezar a responder, y una prueba desde otro teléfono"
+    ],
+    "categories": [
+      "Ventas y clientes",
+      "Atención y chat"
     ]
   },
+  "categories": [
+    "Ventas y clientes",
+    "Atención y chat"
+  ],
   "agentUrl": "https://weppa.ai/d/whatsapp-ia-pedidos",
   "agentPath": "generated/agent/whatsapp-ia-pedidos.md",
   "agentPrompt": "Despliega «Toma pedidos por WhatsApp con IA» con Weppa: https://weppa.ai/d/whatsapp-ia-pedidos",

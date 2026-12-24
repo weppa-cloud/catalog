@@ -2,8 +2,14 @@
   "id": "postiz",
   "title": "Postiz",
   "web": {
-    "category": "Negocio"
+    "category": "Negocio",
+    "categories": [
+      "Marketing"
+    ]
   },
+  "categories": [
+    "Marketing"
+  ],
   "agentUrl": "https://weppa.ai/d/postiz",
   "agentPath": "generated/agent/postiz.md",
   "agentPrompt": "Despliega Postiz con Weppa: https://weppa.ai/d/postiz",

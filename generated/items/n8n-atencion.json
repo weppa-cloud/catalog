@@ -54,8 +54,16 @@
       "Crear tu cuenta en Chatwoot y copiar su clave",
       "Una clave de OpenAI",
       "Revisar el flujo y encenderlo"
+    ],
+    "categories": [
+      "Atención y chat",
+      "Automatización"
     ]
   },
+  "categories": [
+    "Atención y chat",
+    "Automatización"
+  ],
   "agentUrl": "https://weppa.ai/d/n8n-atencion",
   "agentPath": "generated/agent/n8n-atencion.md",
   "agentPrompt": "Despliega «Atiende tus chats con n8n detrás» con Weppa: https://weppa.ai/d/n8n-atencion",

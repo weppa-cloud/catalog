@@ -24,8 +24,16 @@
       "Tu correo de Weppa",
       "La clave de tu base y una clave de arranque que inventas tú",
       "Registrarte de primero"
+    ],
+    "categories": [
+      "Datos",
+      "Desarrollo y operación"
     ]
   },
+  "categories": [
+    "Datos",
+    "Desarrollo y operación"
+  ],
   "agentUrl": "https://weppa.ai/d/m1-next-postgres-auth",
   "agentPath": "generated/agent/m1-next-postgres-auth.md",
   "agentPrompt": "Despliega «Tu app web, solo para quien invites» con Weppa: https://weppa.ai/d/m1-next-postgres-auth",

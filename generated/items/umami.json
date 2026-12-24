@@ -2,8 +2,14 @@
   "id": "umami",
   "title": "Umami",
   "web": {
-    "category": "Web"
+    "category": "Web",
+    "categories": [
+      "Marketing"
+    ]
   },
+  "categories": [
+    "Marketing"
+  ],
   "agentUrl": "https://weppa.ai/d/umami",
   "agentPath": "generated/agent/umami.md",
   "agentPrompt": "Despliega Umami con Weppa: https://weppa.ai/d/umami",

@@ -111,6 +111,7 @@ function detail({id, nivel, path, manifest, files, title, knownIssue, requiremen
     title,
     ...(content[id] && {seo: content[id]}),
     ...(web[id] && {web: web[id]}),
+    categories: web[id]?.categories ?? [],
     ...agentReference(id, origin === 'project-manifest' ? `«${title}»` : title),
     ...(knownIssue && {knownIssue}),
     ...(requirements && {requirements}),

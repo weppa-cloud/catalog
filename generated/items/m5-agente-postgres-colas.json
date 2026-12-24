@@ -23,8 +23,16 @@
       "Tu correo de Weppa",
       "La clave de tu base y una clave de arranque que inventas tú",
       "Registrarte de primero"
+    ],
+    "categories": [
+      "IA y agentes",
+      "Desarrollo y operación"
     ]
   },
+  "categories": [
+    "IA y agentes",
+    "Desarrollo y operación"
+  ],
   "agentUrl": "https://weppa.ai/d/m5-agente-postgres-colas",
   "agentPath": "generated/agent/m5-agente-postgres-colas.md",
   "agentPrompt": "Despliega «Una API que trabaja en segundo plano» con Weppa: https://weppa.ai/d/m5-agente-postgres-colas",

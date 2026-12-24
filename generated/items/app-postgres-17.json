@@ -2,8 +2,14 @@
   "id": "app-postgres-17",
   "title": "PostgreSQL",
   "web": {
-    "category": "Datos y sistemas"
+    "category": "Datos y sistemas",
+    "categories": [
+      "Datos"
+    ]
   },
+  "categories": [
+    "Datos"
+  ],
   "agentUrl": "https://weppa.ai/d/app-postgres-17",
   "agentPath": "generated/agent/app-postgres-17.md",
   "agentPrompt": "Despliega PostgreSQL con Weppa: https://weppa.ai/d/app-postgres-17",

@@ -2,8 +2,14 @@
   "id": "vaultwarden",
   "title": "Vaultwarden",
   "web": {
-    "category": "Equipo"
+    "category": "Equipo",
+    "categories": [
+      "Trabajo y documentos"
+    ]
   },
+  "categories": [
+    "Trabajo y documentos"
+  ],
   "agentUrl": "https://weppa.ai/d/vaultwarden",
   "agentPath": "generated/agent/vaultwarden.md",
   "agentPrompt": "Despliega Vaultwarden con Weppa: https://weppa.ai/d/vaultwarden",

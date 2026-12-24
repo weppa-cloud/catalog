@@ -2,8 +2,16 @@
   "id": "dolibarr",
   "title": "Dolibarr",
   "web": {
-    "category": "Negocio"
+    "category": "Negocio",
+    "categories": [
+      "Ventas y clientes",
+      "Facturación y finanzas"
+    ]
   },
+  "categories": [
+    "Ventas y clientes",
+    "Facturación y finanzas"
+  ],
   "agentUrl": "https://weppa.ai/d/dolibarr",
   "agentPath": "generated/agent/dolibarr.md",
   "agentPrompt": "Despliega Dolibarr con Weppa: https://weppa.ai/d/dolibarr",

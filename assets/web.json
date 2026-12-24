@@ -1,342 +1,504 @@
 {
- "documenso": {
-  "profiles": [
-   "consultor"
-  ],
-  "goals": [
-   "vender"
-  ],
-  "category": "Negocio",
-  "summary": "Envía documentos para firmar y guarda cada firma en tu cuenta"
- },
- "erpnext": {
-  "profiles": [
-   "consultor"
-  ],
-  "goals": [
-   "vender"
-  ],
-  "category": "Negocio",
-  "summary": "Contabilidad, ventas, compras e inventario en un solo sistema"
- },
- "frappe-crm": {
-  "profiles": [
-   "consultor"
-  ],
-  "goals": [
-   "vender"
-  ],
-  "category": "Negocio",
-  "summary": "Contactos, oportunidades y seguimiento de ventas"
- },
- "m1-next-postgres-auth": {
-  "profiles": [
-   "creador",
-   "tecnico"
-  ],
-  "goals": [
-   "app"
-  ],
-  "order": 6,
-  "nodes": {
-   "base": {
-    "name": "PostgreSQL",
-    "description": "Tus usuarios y tus datos"
-   },
-   "web": {
-    "name": "Tu app",
-    "description": "La página y el ingreso"
-   }
+  "documenso": {
+    "profiles": [
+      "consultor"
+    ],
+    "goals": [
+      "vender"
+    ],
+    "category": "Negocio",
+    "summary": "Envía documentos para firmar y guarda cada firma en tu cuenta",
+    "categories": [
+      "Trabajo y documentos"
+    ]
   },
-  "asks": [
-   "Tu correo de Weppa",
-   "La clave de tu base y una clave de arranque que inventas tú",
-   "Registrarte de primero"
-  ]
- },
- "m2-front-api-postgres": {
-  "profiles": [
-   "tecnico",
-   "creador"
-  ],
-  "goals": [
-   "app"
-  ],
-  "order": 7,
-  "nodes": {
-   "web": {
-    "name": "Web y API",
-    "description": "La página, las cuentas y los archivos"
-   },
-   "base": {
-    "name": "PostgreSQL",
-    "description": "Todo lo que guardas"
-   }
+  "erpnext": {
+    "profiles": [
+      "consultor"
+    ],
+    "goals": [
+      "vender"
+    ],
+    "category": "Negocio",
+    "summary": "Contabilidad, ventas, compras e inventario en un solo sistema",
+    "categories": [
+      "Ventas y clientes",
+      "Facturación y finanzas"
+    ]
   },
-  "asks": [
-   "Tu correo de Weppa",
-   "La clave de tu base"
-  ]
- },
- "m5-agente-postgres-colas": {
-  "profiles": [
-   "tecnico"
-  ],
-  "goals": [
-   "app"
-  ],
-  "order": 8,
-  "nodes": {
-   "base": {
-    "name": "PostgreSQL",
-    "description": "La fila de trabajos y tus datos"
-   },
-   "api": {
-    "name": "Tu API",
-    "description": "Recibe los trabajos y los hace"
-   }
+  "frappe-crm": {
+    "profiles": [
+      "consultor"
+    ],
+    "goals": [
+      "vender"
+    ],
+    "category": "Negocio",
+    "summary": "Contactos, oportunidades y seguimiento de ventas",
+    "categories": [
+      "Ventas y clientes"
+    ]
   },
-  "asks": [
-   "Tu correo de Weppa",
-   "La clave de tu base y una clave de arranque que inventas tú",
-   "Registrarte de primero"
-  ]
- },
- "n8n-atencion": {
-  "profiles": [
-   "consultor"
-  ],
-  "goals": [
-   "atender"
-  ],
-  "order": 3,
-  "nodes": {
-   "bandeja": {
-    "name": "Chatwoot",
-    "description": "Todos tus chats en una bandeja"
-   },
-   "flujos": {
-    "name": "n8n",
-    "description": "El flujo que responde"
-   }
+  "m1-next-postgres-auth": {
+    "profiles": [
+      "creador",
+      "tecnico"
+    ],
+    "goals": [
+      "app"
+    ],
+    "order": 6,
+    "nodes": {
+      "base": {
+        "name": "PostgreSQL",
+        "description": "Tus usuarios y tus datos"
+      },
+      "web": {
+        "name": "Tu app",
+        "description": "La página y el ingreso"
+      }
+    },
+    "asks": [
+      "Tu correo de Weppa",
+      "La clave de tu base y una clave de arranque que inventas tú",
+      "Registrarte de primero"
+    ],
+    "categories": [
+      "Datos",
+      "Desarrollo y operación"
+    ]
   },
-  "externals": {
-   "openai": "OpenAI"
+  "m2-front-api-postgres": {
+    "profiles": [
+      "tecnico",
+      "creador"
+    ],
+    "goals": [
+      "app"
+    ],
+    "order": 7,
+    "nodes": {
+      "web": {
+        "name": "Web y API",
+        "description": "La página, las cuentas y los archivos"
+      },
+      "base": {
+        "name": "PostgreSQL",
+        "description": "Todo lo que guardas"
+      }
+    },
+    "asks": [
+      "Tu correo de Weppa",
+      "La clave de tu base"
+    ],
+    "categories": [
+      "Datos",
+      "Desarrollo y operación"
+    ]
   },
-  "asks": [
-   "Crear tu cuenta en Chatwoot y copiar su clave",
-   "Una clave de OpenAI",
-   "Revisar el flujo y encenderlo"
-  ]
- },
- "odoo-facturacion-dian": {
-  "profiles": [
-   "consultor"
-  ],
-  "goals": [
-   "vender"
-  ],
-  "order": 4
- },
- "payload": {
-  "profiles": [
-   "creador",
-   "tecnico"
-  ],
-  "goals": [
-   "pagina",
-   "app"
-  ],
-  "category": "Web",
-  "summary": "Un panel para editar el contenido de tu sitio o tu app"
- },
- "plane": {
-  "profiles": [
-   "tecnico",
-   "consultor"
-  ],
-  "goals": [
-   "equipo"
-  ],
-  "category": "Equipo",
-  "summary": "Tareas, ciclos y proyectos de tu equipo en un tablero propio"
- },
- "sitio-con-avisos": {
-  "profiles": [
-   "creador",
-   "consultor"
-  ],
-  "goals": [
-   "pagina",
-   "atender"
-  ],
-  "order": 2,
-  "nodes": {
-   "sitio": {
-    "name": "Weppa Site",
-    "description": "Tu página, hecha con tu agente"
-   },
-   "avisos": {
-    "name": "Aviso por correo",
-    "description": "Te escribe con cada contacto"
-   }
+  "m5-agente-postgres-colas": {
+    "profiles": [
+      "tecnico"
+    ],
+    "goals": [
+      "app"
+    ],
+    "order": 8,
+    "nodes": {
+      "base": {
+        "name": "PostgreSQL",
+        "description": "La fila de trabajos y tus datos"
+      },
+      "api": {
+        "name": "Tu API",
+        "description": "Recibe los trabajos y los hace"
+      }
+    },
+    "asks": [
+      "Tu correo de Weppa",
+      "La clave de tu base y una clave de arranque que inventas tú",
+      "Registrarte de primero"
+    ],
+    "categories": [
+      "IA y agentes",
+      "Desarrollo y operación"
+    ]
   },
-  "asks": [
-   "Tu dominio, si ya tienes uno",
-   "Tu sí para publicar",
-   "Tu sí para recibir un correo por contacto"
-  ]
- },
- "whatsapp-ia-pedidos": {
-  "profiles": [
-   "consultor"
-  ],
-  "goals": [
-   "atender",
-   "vender"
-  ],
-  "order": 1,
-  "nodes": {
-   "bandeja": {
-    "name": "Chatwoot",
-    "description": "La bandeja donde tu equipo ve todo"
-   },
-   "whatsapp": {
-    "name": "Evolution API",
-    "description": "Conecta tu número de WhatsApp"
-   },
-   "erp": {
-    "name": "Odoo 20",
-    "description": "Productos, precios y cotizaciones"
-   },
-   "asistente": {
-    "name": "Asistente con IA",
-    "description": "Responde, cotiza y pasa a una persona"
-   }
+  "n8n-atencion": {
+    "profiles": [
+      "consultor"
+    ],
+    "goals": [
+      "atender"
+    ],
+    "order": 3,
+    "nodes": {
+      "bandeja": {
+        "name": "Chatwoot",
+        "description": "Todos tus chats en una bandeja"
+      },
+      "flujos": {
+        "name": "n8n",
+        "description": "El flujo que responde"
+      }
+    },
+    "externals": {
+      "openai": "OpenAI"
+    },
+    "asks": [
+      "Crear tu cuenta en Chatwoot y copiar su clave",
+      "Una clave de OpenAI",
+      "Revisar el flujo y encenderlo"
+    ],
+    "categories": [
+      "Atención y chat",
+      "Automatización"
+    ]
   },
-  "externals": {
-   "hojas": "Hoja de Google",
-   "openai": "OpenAI"
+  "odoo-facturacion-dian": {
+    "profiles": [
+      "consultor"
+    ],
+    "goals": [
+      "vender"
+    ],
+    "order": 4,
+    "categories": [
+      "Facturación y finanzas"
+    ]
   },
-  "asks": [
-   "Un número de WhatsApp y escanear su código QR",
-   "Una clave de OpenAI",
-   "Crear tu cuenta en Chatwoot y copiar dos claves, la de Chatwoot y la de Odoo",
-   "Tu hoja de preguntas, publicada en Google",
-   "Nombre, país, moneda e impuesto de tu empresa",
-   "La foto de al menos un producto",
-   "Tu sí para empezar a responder, y una prueba desde otro teléfono"
-  ]
- },
- "app-odoo-20": {
-  "category": "Negocio"
- },
- "app-chatwoot": {
-  "category": "Negocio"
- },
- "twenty": {
-  "category": "Negocio"
- },
- "dolibarr": {
-  "category": "Negocio"
- },
- "calcom": {
-  "category": "Negocio"
- },
- "kimai": {
-  "category": "Negocio"
- },
- "mautic": {
-  "category": "Negocio"
- },
- "listmonk": {
-  "category": "Negocio"
- },
- "postiz": {
-  "category": "Negocio"
- },
- "nextcloud": {
-  "category": "Equipo"
- },
- "docmost": {
-  "category": "Equipo"
- },
- "mattermost": {
-  "category": "Equipo"
- },
- "paperless-ngx": {
-  "category": "Equipo"
- },
- "vaultwarden": {
-  "category": "Equipo"
- },
- "wordpress": {
-  "category": "Web"
- },
- "ghost": {
-  "category": "Web"
- },
- "nextjs": {
-  "category": "Web"
- },
- "umami": {
-  "category": "Web"
- },
- "app-postgres-17": {
-  "category": "Datos y sistemas"
- },
- "app-redis": {
-  "category": "Datos y sistemas"
- },
- "nocodb": {
-  "category": "Datos y sistemas"
- },
- "metabase": {
-  "category": "Datos y sistemas"
- },
- "grafana": {
-  "category": "Datos y sistemas"
- },
- "uptime-kuma": {
-  "category": "Datos y sistemas"
- },
- "gitea": {
-  "category": "Datos y sistemas"
- },
- "searxng": {
-  "category": "Datos y sistemas"
- },
- "app-hermes": {
-  "category": "Agentes"
- },
- "app-openclaw": {
-  "category": "Agentes"
- },
- "open-webui": {
-  "category": "Agentes"
- },
- "anythingllm": {
-  "category": "Agentes"
- },
- "flowise": {
-  "category": "Agentes"
- },
- "langflow": {
-  "category": "Agentes"
- },
- "ollama": {
-  "category": "Agentes"
- },
- "app-n8n": {
-  "category": "Automatización"
- },
- "activepieces": {
-  "category": "Automatización"
- },
- "evolution-api": {
-  "category": "Automatización"
- },
- "waha": {
-  "category": "Automatización"
- }
+  "payload": {
+    "profiles": [
+      "creador",
+      "tecnico"
+    ],
+    "goals": [
+      "pagina",
+      "app"
+    ],
+    "category": "Web",
+    "summary": "Un panel para editar el contenido de tu sitio o tu app",
+    "categories": [
+      "Sitios y contenido"
+    ]
+  },
+  "plane": {
+    "profiles": [
+      "tecnico",
+      "consultor"
+    ],
+    "goals": [
+      "equipo"
+    ],
+    "category": "Equipo",
+    "summary": "Tareas, ciclos y proyectos de tu equipo en un tablero propio",
+    "categories": [
+      "Trabajo y documentos"
+    ]
+  },
+  "sitio-con-avisos": {
+    "profiles": [
+      "creador",
+      "consultor"
+    ],
+    "goals": [
+      "pagina",
+      "atender"
+    ],
+    "order": 2,
+    "nodes": {
+      "sitio": {
+        "name": "Weppa Site",
+        "description": "Tu página, hecha con tu agente"
+      },
+      "avisos": {
+        "name": "Aviso por correo",
+        "description": "Te escribe con cada contacto"
+      }
+    },
+    "asks": [
+      "Tu dominio, si ya tienes uno",
+      "Tu sí para publicar",
+      "Tu sí para recibir un correo por contacto"
+    ],
+    "categories": [
+      "Ventas y clientes",
+      "Sitios y contenido"
+    ]
+  },
+  "whatsapp-ia-pedidos": {
+    "profiles": [
+      "consultor"
+    ],
+    "goals": [
+      "atender",
+      "vender"
+    ],
+    "order": 1,
+    "nodes": {
+      "bandeja": {
+        "name": "Chatwoot",
+        "description": "La bandeja donde tu equipo ve todo"
+      },
+      "whatsapp": {
+        "name": "Evolution API",
+        "description": "Conecta tu número de WhatsApp"
+      },
+      "erp": {
+        "name": "Odoo 20",
+        "description": "Productos, precios y cotizaciones"
+      },
+      "asistente": {
+        "name": "Asistente con IA",
+        "description": "Responde, cotiza y pasa a una persona"
+      }
+    },
+    "externals": {
+      "hojas": "Hoja de Google",
+      "openai": "OpenAI"
+    },
+    "asks": [
+      "Un número de WhatsApp y escanear su código QR",
+      "Una clave de OpenAI",
+      "Crear tu cuenta en Chatwoot y copiar dos claves, la de Chatwoot y la de Odoo",
+      "Tu hoja de preguntas, publicada en Google",
+      "Nombre, país, moneda e impuesto de tu empresa",
+      "La foto de al menos un producto",
+      "Tu sí para empezar a responder, y una prueba desde otro teléfono"
+    ],
+    "categories": [
+      "Ventas y clientes",
+      "Atención y chat"
+    ]
+  },
+  "app-odoo-20": {
+    "category": "Negocio",
+    "categories": [
+      "Ventas y clientes",
+      "Facturación y finanzas"
+    ]
+  },
+  "app-chatwoot": {
+    "category": "Negocio",
+    "categories": [
+      "Atención y chat"
+    ]
+  },
+  "twenty": {
+    "category": "Negocio",
+    "categories": [
+      "Ventas y clientes"
+    ]
+  },
+  "dolibarr": {
+    "category": "Negocio",
+    "categories": [
+      "Ventas y clientes",
+      "Facturación y finanzas"
+    ]
+  },
+  "calcom": {
+    "category": "Negocio",
+    "categories": [
+      "Ventas y clientes"
+    ]
+  },
+  "kimai": {
+    "category": "Negocio",
+    "categories": [
+      "Facturación y finanzas",
+      "Trabajo y documentos"
+    ]
+  },
+  "mautic": {
+    "category": "Negocio",
+    "categories": [
+      "Marketing"
+    ]
+  },
+  "listmonk": {
+    "category": "Negocio",
+    "categories": [
+      "Marketing"
+    ]
+  },
+  "postiz": {
+    "category": "Negocio",
+    "categories": [
+      "Marketing"
+    ]
+  },
+  "nextcloud": {
+    "category": "Equipo",
+    "categories": [
+      "Trabajo y documentos"
+    ]
+  },
+  "docmost": {
+    "category": "Equipo",
+    "categories": [
+      "Trabajo y documentos"
+    ]
+  },
+  "mattermost": {
+    "category": "Equipo",
+    "categories": [
+      "Atención y chat",
+      "Trabajo y documentos"
+    ]
+  },
+  "paperless-ngx": {
+    "category": "Equipo",
+    "categories": [
+      "Trabajo y documentos"
+    ]
+  },
+  "vaultwarden": {
+    "category": "Equipo",
+    "categories": [
+      "Trabajo y documentos"
+    ]
+  },
+  "wordpress": {
+    "category": "Web",
+    "categories": [
+      "Sitios y contenido"
+    ]
+  },
+  "ghost": {
+    "category": "Web",
+    "categories": [
+      "Marketing",
+      "Sitios y contenido"
+    ]
+  },
+  "nextjs": {
+    "category": "Web",
+    "categories": [
+      "Desarrollo y operación"
+    ]
+  },
+  "umami": {
+    "category": "Web",
+    "categories": [
+      "Marketing"
+    ]
+  },
+  "app-postgres-17": {
+    "category": "Datos y sistemas",
+    "categories": [
+      "Datos"
+    ]
+  },
+  "app-redis": {
+    "category": "Datos y sistemas",
+    "categories": [
+      "Datos"
+    ]
+  },
+  "nocodb": {
+    "category": "Datos y sistemas",
+    "categories": [
+      "Datos"
+    ]
+  },
+  "metabase": {
+    "category": "Datos y sistemas",
+    "categories": [
+      "Datos"
+    ]
+  },
+  "grafana": {
+    "category": "Datos y sistemas",
+    "categories": [
+      "Datos",
+      "Desarrollo y operación"
+    ]
+  },
+  "uptime-kuma": {
+    "category": "Datos y sistemas",
+    "categories": [
+      "Desarrollo y operación"
+    ]
+  },
+  "gitea": {
+    "category": "Datos y sistemas",
+    "categories": [
+      "Desarrollo y operación"
+    ]
+  },
+  "searxng": {
+    "category": "Datos y sistemas",
+    "categories": [
+      "Desarrollo y operación"
+    ]
+  },
+  "app-hermes": {
+    "category": "Agentes",
+    "categories": [
+      "IA y agentes"
+    ]
+  },
+  "app-openclaw": {
+    "category": "Agentes",
+    "categories": [
+      "IA y agentes"
+    ]
+  },
+  "open-webui": {
+    "category": "Agentes",
+    "categories": [
+      "IA y agentes"
+    ]
+  },
+  "anythingllm": {
+    "category": "Agentes",
+    "categories": [
+      "IA y agentes"
+    ]
+  },
+  "flowise": {
+    "category": "Agentes",
+    "categories": [
+      "IA y agentes",
+      "Automatización"
+    ]
+  },
+  "langflow": {
+    "category": "Agentes",
+    "categories": [
+      "IA y agentes",
+      "Automatización"
+    ]
+  },
+  "ollama": {
+    "category": "Agentes",
+    "categories": [
+      "IA y agentes"
+    ]
+  },
+  "app-n8n": {
+    "category": "Automatización",
+    "categories": [
+      "Automatización"
+    ]
+  },
+  "activepieces": {
+    "category": "Automatización",
+    "categories": [
+      "Automatización"
+    ]
+  },
+  "evolution-api": {
+    "category": "Automatización",
+    "categories": [
+      "Atención y chat"
+    ]
+  },
+  "waha": {
+    "category": "Automatización",
+    "categories": [
+      "Atención y chat"
+    ]
+  }
 }

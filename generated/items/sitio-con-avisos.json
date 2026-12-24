@@ -52,8 +52,16 @@
       "Tu dominio, si ya tienes uno",
       "Tu sí para publicar",
       "Tu sí para recibir un correo por contacto"
+    ],
+    "categories": [
+      "Ventas y clientes",
+      "Sitios y contenido"
     ]
   },
+  "categories": [
+    "Ventas y clientes",
+    "Sitios y contenido"
+  ],
   "agentUrl": "https://weppa.ai/d/sitio-con-avisos",
   "agentPath": "generated/agent/sitio-con-avisos.md",
   "agentPrompt": "Despliega «Una página que te avisa cuando te escriben» con Weppa: https://weppa.ai/d/sitio-con-avisos",

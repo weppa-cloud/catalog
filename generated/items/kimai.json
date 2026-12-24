@@ -2,8 +2,16 @@
   "id": "kimai",
   "title": "Kimai",
   "web": {
-    "category": "Negocio"
+    "category": "Negocio",
+    "categories": [
+      "Facturación y finanzas",
+      "Trabajo y documentos"
+    ]
   },
+  "categories": [
+    "Facturación y finanzas",
+    "Trabajo y documentos"
+  ],
   "agentUrl": "https://weppa.ai/d/kimai",
   "agentPath": "generated/agent/kimai.md",
   "agentPrompt": "Despliega Kimai con Weppa: https://weppa.ai/d/kimai",

@@ -2,8 +2,14 @@
   "id": "waha",
   "title": "WAHA",
   "web": {
-    "category": "Automatización"
+    "category": "Automatización",
+    "categories": [
+      "Atención y chat"
+    ]
   },
+  "categories": [
+    "Atención y chat"
+  ],
   "agentUrl": "https://weppa.ai/d/waha",
   "agentPath": "generated/agent/waha.md",
   "agentPrompt": "Despliega WAHA con Weppa: https://weppa.ai/d/waha",

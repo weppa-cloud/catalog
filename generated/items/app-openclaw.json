@@ -2,8 +2,14 @@
   "id": "app-openclaw",
   "title": "OpenClaw",
   "web": {
-    "category": "Agentes"
+    "category": "Agentes",
+    "categories": [
+      "IA y agentes"
+    ]
   },
+  "categories": [
+    "IA y agentes"
+  ],
   "agentUrl": "https://weppa.ai/d/app-openclaw",
   "agentPath": "generated/agent/app-openclaw.md",
   "agentPrompt": "Despliega OpenClaw con Weppa: https://weppa.ai/d/app-openclaw",

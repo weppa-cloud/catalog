@@ -2,8 +2,14 @@
   "id": "evolution-api",
   "title": "Evolution API",
   "web": {
-    "category": "Automatización"
+    "category": "Automatización",
+    "categories": [
+      "Atención y chat"
+    ]
   },
+  "categories": [
+    "Atención y chat"
+  ],
   "agentUrl": "https://weppa.ai/d/evolution-api",
   "agentPath": "generated/agent/evolution-api.md",
   "agentPrompt": "Despliega Evolution API con Weppa: https://weppa.ai/d/evolution-api",

@@ -2,8 +2,14 @@
   "id": "app-chatwoot",
   "title": "Chatwoot",
   "web": {
-    "category": "Negocio"
+    "category": "Negocio",
+    "categories": [
+      "Atención y chat"
+    ]
   },
+  "categories": [
+    "Atención y chat"
+  ],
   "agentUrl": "https://weppa.ai/d/app-chatwoot",
   "agentPath": "generated/agent/app-chatwoot.md",
   "agentPrompt": "Despliega Chatwoot con Weppa: https://weppa.ai/d/app-chatwoot",
