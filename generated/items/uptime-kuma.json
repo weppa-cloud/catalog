@@ -1,6 +1,9 @@
 {
   "id": "uptime-kuma",
   "title": "Uptime Kuma",
+  "web": {
+    "category": "Datos y sistemas"
+  },
   "agentUrl": "https://weppa.ai/d/uptime-kuma",
   "agentPath": "generated/agent/uptime-kuma.md",
   "agentPrompt": "Despliega Uptime Kuma con Weppa: https://weppa.ai/d/uptime-kuma",

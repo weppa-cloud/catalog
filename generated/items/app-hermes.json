@@ -1,6 +1,9 @@
 {
   "id": "app-hermes",
   "title": "Hermes",
+  "web": {
+    "category": "Agentes"
+  },
   "agentUrl": "https://weppa.ai/d/app-hermes",
   "agentPath": "generated/agent/app-hermes.md",
   "agentPrompt": "Despliega Hermes con Weppa: https://weppa.ai/d/app-hermes",

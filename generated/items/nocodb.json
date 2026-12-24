@@ -1,6 +1,9 @@
 {
   "id": "nocodb",
   "title": "NocoDB",
+  "web": {
+    "category": "Datos y sistemas"
+  },
   "agentUrl": "https://weppa.ai/d/nocodb",
   "agentPath": "generated/agent/nocodb.md",
   "agentPrompt": "Despliega NocoDB con Weppa: https://weppa.ai/d/nocodb",

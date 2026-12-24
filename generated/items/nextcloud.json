@@ -1,6 +1,9 @@
 {
   "id": "nextcloud",
   "title": "Nextcloud",
+  "web": {
+    "category": "Equipo"
+  },
   "agentUrl": "https://weppa.ai/d/nextcloud",
   "agentPath": "generated/agent/nextcloud.md",
   "agentPrompt": "Despliega Nextcloud con Weppa: https://weppa.ai/d/nextcloud",

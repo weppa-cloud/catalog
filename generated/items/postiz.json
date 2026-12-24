@@ -1,6 +1,9 @@
 {
   "id": "postiz",
   "title": "Postiz",
+  "web": {
+    "category": "Negocio"
+  },
   "agentUrl": "https://weppa.ai/d/postiz",
   "agentPath": "generated/agent/postiz.md",
   "agentPrompt": "Despliega Postiz con Weppa: https://weppa.ai/d/postiz",

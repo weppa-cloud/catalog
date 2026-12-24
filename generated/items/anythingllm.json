@@ -1,6 +1,9 @@
 {
   "id": "anythingllm",
   "title": "AnythingLLM",
+  "web": {
+    "category": "Agentes"
+  },
   "agentUrl": "https://weppa.ai/d/anythingllm",
   "agentPath": "generated/agent/anythingllm.md",
   "agentPrompt": "Despliega AnythingLLM con Weppa: https://weppa.ai/d/anythingllm",

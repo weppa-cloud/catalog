@@ -1,6 +1,9 @@
 {
   "id": "gitea",
   "title": "Gitea",
+  "web": {
+    "category": "Datos y sistemas"
+  },
   "agentUrl": "https://weppa.ai/d/gitea",
   "agentPath": "generated/agent/gitea.md",
   "agentPrompt": "Despliega Gitea con Weppa: https://weppa.ai/d/gitea",

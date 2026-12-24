@@ -28,6 +28,30 @@
       }
     ]
   },
+  "web": {
+    "profiles": [
+      "tecnico",
+      "creador"
+    ],
+    "goals": [
+      "app"
+    ],
+    "order": 7,
+    "nodes": {
+      "web": {
+        "name": "Web y API",
+        "description": "La página, las cuentas y los archivos"
+      },
+      "base": {
+        "name": "PostgreSQL",
+        "description": "Todo lo que guardas"
+      }
+    },
+    "asks": [
+      "Tu correo de Weppa",
+      "La clave de tu base"
+    ]
+  },
   "agentUrl": "https://weppa.ai/d/m2-front-api-postgres",
   "agentPath": "generated/agent/m2-front-api-postgres.md",
   "agentPrompt": "Despliega «Web, API y archivos sobre tu propia base» con Weppa: https://weppa.ai/d/m2-front-api-postgres",

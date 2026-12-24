@@ -1,6 +1,9 @@
 {
   "id": "activepieces",
   "title": "Activepieces",
+  "web": {
+    "category": "Automatización"
+  },
   "agentUrl": "https://weppa.ai/d/activepieces",
   "agentPath": "generated/agent/activepieces.md",
   "agentPrompt": "Despliega Activepieces con Weppa: https://weppa.ai/d/activepieces",

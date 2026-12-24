@@ -1,6 +1,9 @@
 {
   "id": "app-odoo-20",
   "title": "Odoo",
+  "web": {
+    "category": "Negocio"
+  },
   "agentUrl": "https://weppa.ai/d/app-odoo-20",
   "agentPath": "generated/agent/app-odoo-20.md",
   "agentPrompt": "Despliega Odoo con Weppa: https://weppa.ai/d/app-odoo-20",

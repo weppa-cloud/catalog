@@ -1,6 +1,9 @@
 {
   "id": "flowise",
   "title": "Flowise",
+  "web": {
+    "category": "Agentes"
+  },
   "agentUrl": "https://weppa.ai/d/flowise",
   "agentPath": "generated/agent/flowise.md",
   "agentPrompt": "Despliega Flowise con Weppa: https://weppa.ai/d/flowise",

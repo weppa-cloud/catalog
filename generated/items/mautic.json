@@ -1,6 +1,9 @@
 {
   "id": "mautic",
   "title": "Mautic",
+  "web": {
+    "category": "Negocio"
+  },
   "agentUrl": "https://weppa.ai/d/mautic",
   "agentPath": "generated/agent/mautic.md",
   "agentPrompt": "Despliega Mautic con Weppa: https://weppa.ai/d/mautic",

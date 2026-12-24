@@ -1,6 +1,9 @@
 {
   "id": "ollama",
   "title": "Ollama",
+  "web": {
+    "category": "Agentes"
+  },
   "agentUrl": "https://weppa.ai/d/ollama",
   "agentPath": "generated/agent/ollama.md",
   "agentPrompt": "Despliega Ollama con Weppa: https://weppa.ai/d/ollama",

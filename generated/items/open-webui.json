@@ -1,6 +1,9 @@
 {
   "id": "open-webui",
   "title": "Open WebUI",
+  "web": {
+    "category": "Agentes"
+  },
   "agentUrl": "https://weppa.ai/d/open-webui",
   "agentPath": "generated/agent/open-webui.md",
   "agentPrompt": "Despliega Open WebUI con Weppa: https://weppa.ai/d/open-webui",

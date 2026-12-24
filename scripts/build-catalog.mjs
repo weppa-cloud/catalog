@@ -89,6 +89,9 @@ for (const [id, {slug, title, description, body, useCases, faq, ...extra}] of Ob
   titles.add(title);
 }
 
+// Presentación en la web (assets/web.json): perfiles, filtros, orden, categoría y nombres de las piezas.
+const web = JSON.parse(readFileSync(join(root, 'assets/web.json'), 'utf8'));
+
 const names = new Set();
 function detail({id, nivel, path, manifest, files, title, knownIssue, requirements, certification, origin = 'project-manifest'}) {
   const {apiVersion, metadata, spec} = manifest;
@@ -107,6 +110,7 @@ function detail({id, nivel, path, manifest, files, title, knownIssue, requiremen
     id,
     title,
     ...(content[id] && {seo: content[id]}),
+    ...(web[id] && {web: web[id]}),
     ...agentReference(id, origin === 'project-manifest' ? `«${title}»` : title),
     ...(knownIssue && {knownIssue}),
     ...(requirements && {requirements}),
@@ -157,6 +161,12 @@ const details = [
     files: [{path: 'project.yaml', bytes: Buffer.byteLength(app.bytes), sha256: hash(app.bytes)}],
   })),
 ];
+for (const [id, {nodes = {}}] of Object.entries(web)) {
+  const item = details.find((one) => one.id === id);
+  if (!item && !JSON.parse(readFileSync(join(root, 'candidates.json'), 'utf8')).some((one) => one.id === id)) throw new Error(`assets/web.json: no existe ${id}`);
+  const unknown = Object.keys(nodes).filter((node) => !item?.visuals?.nodes?.[node]);
+  if (unknown.length) throw new Error(`assets/web.json: ${id} no tiene las piezas ${unknown}`);
+}
 const orphan = Object.keys(content).filter((id) => !details.some((item) => item.id === id));
 if (orphan.length) throw new Error(`Contenido sin ficha: ${orphan.join(', ')}`);
 

@@ -1,6 +1,9 @@
 {
   "id": "docmost",
   "title": "Docmost",
+  "web": {
+    "category": "Equipo"
+  },
   "agentUrl": "https://weppa.ai/d/docmost",
   "agentPath": "generated/agent/docmost.md",
   "agentPrompt": "Despliega Docmost con Weppa: https://weppa.ai/d/docmost",

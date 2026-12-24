@@ -1,6 +1,9 @@
 {
   "id": "dolibarr",
   "title": "Dolibarr",
+  "web": {
+    "category": "Negocio"
+  },
   "agentUrl": "https://weppa.ai/d/dolibarr",
   "agentPath": "generated/agent/dolibarr.md",
   "agentPrompt": "Despliega Dolibarr con Weppa: https://weppa.ai/d/dolibarr",

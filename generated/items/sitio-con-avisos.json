@@ -28,6 +28,32 @@
       }
     ]
   },
+  "web": {
+    "profiles": [
+      "creador",
+      "consultor"
+    ],
+    "goals": [
+      "pagina",
+      "atender"
+    ],
+    "order": 2,
+    "nodes": {
+      "sitio": {
+        "name": "Weppa Site",
+        "description": "Tu página, hecha con tu agente"
+      },
+      "avisos": {
+        "name": "Aviso por correo",
+        "description": "Te escribe con cada contacto"
+      }
+    },
+    "asks": [
+      "Tu dominio, si ya tienes uno",
+      "Tu sí para publicar",
+      "Tu sí para recibir un correo por contacto"
+    ]
+  },
   "agentUrl": "https://weppa.ai/d/sitio-con-avisos",
   "agentPath": "generated/agent/sitio-con-avisos.md",
   "agentPrompt": "Despliega «Una página que te avisa cuando te escriben» con Weppa: https://weppa.ai/d/sitio-con-avisos",

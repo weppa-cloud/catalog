@@ -1,6 +1,9 @@
 {
   "id": "nextjs",
   "title": "Next.js",
+  "web": {
+    "category": "Web"
+  },
   "agentUrl": "https://weppa.ai/d/nextjs",
   "agentPath": "generated/agent/nextjs.md",
   "agentPrompt": "Despliega Next.js con Weppa: https://weppa.ai/d/nextjs",

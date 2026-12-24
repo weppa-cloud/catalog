@@ -1,6 +1,9 @@
 {
   "id": "searxng",
   "title": "SearXNG",
+  "web": {
+    "category": "Datos y sistemas"
+  },
   "agentUrl": "https://weppa.ai/d/searxng",
   "agentPath": "generated/agent/searxng.md",
   "agentPrompt": "Despliega SearXNG con Weppa: https://weppa.ai/d/searxng",

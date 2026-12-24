@@ -29,6 +29,33 @@
       }
     ]
   },
+  "web": {
+    "profiles": [
+      "consultor"
+    ],
+    "goals": [
+      "atender"
+    ],
+    "order": 3,
+    "nodes": {
+      "bandeja": {
+        "name": "Chatwoot",
+        "description": "Todos tus chats en una bandeja"
+      },
+      "flujos": {
+        "name": "n8n",
+        "description": "El flujo que responde"
+      }
+    },
+    "externals": {
+      "openai": "OpenAI"
+    },
+    "asks": [
+      "Crear tu cuenta en Chatwoot y copiar su clave",
+      "Una clave de OpenAI",
+      "Revisar el flujo y encenderlo"
+    ]
+  },
   "agentUrl": "https://weppa.ai/d/n8n-atencion",
   "agentPath": "generated/agent/n8n-atencion.md",
   "agentPrompt": "Despliega «Atiende tus chats con n8n detrás» con Weppa: https://weppa.ai/d/n8n-atencion",

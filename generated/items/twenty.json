@@ -1,6 +1,9 @@
 {
   "id": "twenty",
   "title": "Twenty",
+  "web": {
+    "category": "Negocio"
+  },
   "agentUrl": "https://weppa.ai/d/twenty",
   "agentPath": "generated/agent/twenty.md",
   "agentPrompt": "Despliega Twenty con Weppa: https://weppa.ai/d/twenty",

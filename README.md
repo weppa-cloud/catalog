@@ -44,6 +44,8 @@ Weppa Sites se activa en el nodo Front cuando el proyecto usa sus capacidades. E
 
 Título, descripción, texto y preguntas frecuentes de cada ficha viven en `content/<id>.json` y salen en `generated/items/<id>.json` como `seo`. Las reglas están en [CONTRIBUTING.md](CONTRIBUTING.md).
 
+Los dibujos de cada proyecto salen de su manifiesto. Lo que la web necesita y el manifiesto no dice (perfiles, filtros, orden, categoría y nombres de las piezas) vive en `assets/web.json`.
+
 ## Desarrollo
 
 Requiere Node.js 24. Ejecuta `npm ci`, `npm run build` y `npm run check`. Revisa los diagnósticos en la [guía del manifiesto](projects/README.md). Cada cambio en los archivos de un paquete altera su huella. Las huellas sirven para verificar contenido obtenido desde una revisión confiable.

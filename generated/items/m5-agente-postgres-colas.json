@@ -1,6 +1,30 @@
 {
   "id": "m5-agente-postgres-colas",
   "title": "Una API que trabaja en segundo plano",
+  "web": {
+    "profiles": [
+      "tecnico"
+    ],
+    "goals": [
+      "app"
+    ],
+    "order": 8,
+    "nodes": {
+      "base": {
+        "name": "PostgreSQL",
+        "description": "La fila de trabajos y tus datos"
+      },
+      "api": {
+        "name": "Tu API",
+        "description": "Recibe los trabajos y los hace"
+      }
+    },
+    "asks": [
+      "Tu correo de Weppa",
+      "La clave de tu base y una clave de arranque que inventas tú",
+      "Registrarte de primero"
+    ]
+  },
   "agentUrl": "https://weppa.ai/d/m5-agente-postgres-colas",
   "agentPath": "generated/agent/m5-agente-postgres-colas.md",
   "agentPrompt": "Despliega «Una API que trabaja en segundo plano» con Weppa: https://weppa.ai/d/m5-agente-postgres-colas",

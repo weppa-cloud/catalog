@@ -28,6 +28,15 @@
       }
     ]
   },
+  "web": {
+    "profiles": [
+      "consultor"
+    ],
+    "goals": [
+      "vender"
+    ],
+    "order": 4
+  },
   "agentUrl": "https://weppa.ai/d/odoo-facturacion-dian",
   "agentPath": "generated/agent/odoo-facturacion-dian.md",
   "agentPrompt": "Despliega «Prueba la factura electrónica en Odoo» con Weppa: https://weppa.ai/d/odoo-facturacion-dian",

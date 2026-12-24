@@ -1,6 +1,9 @@
 {
   "id": "ghost",
   "title": "Ghost",
+  "web": {
+    "category": "Web"
+  },
   "agentUrl": "https://weppa.ai/d/ghost",
   "agentPath": "generated/agent/ghost.md",
   "agentPrompt": "Despliega Ghost con Weppa: https://weppa.ai/d/ghost",

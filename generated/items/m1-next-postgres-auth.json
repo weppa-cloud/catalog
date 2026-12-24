@@ -1,6 +1,31 @@
 {
   "id": "m1-next-postgres-auth",
   "title": "Tu app web, solo para quien invites",
+  "web": {
+    "profiles": [
+      "creador",
+      "tecnico"
+    ],
+    "goals": [
+      "app"
+    ],
+    "order": 6,
+    "nodes": {
+      "base": {
+        "name": "PostgreSQL",
+        "description": "Tus usuarios y tus datos"
+      },
+      "web": {
+        "name": "Tu app",
+        "description": "La página y el ingreso"
+      }
+    },
+    "asks": [
+      "Tu correo de Weppa",
+      "La clave de tu base y una clave de arranque que inventas tú",
+      "Registrarte de primero"
+    ]
+  },
   "agentUrl": "https://weppa.ai/d/m1-next-postgres-auth",
   "agentPath": "generated/agent/m1-next-postgres-auth.md",
   "agentPrompt": "Despliega «Tu app web, solo para quien invites» con Weppa: https://weppa.ai/d/m1-next-postgres-auth",

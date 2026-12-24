@@ -1,6 +1,9 @@
 {
   "id": "paperless-ngx",
   "title": "Paperless-ngx",
+  "web": {
+    "category": "Equipo"
+  },
   "agentUrl": "https://weppa.ai/d/paperless-ngx",
   "agentPath": "generated/agent/paperless-ngx.md",
   "agentPrompt": "Despliega Paperless-ngx con Weppa: https://weppa.ai/d/paperless-ngx",

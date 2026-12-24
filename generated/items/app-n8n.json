@@ -1,6 +1,9 @@
 {
   "id": "app-n8n",
   "title": "n8n",
+  "web": {
+    "category": "Automatización"
+  },
   "agentUrl": "https://weppa.ai/d/app-n8n",
   "agentPath": "generated/agent/app-n8n.md",
   "agentPrompt": "Despliega n8n con Weppa: https://weppa.ai/d/app-n8n",

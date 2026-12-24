@@ -1,6 +1,9 @@
 {
   "id": "langflow",
   "title": "Langflow",
+  "web": {
+    "category": "Agentes"
+  },
   "agentUrl": "https://weppa.ai/d/langflow",
   "agentPath": "generated/agent/langflow.md",
   "agentPrompt": "Despliega Langflow con Weppa: https://weppa.ai/d/langflow",

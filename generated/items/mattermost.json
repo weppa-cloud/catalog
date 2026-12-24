@@ -1,6 +1,9 @@
 {
   "id": "mattermost",
   "title": "Mattermost",
+  "web": {
+    "category": "Equipo"
+  },
   "agentUrl": "https://weppa.ai/d/mattermost",
   "agentPath": "generated/agent/mattermost.md",
   "agentPrompt": "Despliega Mattermost con Weppa: https://weppa.ai/d/mattermost",

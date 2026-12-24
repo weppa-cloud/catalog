@@ -1,6 +1,9 @@
 {
   "id": "metabase",
   "title": "Metabase",
+  "web": {
+    "category": "Datos y sistemas"
+  },
   "agentUrl": "https://weppa.ai/d/metabase",
   "agentPath": "generated/agent/metabase.md",
   "agentPrompt": "Despliega Metabase con Weppa: https://weppa.ai/d/metabase",

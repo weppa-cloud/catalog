@@ -1,6 +1,9 @@
 {
   "id": "app-redis",
   "title": "Redis",
+  "web": {
+    "category": "Datos y sistemas"
+  },
   "agentUrl": "https://weppa.ai/d/app-redis",
   "agentPath": "generated/agent/app-redis.md",
   "agentPrompt": "Despliega Redis con Weppa: https://weppa.ai/d/app-redis",

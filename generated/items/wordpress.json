@@ -1,6 +1,9 @@
 {
   "id": "wordpress",
   "title": "WordPress",
+  "web": {
+    "category": "Web"
+  },
   "agentUrl": "https://weppa.ai/d/wordpress",
   "agentPath": "generated/agent/wordpress.md",
   "agentPrompt": "Despliega WordPress con Weppa: https://weppa.ai/d/wordpress",

@@ -33,6 +33,47 @@
       }
     ]
   },
+  "web": {
+    "profiles": [
+      "consultor"
+    ],
+    "goals": [
+      "atender",
+      "vender"
+    ],
+    "order": 1,
+    "nodes": {
+      "bandeja": {
+        "name": "Chatwoot",
+        "description": "La bandeja donde tu equipo ve todo"
+      },
+      "whatsapp": {
+        "name": "Evolution API",
+        "description": "Conecta tu número de WhatsApp"
+      },
+      "erp": {
+        "name": "Odoo 20",
+        "description": "Productos, precios y cotizaciones"
+      },
+      "asistente": {
+        "name": "Asistente con IA",
+        "description": "Responde, cotiza y pasa a una persona"
+      }
+    },
+    "externals": {
+      "hojas": "Hoja de Google",
+      "openai": "OpenAI"
+    },
+    "asks": [
+      "Un número de WhatsApp y escanear su código QR",
+      "Una clave de OpenAI",
+      "Crear tu cuenta en Chatwoot y copiar dos claves, la de Chatwoot y la de Odoo",
+      "Tu hoja de preguntas, publicada en Google",
+      "Nombre, país, moneda e impuesto de tu empresa",
+      "La foto de al menos un producto",
+      "Tu sí para empezar a responder, y una prueba desde otro teléfono"
+    ]
+  },
   "agentUrl": "https://weppa.ai/d/whatsapp-ia-pedidos",
   "agentPath": "generated/agent/whatsapp-ia-pedidos.md",
   "agentPrompt": "Despliega «Toma pedidos por WhatsApp con IA» con Weppa: https://weppa.ai/d/whatsapp-ia-pedidos",

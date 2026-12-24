@@ -1,6 +1,9 @@
 {
   "id": "calcom",
   "title": "Cal.com",
+  "web": {
+    "category": "Negocio"
+  },
   "agentUrl": "https://weppa.ai/d/calcom",
   "agentPath": "generated/agent/calcom.md",
   "agentPrompt": "Despliega Cal.com con Weppa: https://weppa.ai/d/calcom",
