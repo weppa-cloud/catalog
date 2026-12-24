@@ -22,8 +22,7 @@
     "category": "Negocio",
     "summary": "Contabilidad, ventas, compras e inventario en un solo sistema",
     "categories": [
-      "Ventas y clientes",
-      "Facturación y finanzas"
+      "Ventas y clientes"
     ]
   },
   "frappe-crm": {
@@ -64,8 +63,7 @@
       "Registrarte de primero"
     ],
     "categories": [
-      "Datos",
-      "Desarrollo y operación"
+      "Datos"
     ]
   },
   "m2-front-api-postgres": {
@@ -92,8 +90,7 @@
       "La clave de tu base"
     ],
     "categories": [
-      "Datos",
-      "Desarrollo y operación"
+      "Datos"
     ]
   },
   "m5-agente-postgres-colas": {
@@ -120,8 +117,7 @@
       "Registrarte de primero"
     ],
     "categories": [
-      "IA y agentes",
-      "Desarrollo y operación"
+      "IA y agentes"
     ]
   },
   "n8n-atencion": {
@@ -151,8 +147,7 @@
       "Revisar el flujo y encenderlo"
     ],
     "categories": [
-      "Atención y chat",
-      "Automatización"
+      "Atención y chat"
     ]
   },
   "odoo-facturacion-dian": {
@@ -222,8 +217,7 @@
       "Tu sí para recibir un correo por contacto"
     ],
     "categories": [
-      "Ventas y clientes",
-      "Sitios y contenido"
+      "Ventas y clientes"
     ]
   },
   "whatsapp-ia-pedidos": {
@@ -267,15 +261,13 @@
       "Tu sí para empezar a responder, y una prueba desde otro teléfono"
     ],
     "categories": [
-      "Ventas y clientes",
-      "Atención y chat"
+      "Ventas y clientes"
     ]
   },
   "app-odoo-20": {
     "category": "Negocio",
     "categories": [
-      "Ventas y clientes",
-      "Facturación y finanzas"
+      "Ventas y clientes"
     ]
   },
   "app-chatwoot": {
@@ -293,8 +285,7 @@
   "dolibarr": {
     "category": "Negocio",
     "categories": [
-      "Ventas y clientes",
-      "Facturación y finanzas"
+      "Ventas y clientes"
     ]
   },
   "calcom": {
@@ -306,8 +297,7 @@
   "kimai": {
     "category": "Negocio",
     "categories": [
-      "Facturación y finanzas",
-      "Trabajo y documentos"
+      "Facturación y finanzas"
     ]
   },
   "mautic": {
@@ -343,8 +333,7 @@
   "mattermost": {
     "category": "Equipo",
     "categories": [
-      "Atención y chat",
-      "Trabajo y documentos"
+      "Atención y chat"
     ]
   },
   "paperless-ngx": {
@@ -368,8 +357,7 @@
   "ghost": {
     "category": "Web",
     "categories": [
-      "Marketing",
-      "Sitios y contenido"
+      "Marketing"
     ]
   },
   "nextjs": {
@@ -411,8 +399,7 @@
   "grafana": {
     "category": "Datos y sistemas",
     "categories": [
-      "Datos",
-      "Desarrollo y operación"
+      "Datos"
     ]
   },
   "uptime-kuma": {
@@ -460,15 +447,13 @@
   "flowise": {
     "category": "Agentes",
     "categories": [
-      "IA y agentes",
-      "Automatización"
+      "IA y agentes"
     ]
   },
   "langflow": {
     "category": "Agentes",
     "categories": [
-      "IA y agentes",
-      "Automatización"
+      "IA y agentes"
     ]
   },
   "ollama": {

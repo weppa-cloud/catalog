@@ -4,13 +4,11 @@
   "web": {
     "category": "Web",
     "categories": [
-      "Marketing",
-      "Sitios y contenido"
+      "Marketing"
     ]
   },
   "categories": [
-    "Marketing",
-    "Sitios y contenido"
+    "Marketing"
   ],
   "agentUrl": "https://weppa.ai/d/ghost",
   "agentPath": "generated/agent/ghost.md",

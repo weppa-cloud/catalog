@@ -4,13 +4,11 @@
   "web": {
     "category": "Equipo",
     "categories": [
-      "Atención y chat",
-      "Trabajo y documentos"
+      "Atención y chat"
     ]
   },
   "categories": [
-    "Atención y chat",
-    "Trabajo y documentos"
+    "Atención y chat"
   ],
   "agentUrl": "https://weppa.ai/d/mattermost",
   "agentPath": "generated/agent/mattermost.md",

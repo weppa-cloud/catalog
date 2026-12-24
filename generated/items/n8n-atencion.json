@@ -56,13 +56,11 @@
       "Revisar el flujo y encenderlo"
     ],
     "categories": [
-      "Atención y chat",
-      "Automatización"
+      "Atención y chat"
     ]
   },
   "categories": [
-    "Atención y chat",
-    "Automatización"
+    "Atención y chat"
   ],
   "agentUrl": "https://weppa.ai/d/n8n-atencion",
   "agentPath": "generated/agent/n8n-atencion.md",

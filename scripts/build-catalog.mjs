@@ -113,7 +113,11 @@ function detail({id, nivel, path, manifest, files, title, knownIssue, requiremen
     title,
     ...(content[id] && {seo: content[id]}),
     ...(web[id] && {web: web[id]}),
-    categories: web[id]?.categories ?? [],
+    categories: (() => {
+      const list = web[id]?.categories ?? [];
+      if (list.length > 1) throw new Error(`Una sola categoría por ficha: ${id}`);
+      return list;
+    })(),
     ...agentReference(id, origin === 'project-manifest' ? `«${title}»` : title),
     ...(knownIssue && {knownIssue}),
     ...(requirements && {requirements}),
@@ -176,11 +180,11 @@ for (const [id, {nodes = {}}] of Object.entries(web)) {
 const orphan = Object.keys(content).filter((id) => !details.some((item) => item.id === id));
 if (orphan.length) throw new Error(`Contenido sin ficha: ${orphan.join(', ')}`);
 
-const index = details.map(({id, title, kind, outcome, useWhen, origin, manifestValidation, verification, verificationLabel, knownIssue, certification, agentUrl, agentPath, agentPrompt}) => ({
-  id, title, kind, outcome, useWhen, origin, manifestValidation, verification, verificationLabel, knownIssue, ...(certification && {certification}), agentUrl, agentPath, agentPrompt, detail: `items/${id}.json`,
+const index = details.map(({id, title, kind, outcome, useWhen, origin, manifestValidation, verification, verificationLabel, knownIssue, certification, agentUrl, agentPath, agentPrompt, categories}) => ({
+  id, title, kind, outcome, useWhen, origin, manifestValidation, verification, verificationLabel, knownIssue, ...(certification && {certification}), agentUrl, agentPath, agentPrompt, categories, detail: `items/${id}.json`,
 }));
 const candidates = JSON.parse(readFileSync(join(root, 'candidates.json'), 'utf8'))
-  .map((candidate) => ({...candidate, visuals: visuals.cards[candidate.id] ?? null}));
+  .map((candidate) => ({...candidate, categories: web[candidate.id]?.categories ?? [], visuals: visuals.cards[candidate.id] ?? null}));
 const publishedIds = new Set(index.map(({id}) => id));
 if (publishedIds.size !== index.length) throw new Error('ID de ficha repetido');
 for (const candidate of candidates) {

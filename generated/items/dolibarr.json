@@ -4,13 +4,11 @@
   "web": {
     "category": "Negocio",
     "categories": [
-      "Ventas y clientes",
-      "Facturación y finanzas"
+      "Ventas y clientes"
     ]
   },
   "categories": [
-    "Ventas y clientes",
-    "Facturación y finanzas"
+    "Ventas y clientes"
   ],
   "agentUrl": "https://weppa.ai/d/dolibarr",
   "agentPath": "generated/agent/dolibarr.md",

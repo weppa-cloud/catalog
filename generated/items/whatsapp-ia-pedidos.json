@@ -74,13 +74,11 @@
       "Tu sí para empezar a responder, y una prueba desde otro teléfono"
     ],
     "categories": [
-      "Ventas y clientes",
-      "Atención y chat"
+      "Ventas y clientes"
     ]
   },
   "categories": [
-    "Ventas y clientes",
-    "Atención y chat"
+    "Ventas y clientes"
   ],
   "agentUrl": "https://weppa.ai/d/whatsapp-ia-pedidos",
   "agentPath": "generated/agent/whatsapp-ia-pedidos.md",

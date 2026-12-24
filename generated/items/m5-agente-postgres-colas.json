@@ -25,13 +25,11 @@
       "Registrarte de primero"
     ],
     "categories": [
-      "IA y agentes",
-      "Desarrollo y operación"
+      "IA y agentes"
     ]
   },
   "categories": [
-    "IA y agentes",
-    "Desarrollo y operación"
+    "IA y agentes"
   ],
   "agentUrl": "https://weppa.ai/d/m5-agente-postgres-colas",
   "agentPath": "generated/agent/m5-agente-postgres-colas.md",

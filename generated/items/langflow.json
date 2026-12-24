@@ -4,13 +4,11 @@
   "web": {
     "category": "Agentes",
     "categories": [
-      "IA y agentes",
-      "Automatización"
+      "IA y agentes"
     ]
   },
   "categories": [
-    "IA y agentes",
-    "Automatización"
+    "IA y agentes"
   ],
   "agentUrl": "https://weppa.ai/d/langflow",
   "agentPath": "generated/agent/langflow.md",

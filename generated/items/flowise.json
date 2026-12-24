@@ -4,13 +4,11 @@
   "web": {
     "category": "Agentes",
     "categories": [
-      "IA y agentes",
-      "Automatización"
+      "IA y agentes"
     ]
   },
   "categories": [
-    "IA y agentes",
-    "Automatización"
+    "IA y agentes"
   ],
   "agentUrl": "https://weppa.ai/d/flowise",
   "agentPath": "generated/agent/flowise.md",

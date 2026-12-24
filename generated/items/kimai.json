@@ -4,13 +4,11 @@
   "web": {
     "category": "Negocio",
     "categories": [
-      "Facturación y finanzas",
-      "Trabajo y documentos"
+      "Facturación y finanzas"
     ]
   },
   "categories": [
-    "Facturación y finanzas",
-    "Trabajo y documentos"
+    "Facturación y finanzas"
   ],
   "agentUrl": "https://weppa.ai/d/kimai",
   "agentPath": "generated/agent/kimai.md",

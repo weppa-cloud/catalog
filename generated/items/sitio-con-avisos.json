@@ -54,13 +54,11 @@
       "Tu sí para recibir un correo por contacto"
     ],
     "categories": [
-      "Ventas y clientes",
-      "Sitios y contenido"
+      "Ventas y clientes"
     ]
   },
   "categories": [
-    "Ventas y clientes",
-    "Sitios y contenido"
+    "Ventas y clientes"
   ],
   "agentUrl": "https://weppa.ai/d/sitio-con-avisos",
   "agentPath": "generated/agent/sitio-con-avisos.md",

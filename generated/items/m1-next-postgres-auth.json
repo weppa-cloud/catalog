@@ -26,13 +26,11 @@
       "Registrarte de primero"
     ],
     "categories": [
-      "Datos",
-      "Desarrollo y operación"
+      "Datos"
     ]
   },
   "categories": [
-    "Datos",
-    "Desarrollo y operación"
+    "Datos"
   ],
   "agentUrl": "https://weppa.ai/d/m1-next-postgres-auth",
   "agentPath": "generated/agent/m1-next-postgres-auth.md",

@@ -52,13 +52,11 @@
       "La clave de tu base"
     ],
     "categories": [
-      "Datos",
-      "Desarrollo y operación"
+      "Datos"
     ]
   },
   "categories": [
-    "Datos",
-    "Desarrollo y operación"
+    "Datos"
   ],
   "agentUrl": "https://weppa.ai/d/m2-front-api-postgres",
   "agentPath": "generated/agent/m2-front-api-postgres.md",

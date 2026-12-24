@@ -35,6 +35,9 @@
       "agentUrl": "https://weppa.ai/d/m1-next-postgres-auth",
       "agentPath": "generated/agent/m1-next-postgres-auth.md",
       "agentPrompt": "Despliega «Tu app web, solo para quien invites» con Weppa: https://weppa.ai/d/m1-next-postgres-auth",
+      "categories": [
+        "Datos"
+      ],
       "detail": "items/m1-next-postgres-auth.json"
     },
     {
@@ -55,6 +58,9 @@
       "agentUrl": "https://weppa.ai/d/m2-front-api-postgres",
       "agentPath": "generated/agent/m2-front-api-postgres.md",
       "agentPrompt": "Despliega «Web, API y archivos sobre tu propia base» con Weppa: https://weppa.ai/d/m2-front-api-postgres",
+      "categories": [
+        "Datos"
+      ],
       "detail": "items/m2-front-api-postgres.json"
     },
     {
@@ -73,6 +79,9 @@
       "agentUrl": "https://weppa.ai/d/m5-agente-postgres-colas",
       "agentPath": "generated/agent/m5-agente-postgres-colas.md",
       "agentPrompt": "Despliega «Una API que trabaja en segundo plano» con Weppa: https://weppa.ai/d/m5-agente-postgres-colas",
+      "categories": [
+        "IA y agentes"
+      ],
       "detail": "items/m5-agente-postgres-colas.json"
     },
     {
@@ -88,6 +97,9 @@
       "agentUrl": "https://weppa.ai/d/n8n-atencion",
       "agentPath": "generated/agent/n8n-atencion.md",
       "agentPrompt": "Despliega «Atiende tus chats con n8n detrás» con Weppa: https://weppa.ai/d/n8n-atencion",
+      "categories": [
+        "Atención y chat"
+      ],
       "detail": "items/n8n-atencion.json"
     },
     {
@@ -103,6 +115,9 @@
       "agentUrl": "https://weppa.ai/d/odoo-facturacion-dian",
       "agentPath": "generated/agent/odoo-facturacion-dian.md",
       "agentPrompt": "Despliega «Prueba la factura electrónica en Odoo» con Weppa: https://weppa.ai/d/odoo-facturacion-dian",
+      "categories": [
+        "Facturación y finanzas"
+      ],
       "detail": "items/odoo-facturacion-dian.json"
     },
     {
@@ -118,6 +133,9 @@
       "agentUrl": "https://weppa.ai/d/sitio-con-avisos",
       "agentPath": "generated/agent/sitio-con-avisos.md",
       "agentPrompt": "Despliega «Una página que te avisa cuando te escriben» con Weppa: https://weppa.ai/d/sitio-con-avisos",
+      "categories": [
+        "Ventas y clientes"
+      ],
       "detail": "items/sitio-con-avisos.json"
     },
     {
@@ -133,6 +151,9 @@
       "agentUrl": "https://weppa.ai/d/whatsapp-ia-pedidos",
       "agentPath": "generated/agent/whatsapp-ia-pedidos.md",
       "agentPrompt": "Despliega «Toma pedidos por WhatsApp con IA» con Weppa: https://weppa.ai/d/whatsapp-ia-pedidos",
+      "categories": [
+        "Ventas y clientes"
+      ],
       "detail": "items/whatsapp-ia-pedidos.json"
     },
     {
@@ -148,6 +169,9 @@
       "agentUrl": "https://weppa.ai/d/app-odoo-20",
       "agentPath": "generated/agent/app-odoo-20.md",
       "agentPrompt": "Despliega Odoo con Weppa: https://weppa.ai/d/app-odoo-20",
+      "categories": [
+        "Ventas y clientes"
+      ],
       "detail": "items/app-odoo-20.json"
     },
     {
@@ -163,6 +187,9 @@
       "agentUrl": "https://weppa.ai/d/app-chatwoot",
       "agentPath": "generated/agent/app-chatwoot.md",
       "agentPrompt": "Despliega Chatwoot con Weppa: https://weppa.ai/d/app-chatwoot",
+      "categories": [
+        "Atención y chat"
+      ],
       "detail": "items/app-chatwoot.json"
     },
     {
@@ -178,6 +205,9 @@
       "agentUrl": "https://weppa.ai/d/twenty",
       "agentPath": "generated/agent/twenty.md",
       "agentPrompt": "Despliega Twenty con Weppa: https://weppa.ai/d/twenty",
+      "categories": [
+        "Ventas y clientes"
+      ],
       "detail": "items/twenty.json"
     },
     {
@@ -193,6 +223,9 @@
       "agentUrl": "https://weppa.ai/d/dolibarr",
       "agentPath": "generated/agent/dolibarr.md",
       "agentPrompt": "Despliega Dolibarr con Weppa: https://weppa.ai/d/dolibarr",
+      "categories": [
+        "Ventas y clientes"
+      ],
       "detail": "items/dolibarr.json"
     },
     {
@@ -208,6 +241,9 @@
       "agentUrl": "https://weppa.ai/d/calcom",
       "agentPath": "generated/agent/calcom.md",
       "agentPrompt": "Despliega Cal.com con Weppa: https://weppa.ai/d/calcom",
+      "categories": [
+        "Ventas y clientes"
+      ],
       "detail": "items/calcom.json"
     },
     {
@@ -223,6 +259,9 @@
       "agentUrl": "https://weppa.ai/d/kimai",
       "agentPath": "generated/agent/kimai.md",
       "agentPrompt": "Despliega Kimai con Weppa: https://weppa.ai/d/kimai",
+      "categories": [
+        "Facturación y finanzas"
+      ],
       "detail": "items/kimai.json"
     },
     {
@@ -238,6 +277,9 @@
       "agentUrl": "https://weppa.ai/d/mautic",
       "agentPath": "generated/agent/mautic.md",
       "agentPrompt": "Despliega Mautic con Weppa: https://weppa.ai/d/mautic",
+      "categories": [
+        "Marketing"
+      ],
       "detail": "items/mautic.json"
     },
     {
@@ -253,6 +295,9 @@
       "agentUrl": "https://weppa.ai/d/listmonk",
       "agentPath": "generated/agent/listmonk.md",
       "agentPrompt": "Despliega listmonk con Weppa: https://weppa.ai/d/listmonk",
+      "categories": [
+        "Marketing"
+      ],
       "detail": "items/listmonk.json"
     },
     {
@@ -268,6 +313,9 @@
       "agentUrl": "https://weppa.ai/d/postiz",
       "agentPath": "generated/agent/postiz.md",
       "agentPrompt": "Despliega Postiz con Weppa: https://weppa.ai/d/postiz",
+      "categories": [
+        "Marketing"
+      ],
       "detail": "items/postiz.json"
     },
     {
@@ -283,6 +331,9 @@
       "agentUrl": "https://weppa.ai/d/nextcloud",
       "agentPath": "generated/agent/nextcloud.md",
       "agentPrompt": "Despliega Nextcloud con Weppa: https://weppa.ai/d/nextcloud",
+      "categories": [
+        "Trabajo y documentos"
+      ],
       "detail": "items/nextcloud.json"
     },
     {
@@ -298,6 +349,9 @@
       "agentUrl": "https://weppa.ai/d/docmost",
       "agentPath": "generated/agent/docmost.md",
       "agentPrompt": "Despliega Docmost con Weppa: https://weppa.ai/d/docmost",
+      "categories": [
+        "Trabajo y documentos"
+      ],
       "detail": "items/docmost.json"
     },
     {
@@ -313,6 +367,9 @@
       "agentUrl": "https://weppa.ai/d/mattermost",
       "agentPath": "generated/agent/mattermost.md",
       "agentPrompt": "Despliega Mattermost con Weppa: https://weppa.ai/d/mattermost",
+      "categories": [
+        "Atención y chat"
+      ],
       "detail": "items/mattermost.json"
     },
     {
@@ -328,6 +385,9 @@
       "agentUrl": "https://weppa.ai/d/paperless-ngx",
       "agentPath": "generated/agent/paperless-ngx.md",
       "agentPrompt": "Despliega Paperless-ngx con Weppa: https://weppa.ai/d/paperless-ngx",
+      "categories": [
+        "Trabajo y documentos"
+      ],
       "detail": "items/paperless-ngx.json"
     },
     {
@@ -343,6 +403,9 @@
       "agentUrl": "https://weppa.ai/d/vaultwarden",
       "agentPath": "generated/agent/vaultwarden.md",
       "agentPrompt": "Despliega Vaultwarden con Weppa: https://weppa.ai/d/vaultwarden",
+      "categories": [
+        "Trabajo y documentos"
+      ],
       "detail": "items/vaultwarden.json"
     },
     {
@@ -358,6 +421,9 @@
       "agentUrl": "https://weppa.ai/d/wordpress",
       "agentPath": "generated/agent/wordpress.md",
       "agentPrompt": "Despliega WordPress con Weppa: https://weppa.ai/d/wordpress",
+      "categories": [
+        "Sitios y contenido"
+      ],
       "detail": "items/wordpress.json"
     },
     {
@@ -373,6 +439,9 @@
       "agentUrl": "https://weppa.ai/d/ghost",
       "agentPath": "generated/agent/ghost.md",
       "agentPrompt": "Despliega Ghost con Weppa: https://weppa.ai/d/ghost",
+      "categories": [
+        "Marketing"
+      ],
       "detail": "items/ghost.json"
     },
     {
@@ -388,6 +457,9 @@
       "agentUrl": "https://weppa.ai/d/nextjs",
       "agentPath": "generated/agent/nextjs.md",
       "agentPrompt": "Despliega Next.js con Weppa: https://weppa.ai/d/nextjs",
+      "categories": [
+        "Desarrollo y operación"
+      ],
       "detail": "items/nextjs.json"
     },
     {
@@ -403,6 +475,9 @@
       "agentUrl": "https://weppa.ai/d/umami",
       "agentPath": "generated/agent/umami.md",
       "agentPrompt": "Despliega Umami con Weppa: https://weppa.ai/d/umami",
+      "categories": [
+        "Marketing"
+      ],
       "detail": "items/umami.json"
     },
     {
@@ -418,6 +493,9 @@
       "agentUrl": "https://weppa.ai/d/app-postgres-17",
       "agentPath": "generated/agent/app-postgres-17.md",
       "agentPrompt": "Despliega PostgreSQL con Weppa: https://weppa.ai/d/app-postgres-17",
+      "categories": [
+        "Datos"
+      ],
       "detail": "items/app-postgres-17.json"
     },
     {
@@ -433,6 +511,9 @@
       "agentUrl": "https://weppa.ai/d/app-redis",
       "agentPath": "generated/agent/app-redis.md",
       "agentPrompt": "Despliega Redis con Weppa: https://weppa.ai/d/app-redis",
+      "categories": [
+        "Datos"
+      ],
       "detail": "items/app-redis.json"
     },
     {
@@ -448,6 +529,9 @@
       "agentUrl": "https://weppa.ai/d/nocodb",
       "agentPath": "generated/agent/nocodb.md",
       "agentPrompt": "Despliega NocoDB con Weppa: https://weppa.ai/d/nocodb",
+      "categories": [
+        "Datos"
+      ],
       "detail": "items/nocodb.json"
     },
     {
@@ -463,6 +547,9 @@
       "agentUrl": "https://weppa.ai/d/metabase",
       "agentPath": "generated/agent/metabase.md",
       "agentPrompt": "Despliega Metabase con Weppa: https://weppa.ai/d/metabase",
+      "categories": [
+        "Datos"
+      ],
       "detail": "items/metabase.json"
     },
     {
@@ -478,6 +565,9 @@
       "agentUrl": "https://weppa.ai/d/grafana",
       "agentPath": "generated/agent/grafana.md",
       "agentPrompt": "Despliega Grafana con Weppa: https://weppa.ai/d/grafana",
+      "categories": [
+        "Datos"
+      ],
       "detail": "items/grafana.json"
     },
     {
@@ -493,6 +583,9 @@
       "agentUrl": "https://weppa.ai/d/uptime-kuma",
       "agentPath": "generated/agent/uptime-kuma.md",
       "agentPrompt": "Despliega Uptime Kuma con Weppa: https://weppa.ai/d/uptime-kuma",
+      "categories": [
+        "Desarrollo y operación"
+      ],
       "detail": "items/uptime-kuma.json"
     },
     {
@@ -508,6 +601,9 @@
       "agentUrl": "https://weppa.ai/d/gitea",
       "agentPath": "generated/agent/gitea.md",
       "agentPrompt": "Despliega Gitea con Weppa: https://weppa.ai/d/gitea",
+      "categories": [
+        "Desarrollo y operación"
+      ],
       "detail": "items/gitea.json"
     },
     {
@@ -523,6 +619,9 @@
       "agentUrl": "https://weppa.ai/d/searxng",
       "agentPath": "generated/agent/searxng.md",
       "agentPrompt": "Despliega SearXNG con Weppa: https://weppa.ai/d/searxng",
+      "categories": [
+        "Desarrollo y operación"
+      ],
       "detail": "items/searxng.json"
     },
     {
@@ -538,6 +637,9 @@
       "agentUrl": "https://weppa.ai/d/app-hermes",
       "agentPath": "generated/agent/app-hermes.md",
       "agentPrompt": "Despliega Hermes con Weppa: https://weppa.ai/d/app-hermes",
+      "categories": [
+        "IA y agentes"
+      ],
       "detail": "items/app-hermes.json"
     },
     {
@@ -553,6 +655,9 @@
       "agentUrl": "https://weppa.ai/d/app-openclaw",
       "agentPath": "generated/agent/app-openclaw.md",
       "agentPrompt": "Despliega OpenClaw con Weppa: https://weppa.ai/d/app-openclaw",
+      "categories": [
+        "IA y agentes"
+      ],
       "detail": "items/app-openclaw.json"
     },
     {
@@ -568,6 +673,9 @@
       "agentUrl": "https://weppa.ai/d/open-webui",
       "agentPath": "generated/agent/open-webui.md",
       "agentPrompt": "Despliega Open WebUI con Weppa: https://weppa.ai/d/open-webui",
+      "categories": [
+        "IA y agentes"
+      ],
       "detail": "items/open-webui.json"
     },
     {
@@ -583,6 +691,9 @@
       "agentUrl": "https://weppa.ai/d/anythingllm",
       "agentPath": "generated/agent/anythingllm.md",
       "agentPrompt": "Despliega AnythingLLM con Weppa: https://weppa.ai/d/anythingllm",
+      "categories": [
+        "IA y agentes"
+      ],
       "detail": "items/anythingllm.json"
     },
     {
@@ -598,6 +709,9 @@
       "agentUrl": "https://weppa.ai/d/flowise",
       "agentPath": "generated/agent/flowise.md",
       "agentPrompt": "Despliega Flowise con Weppa: https://weppa.ai/d/flowise",
+      "categories": [
+        "IA y agentes"
+      ],
       "detail": "items/flowise.json"
     },
     {
@@ -613,6 +727,9 @@
       "agentUrl": "https://weppa.ai/d/langflow",
       "agentPath": "generated/agent/langflow.md",
       "agentPrompt": "Despliega Langflow con Weppa: https://weppa.ai/d/langflow",
+      "categories": [
+        "IA y agentes"
+      ],
       "detail": "items/langflow.json"
     },
     {
@@ -628,6 +745,9 @@
       "agentUrl": "https://weppa.ai/d/ollama",
       "agentPath": "generated/agent/ollama.md",
       "agentPrompt": "Despliega Ollama con Weppa: https://weppa.ai/d/ollama",
+      "categories": [
+        "IA y agentes"
+      ],
       "detail": "items/ollama.json"
     },
     {
@@ -643,6 +763,9 @@
       "agentUrl": "https://weppa.ai/d/app-n8n",
       "agentPath": "generated/agent/app-n8n.md",
       "agentPrompt": "Despliega n8n con Weppa: https://weppa.ai/d/app-n8n",
+      "categories": [
+        "Automatización"
+      ],
       "detail": "items/app-n8n.json"
     },
     {
@@ -658,6 +781,9 @@
       "agentUrl": "https://weppa.ai/d/activepieces",
       "agentPath": "generated/agent/activepieces.md",
       "agentPrompt": "Despliega Activepieces con Weppa: https://weppa.ai/d/activepieces",
+      "categories": [
+        "Automatización"
+      ],
       "detail": "items/activepieces.json"
     },
     {
@@ -673,6 +799,9 @@
       "agentUrl": "https://weppa.ai/d/evolution-api",
       "agentPath": "generated/agent/evolution-api.md",
       "agentPrompt": "Despliega Evolution API con Weppa: https://weppa.ai/d/evolution-api",
+      "categories": [
+        "Atención y chat"
+      ],
       "detail": "items/evolution-api.json"
     },
     {
@@ -688,6 +817,9 @@
       "agentUrl": "https://weppa.ai/d/waha",
       "agentPath": "generated/agent/waha.md",
       "agentPrompt": "Despliega WAHA con Weppa: https://weppa.ai/d/waha",
+      "categories": [
+        "Atención y chat"
+      ],
       "detail": "items/waha.json"
     }
   ],
@@ -698,6 +830,9 @@
       "license": "AGPL-3.0",
       "origin": "no-recipe",
       "verification": "untested",
+      "categories": [
+        "Trabajo y documentos"
+      ],
       "visuals": {
         "nodes": {
           "firma": {
@@ -713,6 +848,9 @@
       "license": "GPL-3.0",
       "origin": "no-recipe",
       "verification": "untested",
+      "categories": [
+        "Ventas y clientes"
+      ],
       "visuals": {
         "nodes": {
           "negocio": {
@@ -728,6 +866,9 @@
       "license": "AGPL-3.0",
       "origin": "no-recipe",
       "verification": "untested",
+      "categories": [
+        "Ventas y clientes"
+      ],
       "visuals": {
         "nodes": {
           "negocio": {
@@ -743,6 +884,9 @@
       "license": "MIT",
       "origin": "no-recipe",
       "verification": "untested",
+      "categories": [
+        "Sitios y contenido"
+      ],
       "visuals": {
         "nodes": {
           "panel": {
@@ -758,6 +902,9 @@
       "license": "AGPL-3.0",
       "origin": "no-recipe",
       "verification": "untested",
+      "categories": [
+        "Trabajo y documentos"
+      ],
       "visuals": {
         "nodes": {
           "tablero": {

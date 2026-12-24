@@ -4,13 +4,11 @@
   "web": {
     "category": "Datos y sistemas",
     "categories": [
-      "Datos",
-      "Desarrollo y operación"
+      "Datos"
     ]
   },
   "categories": [
-    "Datos",
-    "Desarrollo y operación"
+    "Datos"
   ],
   "agentUrl": "https://weppa.ai/d/grafana",
   "agentPath": "generated/agent/grafana.md",
