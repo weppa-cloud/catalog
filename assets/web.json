@@ -38,7 +38,7 @@
       "Ventas y clientes"
     ]
   },
-  "m1-next-postgres-auth": {
+  "m1-next-postgres-auth": {"steps": {"pegar-clave-base": "En Weppa, en las claves de tu app web, escribe la clave de tu base, tu correo de Weppa y una clave de arranque de 24 caracteres o más que inventas tú", "handoff": "Abre la dirección de tu app y regístrate con tu correo y tu clave de arranque. Solo tú invitas, y cada invitación sirve una vez. Para publicar un cambio, pídeselo a tu agente"},"checks": {"registro": "Nadie entra sin iniciar sesión ni se registra sin invitación, y sin tu clave de arranque nadie puede quedar como dueño. Un usuario de prueba se registra, entra y crea, edita y borra un dato"},
     "profiles": [
       "creador",
       "tecnico"
@@ -220,7 +220,7 @@
       "Ventas y clientes"
     ]
   },
-  "whatsapp-ia-pedidos": {
+  "whatsapp-ia-pedidos": {"steps": {"handoff": null},
     "profiles": [
       "consultor"
     ],

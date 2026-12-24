@@ -89,7 +89,7 @@
       }
     }
   },
-  "recommendedEngine": null,
+  "recommendedEngine": "lite",
   "manifest": {
     "name": "weppa.frontend-api-postgres",
     "version": "1.1.3",
@@ -228,7 +228,7 @@
       "id": "pegar-clave-base",
       "who": "owner",
       "action": "paste-secret",
-      "text": "Pegar una clave en Weppa",
+      "text": "El dueño pega, en UN formulario de claves de la app web (no de la base), nombre db-password (guion), la clave inicial de la base en PGPASSWORD y su correo de Weppa en PGUSER",
       "target": "web-usa-clave-base"
     },
     {

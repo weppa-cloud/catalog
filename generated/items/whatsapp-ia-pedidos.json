@@ -34,6 +34,9 @@
     ]
   },
   "web": {
+    "steps": {
+      "handoff": null
+    },
     "profiles": [
       "consultor"
     ],
@@ -116,7 +119,7 @@
       }
     }
   },
-  "recommendedEngine": null,
+  "recommendedEngine": "pro",
   "manifest": {
     "name": "weppa.whatsapp-ia-pedidos",
     "version": "1.0.1",
@@ -337,7 +340,7 @@
       "id": "crear-cuenta",
       "who": "owner",
       "action": "manual",
-      "text": "Un paso a mano",
+      "text": "Entrar a Chatwoot con la contraseña inicial y crear la cuenta del negocio",
       "target": "bandeja"
     },
     {
@@ -401,7 +404,7 @@
       "id": "fotos",
       "who": "owner",
       "action": "manual",
-      "text": "Un paso a mano",
+      "text": "Subir la foto de al menos un producto",
       "target": "erp",
       "dependsOn": [
         "empresa"
@@ -452,7 +455,7 @@
       "id": "encender",
       "who": "owner",
       "action": "confirm",
-      "text": "Revisar y confirmar",
+      "text": "Responder a clientes; los mensajes se envían a OpenAI y se crean cotizaciones en Odoo",
       "target": "asistente"
     },
     {
@@ -475,22 +478,12 @@
       "id": "probar",
       "who": "owner",
       "action": "test",
-      "text": "Probar que funciona",
+      "text": "Pedir por WhatsApp desde otro teléfono: precio, foto, pedido, PDF y queja",
       "target": "bandeja",
       "dependsOn": [
         "activar",
         "escanear",
         "fotos"
-      ]
-    },
-    {
-      "id": "handoff",
-      "who": "owner",
-      "action": "manual",
-      "text": "Un paso a mano",
-      "target": "erp",
-      "dependsOn": [
-        "probar"
       ]
     }
   ],

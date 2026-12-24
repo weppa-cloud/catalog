@@ -95,8 +95,10 @@ for (const [id, {slug, title, description, body, useCases, faq, ...extra}] of Ob
 const web = JSON.parse(readFileSync(join(root, 'assets/web.json'), 'utf8'));
 
 const names = new Set();
+const SIZES = ['cero', 'lite', 'pro', 'max', 'ultra'];
 function detail({id, nivel, path, manifest, files, title, knownIssue, requirements, certification, origin = 'project-manifest'}) {
   const {apiVersion, metadata, spec} = manifest;
+  const card = id;
   if (names.has(metadata.name)) throw new Error(`Nombre de manifiesto repetido: ${metadata.name}`);
   names.add(metadata.name);
   const sha256 = hash(JSON.stringify({files, pieces}));
@@ -131,7 +133,10 @@ function detail({id, nivel, path, manifest, files, title, knownIssue, requiremen
     minimumManifestLevel: nivel,
     certification: certification ? {...certification, evidencePath} : null,
     visuals: visuals.cards[id] ?? null,
-    recommendedEngine: null,
+    // El mayor tamaño mínimo de sus apps; si ninguna lo declara, null.
+    recommendedEngine: Object.values(spec.apps ?? {})
+      .map((app) => app.size?.min ?? piecesData.items.find((piece) => piece.id === (app.recipe ?? app.template))?.minSize)
+      .reduce((top, size) => SIZES.indexOf(size) > SIZES.indexOf(top) ? size : top, null),
     manifest: {
       name: metadata.name, version: metadata.version, apiVersion,
       formatVersion: VERSION, path, sha256, files,
@@ -142,11 +147,16 @@ function detail({id, nivel, path, manifest, files, title, knownIssue, requiremen
     automations: Object.keys(spec.automations ?? {}),
     externals: spec.externals ?? {},
     links: spec.links ?? [],
-    steps: (spec.steps ?? []).map(({id, who, do: action, target, dependsOn}) => {
+    steps: (spec.steps ?? []).flatMap(({id: stepId, who, do: action, text, target, dependsOn}) => {
       if (!stepText[action]) throw new Error(`Paso sin texto en assets/steps.json: ${action}`);
-      return {id, who, action, text: stepText[action], target, dependsOn};
+      // web.json puede reescribir un paso o quitarlo (null) sin tocar el paquete publicado.
+      const override = web[card]?.steps?.[stepId];
+      if (override === null) return [];
+      // Los pasos del dueño se leen como los escribió el manifiesto; los demás, con la frase de su acción.
+      const own = override ?? (who === 'owner' ? text : undefined);
+      return [{id: stepId, who, action, text: own ?? stepText[action], target, dependsOn}];
     }),
-    checks: spec.checks ?? [],
+    checks: (spec.checks ?? []).map((check) => ({...check, expect: web[card]?.checks?.[check.id] ?? check.expect})),
   };
 }
 

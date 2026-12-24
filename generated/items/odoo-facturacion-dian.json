@@ -66,7 +66,7 @@
       }
     }
   },
-  "recommendedEngine": null,
+  "recommendedEngine": "pro",
   "manifest": {
     "name": "weppa.odoo-dian",
     "version": "1.0.1",
@@ -103,7 +103,7 @@
       "id": "origen",
       "who": "owner",
       "action": "manual",
-      "text": "Un paso a mano",
+      "text": "Dar al agente el repositorio, el commit y la carpeta de los dos módulos DIAN",
       "target": "erp"
     },
     {
@@ -120,7 +120,7 @@
       "id": "dependencias",
       "who": "owner",
       "action": "manual",
-      "text": "Un paso a mano",
+      "text": "Autorizar en el chat los módulos adicionales que la instalación arrastra",
       "target": "erp",
       "dependsOn": [
         "origen"
@@ -130,7 +130,7 @@
       "id": "empresa",
       "who": "owner",
       "action": "manual",
-      "text": "Un paso a mano",
+      "text": "Español, datos de la empresa y RUT, plan contable de Colombia y diario con documentos",
       "target": "erp",
       "dependsOn": [
         "instalar"
@@ -140,7 +140,7 @@
       "id": "dian",
       "who": "owner",
       "action": "manual",
-      "text": "Un paso a mano",
+      "text": "Modo demostración, software, PIN, resolución, rango y clave técnica de ejemplo",
       "target": "erp",
       "dependsOn": [
         "empresa"
@@ -150,7 +150,7 @@
       "id": "datos",
       "who": "owner",
       "action": "manual",
-      "text": "Un paso a mano",
+      "text": "Crear un cliente y un producto de prueba con código",
       "target": "erp",
       "dependsOn": [
         "dian"
@@ -160,7 +160,7 @@
       "id": "probar",
       "who": "owner",
       "action": "test",
-      "text": "Probar que funciona",
+      "text": "Emitir una factura y revisar el estado Aceptado y el PDF",
       "target": "erp",
       "dependsOn": [
         "datos"

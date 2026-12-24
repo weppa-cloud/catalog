@@ -86,7 +86,7 @@
       }
     }
   },
-  "recommendedEngine": null,
+  "recommendedEngine": "pro",
   "manifest": {
     "name": "weppa.n8n-atencion",
     "version": "1.0.1",
@@ -179,14 +179,14 @@
       "id": "crear-cuenta",
       "who": "owner",
       "action": "manual",
-      "text": "Un paso a mano",
+      "text": "Entrar a Chatwoot y crear tu cuenta",
       "target": "bandeja"
     },
     {
       "id": "cred-chatwoot",
       "who": "owner",
       "action": "create-credential",
-      "text": "Crear una credencial",
+      "text": "Credencial de cabecera llamada chatwoot",
       "target": "flujos-uses-secret-chatwoot-token",
       "dependsOn": [
         "crear-cuenta"
@@ -196,7 +196,7 @@
       "id": "cred-openai",
       "who": "owner",
       "action": "create-credential",
-      "text": "Crear una credencial",
+      "text": "Credencial de cabecera llamada openai",
       "target": "flujos-uses-secret-openai-key"
     },
     {
@@ -217,7 +217,7 @@
       "id": "encender",
       "who": "owner",
       "action": "enable",
-      "text": "Encender la automatización",
+      "text": "Revisar destinos de red y activar el flujo",
       "target": "flujos",
       "dependsOn": [
         "cred-chatwoot",

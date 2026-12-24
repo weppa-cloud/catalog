@@ -87,7 +87,7 @@
       }
     }
   },
-  "recommendedEngine": null,
+  "recommendedEngine": "lite",
   "manifest": {
     "name": "weppa.sitio-con-avisos",
     "version": "1.0.0",
@@ -162,7 +162,7 @@
       "id": "publicar",
       "who": "owner",
       "action": "confirm",
-      "text": "Revisar y confirmar",
+      "text": "Publicar el sitio",
       "target": "sitio",
       "dependsOn": [
         "disenar"
@@ -179,7 +179,7 @@
       "id": "encender",
       "who": "owner",
       "action": "confirm",
-      "text": "Revisar y confirmar",
+      "text": "Recibir un correo por cada contacto",
       "target": "avisos",
       "dependsOn": [
         "publicar"

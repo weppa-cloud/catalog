@@ -2,6 +2,13 @@
   "id": "m1-next-postgres-auth",
   "title": "Tu app web, solo para quien invites",
   "web": {
+    "steps": {
+      "pegar-clave-base": "En Weppa, en las claves de tu app web, escribe la clave de tu base, tu correo de Weppa y una clave de arranque de 24 caracteres o más que inventas tú",
+      "handoff": "Abre la dirección de tu app y regístrate con tu correo y tu clave de arranque. Solo tú invitas, y cada invitación sirve una vez. Para publicar un cambio, pídeselo a tu agente"
+    },
+    "checks": {
+      "registro": "Nadie entra sin iniciar sesión ni se registra sin invitación, y sin tu clave de arranque nadie puede quedar como dueño. Un usuario de prueba se registra, entra y crea, edita y borra un dato"
+    },
     "profiles": [
       "creador",
       "tecnico"
@@ -59,7 +66,7 @@
       }
     }
   },
-  "recommendedEngine": null,
+  "recommendedEngine": "lite",
   "manifest": {
     "name": "weppa.web-postgres-login",
     "version": "1.0.8",
@@ -218,7 +225,7 @@
       "id": "pegar-clave-base",
       "who": "owner",
       "action": "paste-secret",
-      "text": "Pegar una clave en Weppa",
+      "text": "En Weppa, en las claves de tu app web, escribe la clave de tu base, tu correo de Weppa y una clave de arranque de 24 caracteres o más que inventas tú",
       "target": "usa-clave-base"
     },
     {
@@ -235,7 +242,7 @@
       "id": "handoff",
       "who": "owner",
       "action": "manual",
-      "text": "Un paso a mano",
+      "text": "Abre la dirección de tu app y regístrate con tu correo y tu clave de arranque. Solo tú invitas, y cada invitación sirve una vez. Para publicar un cambio, pídeselo a tu agente",
       "target": "web",
       "dependsOn": [
         "desplegar"
@@ -253,7 +260,7 @@
       "id": "registro",
       "kind": "e2e",
       "target": "web",
-      "expect": "Sin sesión responde 401; un correo invitado sin token no se registra; el correo del dueño sin el token de arranque no se registra; un usuario de prueba se registra, entra y crea, edita y borra un dato",
+      "expect": "Nadie entra sin iniciar sesión ni se registra sin invitación, y sin tu clave de arranque nadie puede quedar como dueño. Un usuario de prueba se registra, entra y crea, edita y borra un dato",
       "covers": [
         "web:code",
         "desplegar"

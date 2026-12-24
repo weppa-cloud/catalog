@@ -30,7 +30,7 @@
       }
     }
   },
-  "recommendedEngine": null,
+  "recommendedEngine": "pro",
   "manifest": {
     "name": "weppa.solo-metabase",
     "version": "1.0.0",
@@ -62,7 +62,7 @@
       "id": "probar",
       "who": "owner",
       "action": "test",
-      "text": "Probar que funciona",
+      "text": "Abrir la app y hacer una prueba corta",
       "target": "app"
     }
   ],

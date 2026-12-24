@@ -41,3 +41,5 @@ Al revisar se comprueba además que:
 Cada acción de un paso (`do:`) tiene su frase en `assets/steps.json`. Si añades una acción, añade su texto: sin él, `npm run build` falla.
 
 Cada ficha tiene **una sola** categoría en `categories` de `assets/web.json`.
+
+`assets/web.json` puede reescribir lo que ve el dueño sin tocar el paquete: `steps.<id>` (texto, o `null` para quitarlo) y `checks.<id>`.
