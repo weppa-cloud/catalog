@@ -1,0 +1,32 @@
+{
+  "slug": "asistente-whatsapp-pedidos",
+  "title": "Asistente de WhatsApp con IA para tomar pedidos",
+  "description": "Responde por WhatsApp, envía fotos y cotiza desde Odoo, con pase a una persona. Un proyecto que tu agente monta en tu cuenta de Weppa.",
+  "body": [
+    "Este proyecto conecta WhatsApp, Chatwoot y Odoo. El asistente responde con tu catálogo de Odoo y una hoja de preguntas y reglas que tú publicas.",
+    "Cuando un pedido queda confirmado, genera la cotización en PDF y la envía en la conversación. Si hay una queja, la deja para una persona."
+  ],
+  "useCases": [
+    "Recibes pedidos por WhatsApp y no alcanzas a responderlos todos.",
+    "Tu catálogo y tus precios ya están en Odoo, o quieres ponerlos ahí.",
+    "Quieres ver cada conversación en una bandeja y poder tomarla tú."
+  ],
+  "faq": [
+    {
+      "question": "¿Qué necesito tener?",
+      "answer": "Un número de WhatsApp, el nombre de tu negocio, una hoja publicada con preguntas y reglas, el país, la moneda, el impuesto de venta y una clave de OpenAI."
+    },
+    {
+      "question": "¿Es la API oficial de WhatsApp?",
+      "answer": "No. La conexión usa Evolution API, una integración no oficial. WhatsApp puede bloquear el número."
+    },
+    {
+      "question": "¿Puedo responder yo en lugar del asistente?",
+      "answer": "Sí. Con la etiqueta «humano» en la conversación, el asistente deja de responder."
+    },
+    {
+      "question": "¿Dónde escribo las claves?",
+      "answer": "En Weppa. No las pegues en el chat con tu agente."
+    }
+  ]
+}

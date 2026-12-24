@@ -1,6 +1,33 @@
 {
   "id": "m2-front-api-postgres",
   "title": "Web, API y archivos sobre tu propia base",
+  "seo": {
+    "slug": "web-api-archivos-postgres",
+    "title": "Web con API, cuentas y archivos sobre Postgres",
+    "description": "Ejemplo certificado de aplicación con servidor propio: cuentas, subida de archivos y base Postgres. Tu agente lo despliega en Weppa.",
+    "body": [
+      "Un molde para aplicaciones con servidor propio. Trae una web con API, registro de usuarios y subida de archivos, sobre una base PostgreSQL tuya.",
+      "No migra tu exportación ni tus datos: es un punto de partida para construir encima."
+    ],
+    "useCases": [
+      "Vas a crear una aplicación que guarda usuarios y archivos.",
+      "Quieres ver una app completa funcionando antes de poner tu código."
+    ],
+    "faq": [
+      {
+        "question": "¿Migra mi aplicación actual?",
+        "answer": "No. Es un ejemplo para construir encima; no migra tu exportación ni tus datos."
+      },
+      {
+        "question": "¿Qué debo preparar?",
+        "answer": "El despliegue del código como imagen y el disco persistente que indica el manifiesto."
+      },
+      {
+        "question": "¿Qué significa «Certificada»?",
+        "answer": "Que la evidencia publicada en el catálogo coincide con la versión y la huella de este paquete."
+      }
+    ]
+  },
   "agentUrl": "https://weppa.ai/d/m2-front-api-postgres",
   "agentPath": "generated/agent/m2-front-api-postgres.md",
   "agentPrompt": "Despliega «Web, API y archivos sobre tu propia base» con Weppa: https://weppa.ai/d/m2-front-api-postgres",

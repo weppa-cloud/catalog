@@ -1,6 +1,33 @@
 {
   "id": "sitio-con-avisos",
   "title": "Una página que te avisa cuando te escriben",
+  "seo": {
+    "slug": "pagina-con-formulario-y-aviso-por-correo",
+    "title": "Página con formulario que te avisa por correo",
+    "description": "Publica una página con formulario y recibe un correo cada vez que alguien te escribe. Tu agente la crea en tu cuenta de Weppa.",
+    "body": [
+      "Tu agente crea la página, tú la confirmas y queda publicada con un formulario. Cada envío llega a tu correo.",
+      "Si ya tienes un dominio, puedes conectarlo."
+    ],
+    "useCases": [
+      "Necesitas una página para tu negocio o servicio.",
+      "Quieres enterarte de cada contacto sin revisar un panel."
+    ],
+    "faq": [
+      {
+        "question": "¿Necesito un dominio propio?",
+        "answer": "No. Si ya tienes uno, lo puedes conectar."
+      },
+      {
+        "question": "¿Cómo compruebo que funciona?",
+        "answer": "Abre la página, envía el formulario y revisa que te llegue el correo."
+      },
+      {
+        "question": "¿Qué usa el formulario?",
+        "answer": "Usa Weppa Sites en el nodo Front del proyecto."
+      }
+    ]
+  },
   "agentUrl": "https://weppa.ai/d/sitio-con-avisos",
   "agentPath": "generated/agent/sitio-con-avisos.md",
   "agentPrompt": "Despliega «Una página que te avisa cuando te escriben» con Weppa: https://weppa.ai/d/sitio-con-avisos",

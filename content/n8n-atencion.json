@@ -1,0 +1,28 @@
+{
+  "slug": "chatwoot-n8n-respuestas-con-ia",
+  "title": "Chatwoot con n8n: respuestas con IA en tu bandeja",
+  "description": "Chatwoot y un flujo de n8n que responde con IA y etiqueta mensajes. Un punto de partida que tu agente monta en tu cuenta de Weppa.",
+  "body": [
+    "Este proyecto une una bandeja de Chatwoot con un flujo de ejemplo en n8n. El flujo recibe cada mensaje, responde con IA y lo etiqueta.",
+    "Sirve como base: puedes cambiar el flujo en n8n según tu forma de atender."
+  ],
+  "useCases": [
+    "Quieres probar respuestas con IA en tu bandeja de atención.",
+    "Ya piensas en usar n8n y quieres un flujo conectado para empezar.",
+    "Quieres que los mensajes lleguen etiquetados."
+  ],
+  "faq": [
+    {
+      "question": "¿Qué necesito tener?",
+      "answer": "Una clave de OpenAI y un token de Chatwoot, que creas durante el montaje."
+    },
+    {
+      "question": "¿Puedo cambiar lo que responde?",
+      "answer": "Sí. El flujo vive en tu n8n y puedes editarlo."
+    },
+    {
+      "question": "¿Incluye la conexión con WhatsApp?",
+      "answer": "No. Para eso está el asistente de WhatsApp para tomar pedidos."
+    }
+  ]
+}

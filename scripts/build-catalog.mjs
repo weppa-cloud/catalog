@@ -67,6 +67,28 @@ const projectCards = JSON.parse(readFileSync(join(root, 'project-cards.json'), '
 if (JSON.stringify(Object.keys(projectCards).sort()) !== JSON.stringify(results.map(({id}) => id).sort())) {
   throw new Error('Cada paquete de projects/ debe tener su ficha editorial');
 }
+// Contenido editorial y SEO (content/<id>.json). Opcional; las reglas están en CONTRIBUTING.md.
+const contentDir = join(root, 'content');
+const content = Object.fromEntries(readdirSync(contentDir).map((name) => {
+  if (!name.endsWith('.json')) throw new Error(`Contenido no reconocido: ${name}`);
+  return [name.slice(0, -5), JSON.parse(readFileSync(join(contentDir, name), 'utf8'))];
+}));
+const slugs = new Set();
+const titles = new Set();
+const text = (value) => typeof value === 'string' && value.trim() !== '';
+for (const [id, {slug, title, description, body, useCases, faq, ...extra}] of Object.entries(content)) {
+  const fail = (reason) => { throw new Error(`content/${id}.json: ${reason}`); };
+  if (Object.keys(extra).length) fail(`campos desconocidos: ${Object.keys(extra)}`);
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug ?? '') || slugs.has(slug)) fail('slug inválido o repetido');
+  if (!text(title) || title.length < 20 || title.length > 60 || titles.has(title)) fail('title: 20 a 60 caracteres, sin repetir');
+  if (!text(description) || description.length < 70 || description.length > 160) fail('description: 70 a 160 caracteres');
+  if (!body?.length || !body.every(text)) fail('body: al menos un párrafo');
+  if (!(useCases?.length >= 2) || !useCases.every(text)) fail('useCases: al menos dos');
+  if (!(faq?.length >= 3) || !faq.every(({question, answer}) => text(question) && text(answer))) fail('faq: al menos tres preguntas con respuesta');
+  slugs.add(slug);
+  titles.add(title);
+}
+
 const names = new Set();
 function detail({id, nivel, path, manifest, files, title, knownIssue, requirements, certification, origin = 'project-manifest'}) {
   const {apiVersion, metadata, spec} = manifest;
@@ -84,6 +106,7 @@ function detail({id, nivel, path, manifest, files, title, knownIssue, requiremen
   return {
     id,
     title,
+    ...(content[id] && {seo: content[id]}),
     ...agentReference(id, origin === 'project-manifest' ? `«${title}»` : title),
     ...(knownIssue && {knownIssue}),
     ...(requirements && {requirements}),
@@ -134,6 +157,8 @@ const details = [
     files: [{path: 'project.yaml', bytes: Buffer.byteLength(app.bytes), sha256: hash(app.bytes)}],
   })),
 ];
+const orphan = Object.keys(content).filter((id) => !details.some((item) => item.id === id));
+if (orphan.length) throw new Error(`Contenido sin ficha: ${orphan.join(', ')}`);
 
 const index = details.map(({id, title, kind, outcome, useWhen, origin, manifestValidation, verification, verificationLabel, knownIssue, certification, agentUrl, agentPath, agentPrompt}) => ({
   id, title, kind, outcome, useWhen, origin, manifestValidation, verification, verificationLabel, knownIssue, ...(certification && {certification}), agentUrl, agentPath, agentPrompt, detail: `items/${id}.json`,
