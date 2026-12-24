@@ -7,11 +7,20 @@
   "origin": "weppa-recipe",
   "manifestValidation": "passed",
   "verification": "not-established",
+  "verificationLabel": "Sin certificación",
   "kind": "app",
   "outcome": "Tu asistente de inteligencia artificial con memoria, herramientas y tareas programadas, accesible desde la web",
   "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
   "minimumManifestLevel": "v0",
   "certification": null,
+  "visuals": {
+    "nodes": {
+      "app": {
+        "family": "chat",
+        "icon": null
+      }
+    }
+  },
   "recommendedEngine": null,
   "manifest": {
     "name": "weppa.solo-hermes",
@@ -19,7 +28,7 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/app-hermes/project.yaml",
-    "sha256": "7fcdd29b12a541245e9ae0937f1acddaf0f7e27491212c3f69898351bfc8b521",
+    "sha256": "93e5c75178fbe93ac56778f297d8bbcd7467a20d102267d0f4669117436eb074",
     "files": [
       {
         "path": "project.yaml",

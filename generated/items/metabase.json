@@ -7,11 +7,20 @@
   "origin": "community-template",
   "manifestValidation": "passed",
   "verification": "not-established",
+  "verificationLabel": "Sin certificación",
   "kind": "app",
   "outcome": "Arma tableros y reportes con los datos de tu negocio, sin escribir código.",
   "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
   "minimumManifestLevel": "v0",
   "certification": null,
+  "visuals": {
+    "nodes": {
+      "app": {
+        "family": "dato",
+        "icon": null
+      }
+    }
+  },
   "recommendedEngine": null,
   "manifest": {
     "name": "weppa.solo-metabase",
@@ -19,7 +28,7 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/metabase/project.yaml",
-    "sha256": "b0df739d2d2932f01b160a08eb40937f636baed0611fb34b3a41c9e1ef02f47d",
+    "sha256": "bc03d2367aa8cf67607d4888489553f988bf31c9ec95b732a8c3947611330160",
     "files": [
       {
         "path": "project.yaml",

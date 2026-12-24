@@ -7,11 +7,20 @@
   "origin": "community-template",
   "manifestValidation": "passed",
   "verification": "not-established",
+  "verificationLabel": "Sin certificación",
   "kind": "app",
   "outcome": "Guarda los repositorios Git de tu equipo con incidencias, revisiones de código y wiki, en tu propia app.",
   "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
   "minimumManifestLevel": "v0",
   "certification": null,
+  "visuals": {
+    "nodes": {
+      "app": {
+        "family": "app",
+        "icon": null
+      }
+    }
+  },
   "recommendedEngine": null,
   "manifest": {
     "name": "weppa.solo-gitea",
@@ -19,7 +28,7 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/gitea/project.yaml",
-    "sha256": "6ec757e6a11f18b7211ef4fc1694f5a1661e0e719b8443f3b2d22a00f5b85570",
+    "sha256": "fec343511bf1018291ead43bc6a529ba5cb902bbe9ff2a8b1938ac72911b1734",
     "files": [
       {
         "path": "project.yaml",

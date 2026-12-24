@@ -7,11 +7,20 @@
   "origin": "community-template",
   "manifestValidation": "passed",
   "verification": "not-established",
+  "verificationLabel": "Sin certificación",
   "kind": "app",
   "outcome": "Busca en la web con tu propio buscador privado, sin rastreo ni anuncios.",
   "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
   "minimumManifestLevel": "v0",
   "certification": null,
+  "visuals": {
+    "nodes": {
+      "app": {
+        "family": "app",
+        "icon": null
+      }
+    }
+  },
   "recommendedEngine": null,
   "manifest": {
     "name": "weppa.solo-searxng",
@@ -19,7 +28,7 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/searxng/project.yaml",
-    "sha256": "dabb6a0f151ab0c7671ce7f7570642ee53c83b5402404aecfbf2588ed29ab608",
+    "sha256": "169b010693f818827de62488e77da5526559295f083acaa7e7cbed2c7674d008",
     "files": [
       {
         "path": "project.yaml",

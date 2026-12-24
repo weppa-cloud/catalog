@@ -7,11 +7,20 @@
   "origin": "community-template",
   "manifestValidation": "passed",
   "verification": "not-established",
+  "verificationLabel": "Sin certificación",
   "kind": "app",
   "outcome": "Escribe la wiki y la documentación de tu equipo en espacios compartidos, con edición en tiempo real.",
   "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
   "minimumManifestLevel": "v0",
   "certification": null,
+  "visuals": {
+    "nodes": {
+      "app": {
+        "family": "app",
+        "icon": null
+      }
+    }
+  },
   "recommendedEngine": null,
   "manifest": {
     "name": "weppa.solo-docmost",
@@ -19,7 +28,7 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/docmost/project.yaml",
-    "sha256": "e4e30459d3d438f24bbb1fdadcbdc434a744fec98ae8c633125d5338d1e2c5bd",
+    "sha256": "624432a077fc6b34b86747d6f2781852146bbb6311694fe72b7fd06f8b941e32",
     "files": [
       {
         "path": "project.yaml",

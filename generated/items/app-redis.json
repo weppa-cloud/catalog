@@ -7,11 +7,20 @@
   "origin": "weppa-recipe",
   "manifestValidation": "passed",
   "verification": "not-established",
+  "verificationLabel": "Sin certificación",
   "kind": "app",
   "outcome": "Redis para caché, colas y sesiones de tus aplicaciones.",
   "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
   "minimumManifestLevel": "v0",
   "certification": null,
+  "visuals": {
+    "nodes": {
+      "app": {
+        "family": "dato",
+        "icon": null
+      }
+    }
+  },
   "recommendedEngine": null,
   "manifest": {
     "name": "weppa.solo-redis",
@@ -19,12 +28,12 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/app-redis/project.yaml",
-    "sha256": "ca9d05157780cb38dffb40f32a8c08b419d18337a9e9a6b4f1caeed4e6c9ded3",
+    "sha256": "3baeb4892021aab46393c49bf417d9e0a25e98933f5e9233c18e4bae4d224795",
     "files": [
       {
         "path": "project.yaml",
         "bytes": 736,
-        "sha256": "450e47051dd5d862a4c7c6970cf60517b8c519b2e8d1eea52ee3ffcad3dc0912"
+        "sha256": "075b30ec7df4b5ddee400fb28c3fdc898f40caeedc36658b04e63406eeb4324f"
       }
     ]
   },

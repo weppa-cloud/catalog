@@ -1,414 +1,46 @@
 {
-  "items": [
-    {
-      "id": "app-chatwoot",
-      "tipo": "receta",
-      "version": "4.18.0",
-      "minSize": "pro",
-      "claves": [
-        "SECRET_KEY_BASE",
-        "SMTP_FROM",
-        "SMTP_HOST",
-        "SMTP_PASSWORD",
-        "SMTP_PORT",
-        "SMTP_USER"
-      ],
-      "agentConfig": [],
-      "para": "Atiende a tus clientes desde una sola bandeja para chat, correo y otros canales."
-    },
-    {
-      "id": "app-hermes",
-      "tipo": "receta",
-      "version": "0.21.6",
-      "minSize": "pro",
-      "claves": [],
-      "agentConfig": [],
-      "para": "Tu asistente de inteligencia artificial con memoria, herramientas y tareas programadas, accesible desde la web"
-    },
-    {
-      "id": "app-n8n",
-      "tipo": "receta",
-      "version": "2.49.7",
-      "minSize": "lite",
-      "claves": [],
-      "agentConfig": [],
-      "para": "Automatiza tareas repetitivas conectando tus apps y servicios, con flujos que armas sin programar."
-    },
-    {
-      "id": "app-odoo-20",
-      "tipo": "receta",
-      "version": "1",
-      "minSize": "pro",
-      "claves": [],
-      "agentConfig": [],
-      "para": "Lleva ventas, facturas, inventario y clientes de tu negocio en un solo sistema."
-    },
-    {
-      "id": "app-openclaw",
-      "tipo": "receta",
-      "version": "2026.9.7",
-      "minSize": "pro",
-      "claves": [],
-      "agentConfig": [],
-      "para": "Tu asistente de inteligencia artificial con memoria y herramientas, accesible desde la web con tu cuenta Weppa"
-    },
-    {
-      "id": "app-postgres-17",
-      "tipo": "receta",
-      "version": "17.11",
-      "minSize": "lite",
-      "claves": [],
-      "agentConfig": [],
-      "para": "Una base de datos PostgreSQL para conectar tus aplicaciones en Weppa."
-    },
-    {
-      "id": "app-redis",
-      "tipo": "receta",
-      "version": "7.2.17",
-      "minSize": "lite",
-      "claves": [],
-      "agentConfig": [],
-      "para": "Redis para caché, colas y sesiones de tus aplicaciones."
-    },
-    {
-      "id": "activepieces",
-      "tipo": "plantilla",
-      "digest": "sha256:a5c27a6de7f3de4ba0192f43a0e6860f83254fb43b2bf5ab83965c44cc97d132",
-      "minSize": "pro",
-      "claves": [
-        "AP_ENCRYPTION_SEED",
-        "AP_JWT_SECRET",
-        "AP_POSTGRES_PASSWORD",
-        "AP_REDIS_PASSWORD"
-      ],
-      "para": "Automatiza tareas entre tus apps sin escribir código, como una alternativa a Zapier."
-    },
-    {
-      "id": "anythingllm",
-      "tipo": "plantilla",
-      "digest": "sha256:3e2b7bc8eb0f73a130fc575f1372bd4e7189e399a63c037497fc183c141fc0ae",
-      "minSize": "lite",
-      "claves": [
-        "OPEN_AI_KEY",
-        "JWT_SECRET",
-        "SIG_KEY",
-        "SIG_SALT"
-      ],
-      "para": "Chatea con tus documentos usando IA, conectada al proveedor que elijas con tu propia clave."
-    },
-    {
-      "id": "calcom",
-      "tipo": "plantilla",
-      "digest": "sha256:ace3bb1219fb7306585ab9f4d94d41af7ee064c343db0498173436bbe857bd49",
-      "minSize": "pro",
-      "claves": [
-        "NEXTAUTH_SECRET",
-        "CALENDSO_ENCRYPTION_KEY",
-        "POSTGRES_PASSWORD"
-      ],
-      "para": "Deja que tus clientes reserven citas contigo en línea, según tu disponibilidad y tu calendario."
-    },
-    {
-      "id": "docmost",
-      "tipo": "plantilla",
-      "digest": "sha256:c3bdc84767de0fc9431763523636ddfd783c35c25ef7d4a3c95c064628e78d7a",
-      "minSize": "lite",
-      "claves": [
-        "APP_SECRET",
-        "POSTGRES_PASSWORD",
-        "REDIS_PASSWORD"
-      ],
-      "para": "Escribe la wiki y la documentación de tu equipo en espacios compartidos, con edición en tiempo real."
-    },
-    {
-      "id": "dolibarr",
-      "tipo": "plantilla",
-      "digest": "sha256:4224c5930f71b74685116772cccbc07beacf8f7a29556384fd7464836fe9ea03",
-      "minSize": "lite",
-      "claves": [
-        "DOLI_DB_PASSWORD",
-        "DOLI_ADMIN_PASSWORD",
-        "DOLI_INSTANCE_UNIQUE_ID",
-        "MYSQL_ROOT_PASSWORD",
-        "MYSQL_PASSWORD"
-      ],
-      "para": "Lleva clientes, presupuestos, facturas, stock y proyectos de tu pequeña empresa en un solo ERP y CRM."
-    },
-    {
-      "id": "evolution-api",
-      "tipo": "plantilla",
-      "digest": "sha256:b2712c06caf333c7a7ade3bbbdd25f70c32abb74537ec75f786c24c99675deb3",
-      "minSize": "lite",
-      "claves": [
-        "AUTHENTICATION_API_KEY",
-        "POSTGRES_PASSWORD",
-        "REDIS_PASSWORD"
-      ],
-      "para": "API de WhatsApp para tus automatizaciones."
-    },
-    {
-      "id": "flowise",
-      "tipo": "plantilla",
-      "digest": "sha256:3922767afb52a5777759fd8b28a3c9eee864daea96018a791f2429eae2a76571",
-      "minSize": "lite",
-      "claves": [],
-      "para": "Arma agentes y flujos con IA arrastrando bloques, conectados al proveedor de IA que elijas."
-    },
-    {
-      "id": "ghost",
-      "tipo": "plantilla",
-      "digest": "sha256:3a052ac4c0a74566700ec30283f7f702b81e65ae179e46ce18cca159c8b98702",
-      "minSize": "lite",
-      "claves": [
-        "MYSQL_ROOT_PASSWORD",
-        "MYSQL_PASSWORD"
-      ],
-      "para": "Publica tu blog y envía tu boletín a tus suscriptores desde una plataforma hecha para escribir."
-    },
-    {
-      "id": "gitea",
-      "tipo": "plantilla",
-      "digest": "sha256:15ab7fadb44981a2b781f40c712cad07066197f395100ea1c6326e14e5bb073a",
-      "minSize": "lite",
-      "claves": [],
-      "para": "Guarda los repositorios Git de tu equipo con incidencias, revisiones de código y wiki, en tu propia app."
-    },
-    {
-      "id": "grafana",
-      "tipo": "plantilla",
-      "digest": "sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101",
-      "minSize": "lite",
-      "claves": [
-        "GF_SECURITY_ADMIN_PASSWORD",
-        "GF_SECURITY_SECRET_KEY"
-      ],
-      "para": "Arma tableros y alertas para ver en vivo las métricas de tu negocio y de tus sistemas."
-    },
-    {
-      "id": "kimai",
-      "tipo": "plantilla",
-      "digest": "sha256:66538f228da652fb14ae5ec4046af76472200acc10c4c1825cf5cba4a3607a2b",
-      "minSize": "lite",
-      "claves": [
-        "APP_SECRET",
-        "ADMINPASS",
-        "MYSQL_ROOT_PASSWORD",
-        "MYSQL_PASSWORD"
-      ],
-      "para": "Registra las horas de tu equipo por cliente y proyecto, y conviértelas en informes y facturas."
-    },
-    {
-      "id": "langflow",
-      "tipo": "plantilla",
-      "digest": "sha256:9d27b8a0020b9220185abf1d521213616d0aef8fae6cc79dafbcd0fa93fead9e",
-      "minSize": "pro",
-      "claves": [
-        "LANGFLOW_SUPERUSER_PASSWORD",
-        "LANGFLOW_SECRET_KEY",
-        "POSTGRES_PASSWORD"
-      ],
-      "para": "Diseña flujos y agentes de IA de forma visual y publícalos como una API para tus apps."
-    },
-    {
-      "id": "listmonk",
-      "tipo": "plantilla",
-      "digest": "sha256:f535d59e14991337a9f2d570273685378ae86b0d7698c3e00da444e3bc205286",
-      "minSize": "lite",
-      "claves": [
-        "LISTMONK_ADMIN_PASSWORD",
-        "POSTGRES_PASSWORD"
-      ],
-      "para": "Gestiona tus listas de suscriptores y envía boletines y campañas de correo con estadísticas."
-    },
-    {
-      "id": "mattermost",
-      "tipo": "plantilla",
-      "digest": "sha256:f27a03a3a2ef808fb9c82b95ee22a4b9fc6466b423812202f6831307e6336434",
-      "minSize": "lite",
-      "claves": [
-        "POSTGRES_PASSWORD"
-      ],
-      "para": "Conversa con tu equipo en canales y mensajes directos, con archivos y búsqueda, en tu propia app."
-    },
-    {
-      "id": "mautic",
-      "tipo": "plantilla",
-      "digest": "sha256:8b1987db3f77c980f45b0b0ecf384ca0ef2a331ef26d979350f820f979aa639f",
-      "minSize": "pro",
-      "claves": [
-        "MAUTIC_DB_PASSWORD",
-        "MAUTIC_ADMIN_PASSWORD",
-        "MYSQL_ROOT_PASSWORD",
-        "MYSQL_PASSWORD"
-      ],
-      "para": "Automatiza tu marketing: segmenta contactos, arma campañas y mide formularios y páginas de tu sitio."
-    },
-    {
-      "id": "metabase",
-      "tipo": "plantilla",
-      "digest": "sha256:3b968d64944840ec0ed452a94fb58301a0a8d8e4fe6d632a5956014a91a2b635",
-      "minSize": "pro",
-      "claves": [
-        "MB_DB_PASS",
-        "MB_ENCRYPTION_SECRET_KEY"
-      ],
-      "para": "Arma tableros y reportes con los datos de tu negocio, sin escribir código."
-    },
-    {
-      "id": "nextcloud",
-      "tipo": "plantilla",
-      "digest": "sha256:8b59ac6b521409e84ae084429f1cc9e4b381aa39d836ac38f7a03e9fb913fd9f",
-      "minSize": "pro",
-      "claves": [
-        "POSTGRES_PASSWORD",
-        "NEXTCLOUD_ADMIN_PASSWORD"
-      ],
-      "para": "Guarda, comparte y edita tus archivos con tu equipo desde el navegador, con calendario y contactos."
-    },
-    {
-      "id": "nextjs",
-      "tipo": "plantilla",
-      "digest": "sha256:0a7108bf6c7bf5de370ffb1a3ed6be93d405b43ff159f681a8d18c0e2bc2e402",
-      "minSize": "lite",
-      "claves": [],
-      "para": "Publica tu sitio o aplicación de Next.js con una dirección propia."
-    },
-    {
-      "id": "nocodb",
-      "tipo": "plantilla",
-      "digest": "sha256:f843d5aa8daa3bf6556a2e5ef210658af1b3c2103fba59010fb000cbdb770759",
-      "minSize": "lite",
-      "claves": [
-        "NC_AUTH_JWT_SECRET",
-        "POSTGRES_PASSWORD"
-      ],
-      "para": "Organiza tus datos en tablas que se ven y se editan como una hoja de cálculo, con vistas, formularios y API."
-    },
-    {
-      "id": "ollama",
-      "tipo": "plantilla",
-      "digest": "sha256:7e8c7ba387b11b09dcce1eff1118b1ab433564ed263434a7730c209f2ee346f4",
-      "minSize": "max",
-      "claves": [
-        "OLLAMA_PROXY_TOKEN"
-      ],
-      "para": "Corre modelos de IA pequeños en tu propio espacio, sin GPU y sin enviar tus datos a otro proveedor."
-    },
-    {
-      "id": "open-webui",
-      "tipo": "plantilla",
-      "digest": "sha256:e0dc5a8bf5c71cadf339d1e7b9408b357da75fb2854f82cad57a1609fadf2a22",
-      "minSize": "pro",
-      "claves": [
-        "WEBUI_SECRET_KEY",
-        "OPENAI_API_KEY"
-      ],
-      "para": "Chatea con modelos de IA desde tu propia interfaz, con la clave de tu proveedor."
-    },
-    {
-      "id": "paperless-ngx",
-      "tipo": "plantilla",
-      "digest": "sha256:8508853b8a0f8394074260957d0be186c8c64f346973b24a7583de4580f306b9",
-      "minSize": "pro",
-      "claves": [
-        "PAPERLESS_SECRET_KEY",
-        "PAPERLESS_ADMIN_PASSWORD",
-        "REDIS_PASSWORD"
-      ],
-      "para": "Escanea, ordena y busca tus documentos en un archivo digital, con reconocimiento de texto."
-    },
-    {
-      "id": "postiz",
-      "tipo": "plantilla",
-      "digest": "sha256:d2b37802e96757729fdea2d3d71287f841c2b619faa1cb4c21dac07df657fde1",
-      "minSize": "pro",
-      "claves": [
-        "JWT_SECRET",
-        "POSTGRES_PASSWORD",
-        "REDIS_PASSWORD"
-      ],
-      "para": "Programa y publica en tus redes sociales desde un solo lugar, con tu equipo."
-    },
-    {
-      "id": "searxng",
-      "tipo": "plantilla",
-      "digest": "sha256:7d1e975e820c560e7779ed6b6e60d813027211b43114f2cc2b41ce4b065f5f23",
-      "minSize": "lite",
-      "claves": [
-        "SEARXNG_SECRET"
-      ],
-      "para": "Busca en la web con tu propio buscador privado, sin rastreo ni anuncios."
-    },
-    {
-      "id": "twenty",
-      "tipo": "plantilla",
-      "digest": "sha256:be75cb8e66e1ae66e9cd934e92ef3b439afd9d9f46b718b79d03a0bafc3242a5",
-      "minSize": "pro",
-      "claves": [
-        "ENCRYPTION_KEY",
-        "POSTGRES_PASSWORD",
-        "REDIS_PASSWORD"
-      ],
-      "para": "Organiza tus contactos, empresas y oportunidades de venta en un CRM moderno, rápido y fácil de usar."
-    },
-    {
-      "id": "umami",
-      "tipo": "plantilla",
-      "digest": "sha256:b64f40400d77bcadd39cf5c62a1e368c99524ca442024f96e1133355a19a5dbc",
-      "minSize": "lite",
-      "claves": [
-        "APP_SECRET",
-        "POSTGRES_PASSWORD"
-      ],
-      "para": "Mide las visitas de tu sitio web sin cookies y con los datos en tu propia app."
-    },
-    {
-      "id": "uptime-kuma",
-      "tipo": "plantilla",
-      "digest": "sha256:d4cc60d8f4f2b103425ae4206ddbb2f2cc8f01b3280c7b9f9b4f1a5dc9eb279e",
-      "minSize": "lite",
-      "claves": [],
-      "para": "Vigila que tus sitios y servicios respondan y recibe un aviso en cuanto alguno se caiga."
-    },
-    {
-      "id": "vaultwarden",
-      "tipo": "plantilla",
-      "digest": "sha256:4fe17f415f90087377d37c755e0ea3cf189dcc6794e49cdd2a9adbb4937d9e1f",
-      "minSize": "lite",
-      "claves": [],
-      "para": "Guarda y comparte las contraseñas de tu equipo en tu propio gestor, compatible con Bitwarden."
-    },
-    {
-      "id": "waha",
-      "tipo": "plantilla",
-      "digest": "sha256:0d64cce14a922f61bb9a620474086d1f5695f2522e7e1088704e6eca3a085d0c",
-      "minSize": "lite",
-      "claves": [
-        "WAHA_API_KEY",
-        "WAHA_DASHBOARD_PASSWORD",
-        "WHATSAPP_SWAGGER_PASSWORD"
-      ],
-      "para": "Conecta WhatsApp a tus sistemas con una API HTTP."
-    },
-    {
-      "id": "wordpress",
-      "tipo": "plantilla",
-      "digest": "sha256:5514072bf6fadd563e98959724880fbc0afb99455a8644e878d373aabf7706d5",
-      "minSize": "lite",
-      "claves": [
-        "WORDPRESS_DB_PASSWORD",
-        "MYSQL_ROOT_PASSWORD",
-        "MYSQL_PASSWORD",
-        "WORDPRESS_AUTH_KEY",
-        "WORDPRESS_SECURE_AUTH_KEY",
-        "WORDPRESS_LOGGED_IN_KEY",
-        "WORDPRESS_NONCE_KEY",
-        "WORDPRESS_AUTH_SALT",
-        "WORDPRESS_SECURE_AUTH_SALT",
-        "WORDPRESS_LOGGED_IN_SALT",
-        "WORDPRESS_NONCE_SALT"
-      ],
-      "para": "Crea tu sitio web o tu blog con el gestor de contenidos más usado del mundo."
-    }
-  ]
+"fuente": "origin/main 15ec1d7e62",
+"notas": "app-automations no se declara en apps: se usa con spec.automations. claves=libres: código propio, cualquier NOMBRE_ENV. agentConfig vacío: agent.model no se admite. Las bandejas de chat son app-chatwoot.",
+"items": [
+{"id":"app-chatwoot","tipo":"receta","version":"4.18.0","minSize":"pro","claves":["SECRET_KEY_BASE","SMTP_FROM","SMTP_HOST","SMTP_PASSWORD","SMTP_PORT","SMTP_USER"],"agentConfig":[],"para":"Atiende a tus clientes desde una sola bandeja: el chat de tu sitio web, el correo y otros canales, con todo tu"},
+{"id":"app-custom","tipo":"receta","version":null,"minSize":"lite","claves":"libres","agentConfig":[],"para":"Un espacio vacío con su dirección y su copia diaria."},
+{"id":"app-hermes","tipo":"receta","version":"0.21.6","minSize":"pro","claves":[],"agentConfig":[],"para":"Tu asistente de inteligencia artificial con memoria, herramientas y tareas programadas, accesible desde la web"},
+{"id":"app-n8n","tipo":"receta","version":"2.49.7","minSize":"lite","claves":[],"agentConfig":[],"para":"Automatiza tareas repetitivas conectando tus apps y servicios, con flujos que armas sin programar."},
+{"id":"app-odoo-20","tipo":"receta","version":"1","minSize":"pro","claves":[],"agentConfig":[],"para":"Lleva ventas, facturas, inventario y clientes de tu negocio en un solo sistema."},
+{"id":"app-openclaw","tipo":"receta","version":"2026.9.7","minSize":"pro","claves":[],"agentConfig":[],"para":"Tu asistente de inteligencia artificial con memoria y herramientas, accesible desde la web con tu cuenta Weppa"},
+{"id":"app-postgres-17","tipo":"receta","version":"17.11","minSize":"lite","claves":[],"agentConfig":[],"para":"Una base de datos PostgreSQL para tus apps: se conectan a ella dentro de Weppa, con copia diaria y descarga de"},
+{"id":"app-redis","tipo":"receta","version":"7.2.17","minSize":"lite","claves":[],"agentConfig":[],"para":"Un Redis para tus apps (caché, colas, sesiones): se conectan a él dentro de Weppa, con copia diaria del disco."},
+{"id":"app-weppa-site","tipo":"receta","version":null,"minSize":"lite","claves":[],"agentConfig":[],"para":"Tu sitio, blog o documentación."},
+{"id":"activepieces","tipo":"plantilla","digest":"sha256:a5c27a6de7f3de4ba0192f43a0e6860f83254fb43b2bf5ab83965c44cc97d132","minSize":"pro","claves":["AP_ENCRYPTION_SEED","AP_JWT_SECRET","AP_POSTGRES_PASSWORD","AP_REDIS_PASSWORD"],"para":"Automatiza tareas entre tus apps sin escribir código, como una alternativa a Zapier."},
+{"id":"anythingllm","tipo":"plantilla","digest":"sha256:3e2b7bc8eb0f73a130fc575f1372bd4e7189e399a63c037497fc183c141fc0ae","minSize":"lite","claves":["OPEN_AI_KEY","JWT_SECRET","SIG_KEY","SIG_SALT"],"para":"Chatea con tus documentos usando IA, conectada al proveedor que elijas con tu propia clave."},
+{"id":"calcom","tipo":"plantilla","digest":"sha256:ace3bb1219fb7306585ab9f4d94d41af7ee064c343db0498173436bbe857bd49","minSize":"pro","claves":["NEXTAUTH_SECRET","CALENDSO_ENCRYPTION_KEY","POSTGRES_PASSWORD"],"para":"Deja que tus clientes reserven citas contigo en línea, según tu disponibilidad y tu calendario."},
+{"id":"docmost","tipo":"plantilla","digest":"sha256:c3bdc84767de0fc9431763523636ddfd783c35c25ef7d4a3c95c064628e78d7a","minSize":"lite","claves":["APP_SECRET","POSTGRES_PASSWORD","REDIS_PASSWORD"],"para":"Escribe la wiki y la documentación de tu equipo en espacios compartidos, con edición en tiempo real."},
+{"id":"dolibarr","tipo":"plantilla","digest":"sha256:4224c5930f71b74685116772cccbc07beacf8f7a29556384fd7464836fe9ea03","minSize":"lite","claves":["DOLI_DB_PASSWORD","DOLI_ADMIN_PASSWORD","DOLI_INSTANCE_UNIQUE_ID","MYSQL_ROOT_PASSWORD","MYSQL_PASSWORD"],"para":"Lleva clientes, presupuestos, facturas, stock y proyectos de tu pequeña empresa en un solo ERP y CRM."},
+{"id":"evolution-api","tipo":"plantilla","digest":"sha256:b2712c06caf333c7a7ade3bbbdd25f70c32abb74537ec75f786c24c99675deb3","minSize":"lite","claves":["AUTHENTICATION_API_KEY","POSTGRES_PASSWORD","REDIS_PASSWORD"],"para":"API de WhatsApp para tus automatizaciones."},
+{"id":"flowise","tipo":"plantilla","digest":"sha256:3922767afb52a5777759fd8b28a3c9eee864daea96018a791f2429eae2a76571","minSize":"lite","claves":[],"para":"Arma agentes y flujos con IA arrastrando bloques, conectados al proveedor de IA que elijas."},
+{"id":"ghost","tipo":"plantilla","digest":"sha256:3a052ac4c0a74566700ec30283f7f702b81e65ae179e46ce18cca159c8b98702","minSize":"lite","claves":["MYSQL_ROOT_PASSWORD","MYSQL_PASSWORD"],"para":"Publica tu blog y envía tu boletín a tus suscriptores desde una plataforma hecha para escribir."},
+{"id":"gitea","tipo":"plantilla","digest":"sha256:15ab7fadb44981a2b781f40c712cad07066197f395100ea1c6326e14e5bb073a","minSize":"lite","claves":[],"para":"Guarda los repositorios Git de tu equipo con incidencias, revisiones de código y wiki, en tu propia app."},
+{"id":"grafana","tipo":"plantilla","digest":"sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101","minSize":"lite","claves":["GF_SECURITY_ADMIN_PASSWORD","GF_SECURITY_SECRET_KEY"],"para":"Arma tableros y alertas para ver en vivo las métricas de tu negocio y de tus sistemas."},
+{"id":"kimai","tipo":"plantilla","digest":"sha256:66538f228da652fb14ae5ec4046af76472200acc10c4c1825cf5cba4a3607a2b","minSize":"lite","claves":["APP_SECRET","ADMINPASS","MYSQL_ROOT_PASSWORD","MYSQL_PASSWORD"],"para":"Registra las horas de tu equipo por cliente y proyecto, y conviértelas en informes y facturas."},
+{"id":"langflow","tipo":"plantilla","digest":"sha256:9d27b8a0020b9220185abf1d521213616d0aef8fae6cc79dafbcd0fa93fead9e","minSize":"pro","claves":["LANGFLOW_SUPERUSER_PASSWORD","LANGFLOW_SECRET_KEY","POSTGRES_PASSWORD"],"para":"Diseña flujos y agentes de IA de forma visual y publícalos como una API para tus apps."},
+{"id":"listmonk","tipo":"plantilla","digest":"sha256:f535d59e14991337a9f2d570273685378ae86b0d7698c3e00da444e3bc205286","minSize":"lite","claves":["LISTMONK_ADMIN_PASSWORD","POSTGRES_PASSWORD"],"para":"Gestiona tus listas de suscriptores y envía boletines y campañas de correo con estadísticas."},
+{"id":"mattermost","tipo":"plantilla","digest":"sha256:f27a03a3a2ef808fb9c82b95ee22a4b9fc6466b423812202f6831307e6336434","minSize":"lite","claves":["POSTGRES_PASSWORD"],"para":"Conversa con tu equipo en canales y mensajes directos, con archivos y búsqueda, en tu propia app."},
+{"id":"mautic","tipo":"plantilla","digest":"sha256:8b1987db3f77c980f45b0b0ecf384ca0ef2a331ef26d979350f820f979aa639f","minSize":"pro","claves":["MAUTIC_DB_PASSWORD","MAUTIC_ADMIN_PASSWORD","MYSQL_ROOT_PASSWORD","MYSQL_PASSWORD"],"para":"Automatiza tu marketing: segmenta contactos, arma campañas y mide formularios y páginas de tu sitio."},
+{"id":"metabase","tipo":"plantilla","digest":"sha256:3b968d64944840ec0ed452a94fb58301a0a8d8e4fe6d632a5956014a91a2b635","minSize":"pro","claves":["MB_DB_PASS","MB_ENCRYPTION_SECRET_KEY"],"para":"Arma tableros y reportes con los datos de tu negocio, sin escribir código."},
+{"id":"nextcloud","tipo":"plantilla","digest":"sha256:8b59ac6b521409e84ae084429f1cc9e4b381aa39d836ac38f7a03e9fb913fd9f","minSize":"pro","claves":["POSTGRES_PASSWORD","NEXTCLOUD_ADMIN_PASSWORD"],"para":"Guarda, comparte y edita tus archivos con tu equipo desde el navegador, con calendario y contactos."},
+{"id":"nextjs","tipo":"plantilla","digest":"sha256:0a7108bf6c7bf5de370ffb1a3ed6be93d405b43ff159f681a8d18c0e2bc2e402","minSize":"lite","claves":[],"para":"Publica tu sitio o tu app hecha con Next.js, con su dirección propia y copia diaria."},
+{"id":"nocodb","tipo":"plantilla","digest":"sha256:f843d5aa8daa3bf6556a2e5ef210658af1b3c2103fba59010fb000cbdb770759","minSize":"lite","claves":["NC_AUTH_JWT_SECRET","POSTGRES_PASSWORD"],"para":"Organiza tus datos en tablas que se ven y se editan como una hoja de cálculo, con vistas, formularios y API."},
+{"id":"ollama","tipo":"plantilla","digest":"sha256:7e8c7ba387b11b09dcce1eff1118b1ab433564ed263434a7730c209f2ee346f4","minSize":"max","claves":["OLLAMA_PROXY_TOKEN"],"para":"Corre modelos de IA pequeños en tu propio espacio, sin GPU y sin enviar tus datos a otro proveedor."},
+{"id":"open-webui","tipo":"plantilla","digest":"sha256:e0dc5a8bf5c71cadf339d1e7b9408b357da75fb2854f82cad57a1609fadf2a22","minSize":"pro","claves":["WEBUI_SECRET_KEY","OPENAI_API_KEY"],"para":"Chatea con modelos de IA desde tu propia interfaz, con la clave de tu proveedor."},
+{"id":"paperless-ngx","tipo":"plantilla","digest":"sha256:8508853b8a0f8394074260957d0be186c8c64f346973b24a7583de4580f306b9","minSize":"pro","claves":["PAPERLESS_SECRET_KEY","PAPERLESS_ADMIN_PASSWORD","REDIS_PASSWORD"],"para":"Escanea, ordena y busca tus documentos en un archivo digital, con reconocimiento de texto."},
+{"id":"postgres","tipo":"plantilla","digest":"sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24","minSize":"lite","claves":["POSTGRES_PASSWORD"],"para":"Una base de datos PostgreSQL propia, con copia diaria y restauración a una app nueva."},
+{"id":"postiz","tipo":"plantilla","digest":"sha256:d2b37802e96757729fdea2d3d71287f841c2b619faa1cb4c21dac07df657fde1","minSize":"pro","claves":["JWT_SECRET","POSTGRES_PASSWORD","REDIS_PASSWORD"],"para":"Programa y publica en tus redes sociales desde un solo lugar, con tu equipo."},
+{"id":"searxng","tipo":"plantilla","digest":"sha256:7d1e975e820c560e7779ed6b6e60d813027211b43114f2cc2b41ce4b065f5f23","minSize":"lite","claves":["SEARXNG_SECRET"],"para":"Busca en la web con tu propio buscador privado, sin rastreo ni anuncios."},
+{"id":"twenty","tipo":"plantilla","digest":"sha256:be75cb8e66e1ae66e9cd934e92ef3b439afd9d9f46b718b79d03a0bafc3242a5","minSize":"pro","claves":["ENCRYPTION_KEY","POSTGRES_PASSWORD","REDIS_PASSWORD"],"para":"Organiza tus contactos, empresas y oportunidades de venta en un CRM moderno, rápido y fácil de usar."},
+{"id":"umami","tipo":"plantilla","digest":"sha256:b64f40400d77bcadd39cf5c62a1e368c99524ca442024f96e1133355a19a5dbc","minSize":"lite","claves":["APP_SECRET","POSTGRES_PASSWORD"],"para":"Mide las visitas de tu sitio web sin cookies y con los datos en tu propia app."},
+{"id":"uptime-kuma","tipo":"plantilla","digest":"sha256:d4cc60d8f4f2b103425ae4206ddbb2f2cc8f01b3280c7b9f9b4f1a5dc9eb279e","minSize":"lite","claves":[],"para":"Vigila que tus sitios y servicios respondan y recibe un aviso en cuanto alguno se caiga."},
+{"id":"vaultwarden","tipo":"plantilla","digest":"sha256:4fe17f415f90087377d37c755e0ea3cf189dcc6794e49cdd2a9adbb4937d9e1f","minSize":"lite","claves":[],"para":"Guarda y comparte las contraseñas de tu equipo en tu propio gestor, compatible con Bitwarden."},
+{"id":"waha","tipo":"plantilla","digest":"sha256:0d64cce14a922f61bb9a620474086d1f5695f2522e7e1088704e6eca3a085d0c","minSize":"lite","claves":["WAHA_API_KEY","WAHA_DASHBOARD_PASSWORD","WHATSAPP_SWAGGER_PASSWORD"],"para":"Conecta WhatsApp a tus sistemas con una API HTTP."},
+{"id":"wordpress","tipo":"plantilla","digest":"sha256:5514072bf6fadd563e98959724880fbc0afb99455a8644e878d373aabf7706d5","minSize":"lite","claves":["WORDPRESS_DB_PASSWORD","MYSQL_ROOT_PASSWORD","MYSQL_PASSWORD","WORDPRESS_AUTH_KEY","WORDPRESS_SECURE_AUTH_KEY","WORDPRESS_LOGGED_IN_KEY","WORDPRESS_NONCE_KEY","WORDPRESS_AUTH_SALT","WORDPRESS_SECURE_AUTH_SALT","WORDPRESS_LOGGED_IN_SALT","WORDPRESS_NONCE_SALT"],"para":"Crea tu sitio web o tu blog con el gestor de contenidos más usado del mundo."}
+]
 }

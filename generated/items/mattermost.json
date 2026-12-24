@@ -7,11 +7,20 @@
   "origin": "community-template",
   "manifestValidation": "passed",
   "verification": "not-established",
+  "verificationLabel": "Sin certificación",
   "kind": "app",
   "outcome": "Conversa con tu equipo en canales y mensajes directos, con archivos y búsqueda, en tu propia app.",
   "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
   "minimumManifestLevel": "v0",
   "certification": null,
+  "visuals": {
+    "nodes": {
+      "app": {
+        "family": "chat",
+        "icon": null
+      }
+    }
+  },
   "recommendedEngine": null,
   "manifest": {
     "name": "weppa.solo-mattermost",
@@ -19,7 +28,7 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/mattermost/project.yaml",
-    "sha256": "593a48f5e23e76da1bf746c2ae6979d62937186a6237886ca87629af0e2917ba",
+    "sha256": "6e24ddeae72305978dfe249ab4cc27b82c931290b240988f55fe3d29b5a4c8b0",
     "files": [
       {
         "path": "project.yaml",

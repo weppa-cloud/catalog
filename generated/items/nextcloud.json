@@ -7,11 +7,20 @@
   "origin": "community-template",
   "manifestValidation": "passed",
   "verification": "not-established",
+  "verificationLabel": "Sin certificación",
   "kind": "app",
   "outcome": "Guarda, comparte y edita tus archivos con tu equipo desde el navegador, con calendario y contactos.",
   "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
   "minimumManifestLevel": "v0",
   "certification": null,
+  "visuals": {
+    "nodes": {
+      "app": {
+        "family": "app",
+        "icon": null
+      }
+    }
+  },
   "recommendedEngine": null,
   "manifest": {
     "name": "weppa.solo-nextcloud",
@@ -19,7 +28,7 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/nextcloud/project.yaml",
-    "sha256": "487a27763fd342cfd2cb6f9bbdf608bcb91a12d5a11c98cade0a8bb18ed7326e",
+    "sha256": "a732c423bc4a42822b4a8c16cf5cefb9882da0d5b39315e064d1df4c90bc85e6",
     "files": [
       {
         "path": "project.yaml",

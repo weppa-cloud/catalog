@@ -1,0 +1,443 @@
+{
+  "id": "whatsapp-ia-pedidos",
+  "title": "Toma pedidos por WhatsApp con IA",
+  "agentUrl": "https://weppa.ai/d/whatsapp-ia-pedidos",
+  "agentPath": "generated/agent/whatsapp-ia-pedidos.md",
+  "agentPrompt": "Despliega «Toma pedidos por WhatsApp con IA» con Weppa: https://weppa.ai/d/whatsapp-ia-pedidos",
+  "requirements": [
+    "La conexión de WhatsApp usa Evolution API, una integración no oficial. WhatsApp puede bloquear el número.",
+    "Motor recomendado para Chatwoot: Pro, según el tamaño base de su receta."
+  ],
+  "origin": "project-manifest",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "verificationLabel": "Sin certificación",
+  "kind": "project",
+  "outcome": "Un asistente de WhatsApp que responde, manda fotos y cotiza desde Odoo, con pase a una persona",
+  "useWhen": "El negocio vende por WhatsApp y quiere atender con IA sobre su catálogo de Odoo y una hoja de preguntas",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "visuals": {
+    "nodes": {
+      "bandeja": {
+        "family": "chat",
+        "icon": null
+      },
+      "whatsapp": {
+        "family": "app",
+        "icon": null
+      },
+      "erp": {
+        "family": "app",
+        "icon": null
+      },
+      "asistente": {
+        "family": "auto",
+        "icon": null
+      }
+    }
+  },
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.whatsapp-ia-pedidos",
+    "version": "1.0.1",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "projects/whatsapp-ia-pedidos/project.yaml",
+    "sha256": "b3c4e5c5b2e66f34c61f9712c422b415218e35e03518c1bf893bafc8762e56e6",
+    "files": [
+      {
+        "path": "project.yaml",
+        "bytes": 8410,
+        "sha256": "7688f6eb1584e289c2a63992d9a10589ce4aeceda2f8326be927fb4c81192fca"
+      },
+      {
+        "path": "whatsapp-tutorial.files/automatizaciones/asistente-whatsapp.mjs",
+        "bytes": 31676,
+        "sha256": "039d73f1080666f9c1ad4a0486d1d2649a0a8c0cdc9e0491278d17ded6653a51"
+      },
+      {
+        "path": "whatsapp-tutorial.files/automatizaciones/automations.json",
+        "bytes": 4524,
+        "sha256": "98cd4fbfbadcc170cc2e60b253c48a56a688c734737c326f78abe072c4f09b6a"
+      },
+      {
+        "path": "whatsapp-tutorial.files/semillas/etiquetas.json",
+        "bytes": 22,
+        "sha256": "2cb5fb5b8b868063261cc2e8037faba83c28df15c20e811625edcf317b347d7b"
+      },
+      {
+        "path": "whatsapp-tutorial.files/semillas/modulos.txt",
+        "bytes": 30,
+        "sha256": "1b16ef66fb7338daf7983b32443debba3cce22fb9c093e841da7bfae0c31f5a6"
+      },
+      {
+        "path": "whatsapp-tutorial.files/semillas/productos.csv",
+        "bytes": 83,
+        "sha256": "d91b3e848066e3a7870ec5391f50410e43a8833feb07058a6a03dab730a1e2b2"
+      }
+    ]
+  },
+  "inputs": {
+    "negocio": {
+      "type": "text",
+      "label": "Nombre del negocio"
+    },
+    "hoja": {
+      "type": "url",
+      "label": "Enlace publicado de la hoja de preguntas y reglas"
+    },
+    "pais": {
+      "type": "text",
+      "label": "País de la empresa (para impuestos y contabilidad)"
+    },
+    "moneda": {
+      "type": "text",
+      "label": "Moneda"
+    },
+    "impuesto": {
+      "type": "text",
+      "label": "Impuesto de venta y si va incluido en el precio"
+    }
+  },
+  "secretNames": [
+    "evolution_key",
+    "chatwoot_token",
+    "odoo_key",
+    "openai_key"
+  ],
+  "apps": [
+    {
+      "id": "bandeja",
+      "recipe": "app-chatwoot"
+    },
+    {
+      "id": "whatsapp",
+      "template": "evolution-api"
+    },
+    {
+      "id": "erp",
+      "recipe": "app-odoo-20"
+    }
+  ],
+  "automations": [
+    "asistente"
+  ],
+  "externals": {
+    "hojas": {
+      "host": "docs.google.com"
+    },
+    "openai": {
+      "host": "api.openai.com",
+      "secret": "openai_key"
+    }
+  },
+  "links": [
+    {
+      "from": "erp",
+      "to": "impuesto",
+      "type": "reads_input",
+      "id": "erp-reads-impuesto"
+    },
+    {
+      "from": "erp",
+      "to": "moneda",
+      "type": "reads_input",
+      "id": "erp-reads-moneda"
+    },
+    {
+      "from": "erp",
+      "to": "pais",
+      "type": "reads_input",
+      "id": "erp-reads-pais"
+    },
+    {
+      "from": "chatwoot_token",
+      "to": "bandeja",
+      "type": "derive",
+      "id": "token-derive"
+    },
+    {
+      "from": "odoo_key",
+      "to": "erp",
+      "type": "derive",
+      "id": "key-derive"
+    },
+    {
+      "from": "whatsapp",
+      "to": "bandeja",
+      "type": "calls",
+      "id": "whatsapp-calls-bandeja",
+      "via": "public-url"
+    },
+    {
+      "from": "bandeja",
+      "to": "whatsapp",
+      "type": "notifies",
+      "id": "bandeja-notifies-whatsapp",
+      "via": "public-url"
+    },
+    {
+      "from": "bandeja",
+      "to": "asistente",
+      "type": "notifies",
+      "id": "bandeja-notifies-asistente",
+      "via": "automations"
+    },
+    {
+      "from": "asistente",
+      "to": "bandeja",
+      "type": "calls",
+      "id": "asistente-calls-bandeja",
+      "via": "automations",
+      "auth": "chatwoot_token"
+    },
+    {
+      "from": "asistente",
+      "to": "erp",
+      "type": "calls",
+      "id": "asistente-calls-erp",
+      "via": "automations",
+      "auth": "odoo_key"
+    },
+    {
+      "from": "whatsapp",
+      "to": "evolution_key",
+      "type": "uses_secret",
+      "id": "whatsapp-uses-key",
+      "as": "AUTHENTICATION_API_KEY"
+    },
+    {
+      "from": "asistente",
+      "to": "chatwoot_token",
+      "type": "uses_secret",
+      "id": "asistente-uses-chatwoot",
+      "as": "{{app.bandeja.connectionEnv}}"
+    },
+    {
+      "from": "asistente",
+      "to": "odoo_key",
+      "type": "uses_secret",
+      "id": "asistente-uses-odoo",
+      "as": "{{app.erp.connectionEnv}}"
+    },
+    {
+      "from": "asistente",
+      "to": "openai_key",
+      "type": "uses_secret",
+      "id": "asistente-uses-openai",
+      "as": "OPENAI_API_KEY"
+    },
+    {
+      "from": "asistente",
+      "to": "hojas",
+      "type": "egress",
+      "id": "asistente-egress-hoja"
+    },
+    {
+      "from": "asistente",
+      "to": "openai",
+      "type": "egress",
+      "id": "asistente-egress-openai"
+    },
+    {
+      "from": "asistente",
+      "to": "negocio",
+      "type": "reads_input",
+      "id": "asistente-reads-negocio"
+    },
+    {
+      "from": "asistente",
+      "to": "hoja",
+      "type": "reads_input",
+      "id": "asistente-reads-hoja"
+    }
+  ],
+  "steps": [
+    {
+      "id": "crear-cuenta",
+      "who": "owner",
+      "action": "manual",
+      "target": "bandeja"
+    },
+    {
+      "id": "pegar-evolution-key",
+      "who": "owner",
+      "action": "paste-secret",
+      "target": "whatsapp-uses-key"
+    },
+    {
+      "id": "enlazar",
+      "who": "agent",
+      "action": "configure-app",
+      "target": "whatsapp",
+      "dependsOn": [
+        "crear-cuenta",
+        "pegar-evolution-key",
+        "pegar-token",
+        "etiqueta"
+      ]
+    },
+    {
+      "id": "webhook",
+      "who": "agent",
+      "action": "create-webhook",
+      "target": "bandeja-notifies-whatsapp",
+      "dependsOn": [
+        "enlazar"
+      ]
+    },
+    {
+      "id": "escanear",
+      "who": "owner",
+      "action": "scan-qr",
+      "target": "whatsapp",
+      "dependsOn": [
+        "webhook"
+      ]
+    },
+    {
+      "id": "etiqueta",
+      "who": "agent",
+      "action": "configure-app",
+      "target": "bandeja",
+      "dependsOn": [
+        "crear-cuenta"
+      ]
+    },
+    {
+      "id": "empresa",
+      "who": "agent",
+      "action": "configure-app",
+      "target": "erp"
+    },
+    {
+      "id": "fotos",
+      "who": "owner",
+      "action": "manual",
+      "target": "erp",
+      "dependsOn": [
+        "empresa"
+      ]
+    },
+    {
+      "id": "pegar-token",
+      "who": "owner",
+      "action": "paste-secret",
+      "target": "asistente-uses-chatwoot",
+      "dependsOn": [
+        "crear-cuenta"
+      ]
+    },
+    {
+      "id": "pegar-odoo",
+      "who": "owner",
+      "action": "paste-secret",
+      "target": "asistente-uses-odoo",
+      "dependsOn": [
+        "empresa"
+      ]
+    },
+    {
+      "id": "pegar-openai",
+      "who": "owner",
+      "action": "paste-secret",
+      "target": "asistente-uses-openai"
+    },
+    {
+      "id": "conectar-bandeja",
+      "who": "agent",
+      "action": "connect-automations",
+      "target": "asistente-calls-bandeja"
+    },
+    {
+      "id": "conectar-erp",
+      "who": "agent",
+      "action": "connect-automations",
+      "target": "asistente-calls-erp"
+    },
+    {
+      "id": "encender",
+      "who": "owner",
+      "action": "confirm",
+      "target": "asistente"
+    },
+    {
+      "id": "activar",
+      "who": "agent",
+      "action": "connect-automations",
+      "target": "bandeja-notifies-asistente",
+      "dependsOn": [
+        "etiqueta",
+        "conectar-bandeja",
+        "conectar-erp",
+        "pegar-token",
+        "pegar-odoo",
+        "pegar-openai",
+        "encender"
+      ]
+    },
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "target": "bandeja",
+      "dependsOn": [
+        "activar",
+        "escanear",
+        "fotos"
+      ]
+    },
+    {
+      "id": "handoff",
+      "who": "owner",
+      "action": "manual",
+      "target": "erp",
+      "dependsOn": [
+        "probar"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "bandeja-lista",
+      "kind": "ready",
+      "target": "bandeja",
+      "expect": "La bandeja abre"
+    },
+    {
+      "id": "pedido",
+      "kind": "e2e",
+      "target": "asistente",
+      "expect": "Un mensaje de prueba recibe respuesta y foto; un pedido confirmado llega como PDF de cotización; una queja queda para una persona",
+      "covers": [
+        "asistente/asistente-whatsapp.responder",
+        "asistente/asistente-whatsapp.enviar-foto",
+        "asistente/asistente-whatsapp.cotizacion",
+        "asistente/asistente-whatsapp.enviar-pdf",
+        "asistente/asistente-whatsapp.pasar-humano",
+        "probar"
+      ]
+    },
+    {
+      "id": "pdf-cotizacion",
+      "kind": "e2e",
+      "target": "asistente",
+      "expect": "Un pedido confirmado genera en Odoo el PDF de la cotización y queda enviado en la conversación",
+      "covers": [
+        "asistente/asistente-whatsapp.cotizacion",
+        "asistente/asistente-whatsapp.enviar-pdf"
+      ]
+    },
+    {
+      "id": "humano-detiene",
+      "kind": "e2e",
+      "target": "asistente",
+      "expect": "Con la etiqueta humano, el asistente no responde",
+      "covers": [
+        "bandeja:whatsapp-tutorial.files/semillas/etiquetas.json",
+        "asistente/asistente-whatsapp.pasar-humano"
+      ]
+    }
+  ]
+}

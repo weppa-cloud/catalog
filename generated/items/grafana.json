@@ -7,11 +7,20 @@
   "origin": "community-template",
   "manifestValidation": "passed",
   "verification": "not-established",
+  "verificationLabel": "Sin certificación",
   "kind": "app",
   "outcome": "Arma tableros y alertas para ver en vivo las métricas de tu negocio y de tus sistemas.",
   "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
   "minimumManifestLevel": "v0",
   "certification": null,
+  "visuals": {
+    "nodes": {
+      "app": {
+        "family": "dato",
+        "icon": null
+      }
+    }
+  },
   "recommendedEngine": null,
   "manifest": {
     "name": "weppa.solo-grafana",
@@ -19,7 +28,7 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/grafana/project.yaml",
-    "sha256": "088e9d7e81f2f4ddcd3a8c05442d9ce39ce090c2a334ee6b9eb4e2a9c3217192",
+    "sha256": "4197036c0c596b7805054dc012cd9d429820746d11afbfd1182713451f023c29",
     "files": [
       {
         "path": "project.yaml",

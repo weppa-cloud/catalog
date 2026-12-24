@@ -7,11 +7,20 @@
   "origin": "community-template",
   "manifestValidation": "passed",
   "verification": "not-established",
+  "verificationLabel": "Sin certificación",
   "kind": "app",
   "outcome": "Publica tu blog y envía tu boletín a tus suscriptores desde una plataforma hecha para escribir.",
   "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
   "minimumManifestLevel": "v0",
   "certification": null,
+  "visuals": {
+    "nodes": {
+      "app": {
+        "family": "sitio",
+        "icon": null
+      }
+    }
+  },
   "recommendedEngine": null,
   "manifest": {
     "name": "weppa.solo-ghost",
@@ -19,7 +28,7 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/ghost/project.yaml",
-    "sha256": "8cfd789d0d0afcfabf783238f24b2da224238f06402a5e409e34f30da311f4ca",
+    "sha256": "1073375e55eec526df08d58e0aa6ff4ec29405c869d3bbff323a5a4158f5a160",
     "files": [
       {
         "path": "project.yaml",

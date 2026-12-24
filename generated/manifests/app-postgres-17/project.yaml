@@ -4,7 +4,7 @@ metadata:
   name: 'weppa.solo-postgres-17'
   version: '1.0.0'
   card:
-    outcome: "Una base de datos PostgreSQL para conectar tus aplicaciones en Weppa."
+    outcome: 'Una base de datos PostgreSQL para conectar tus aplicaciones en Weppa.'
     use_when: 'Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes'
 spec:
   apps:

@@ -7,11 +7,20 @@
   "origin": "community-template",
   "manifestValidation": "passed",
   "verification": "not-established",
+  "verificationLabel": "Sin certificación",
   "kind": "app",
   "outcome": "Organiza tus contactos, empresas y oportunidades de venta en un CRM moderno, rápido y fácil de usar.",
   "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
   "minimumManifestLevel": "v0",
   "certification": null,
+  "visuals": {
+    "nodes": {
+      "app": {
+        "family": "app",
+        "icon": null
+      }
+    }
+  },
   "recommendedEngine": null,
   "manifest": {
     "name": "weppa.solo-twenty",
@@ -19,7 +28,7 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/twenty/project.yaml",
-    "sha256": "1f9cb5c226097b6743a430baffd5960152027d4212545c059644e7d091de1fc2",
+    "sha256": "1300a63a8e268566dcf98860bcd1e51987d52711a29e67c12d15e79eb3642f3d",
     "files": [
       {
         "path": "project.yaml",

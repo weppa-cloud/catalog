@@ -7,11 +7,20 @@
   "origin": "community-template",
   "manifestValidation": "passed",
   "verification": "not-established",
+  "verificationLabel": "Sin certificación",
   "kind": "app",
   "outcome": "Diseña flujos y agentes de IA de forma visual y publícalos como una API para tus apps.",
   "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
   "minimumManifestLevel": "v0",
   "certification": null,
+  "visuals": {
+    "nodes": {
+      "app": {
+        "family": "auto",
+        "icon": null
+      }
+    }
+  },
   "recommendedEngine": null,
   "manifest": {
     "name": "weppa.solo-langflow",
@@ -19,7 +28,7 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/langflow/project.yaml",
-    "sha256": "3cea25ff30947cb32eff316478b2cc14c35e2505946bd5d70b46a21fcf9bf5bc",
+    "sha256": "1ff7116432e6fa0a731a665a9ae17fccc63e1961b2c20766b32d8ab6ee3f07c7",
     "files": [
       {
         "path": "project.yaml",

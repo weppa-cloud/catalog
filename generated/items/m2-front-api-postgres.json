@@ -1,0 +1,211 @@
+{
+  "id": "m2-front-api-postgres",
+  "title": "Web, API y archivos sobre tu propia base",
+  "agentUrl": "https://weppa.ai/d/m2-front-api-postgres",
+  "agentPath": "generated/agent/m2-front-api-postgres.md",
+  "agentPrompt": "Despliega «Web, API y archivos sobre tu propia base» con Weppa: https://weppa.ai/d/m2-front-api-postgres",
+  "requirements": [
+    "Prepara el despliegue del código como imagen y configura el disco persistente que indica el manifiesto."
+  ],
+  "origin": "project-manifest",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "verificationLabel": "Sin certificación",
+  "kind": "project",
+  "outcome": "Ejemplo de web con API, cuentas y archivos sobre tu base Postgres",
+  "useWhen": "Quieres un molde para una app con servidor propio; no migra tu exportación ni tus datos",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "visuals": {
+    "nodes": {
+      "web": {
+        "family": "sitio",
+        "icon": null
+      },
+      "base": {
+        "family": "dato",
+        "icon": null
+      }
+    }
+  },
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.frontend-api-postgres",
+    "version": "1.1.3",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "projects/m2-front-api-postgres/project.yaml",
+    "sha256": "571ecc74e1e4c17d9c795fc895eec3e6691a5e53664f71f6bc9b9ac80bddb845",
+    "files": [
+      {
+        "path": "codigo/.dockerignore",
+        "bytes": 42,
+        "sha256": "2c971a1681c4222188d9d0ed21a23d8511d20284472720ab848e973817af5726"
+      },
+      {
+        "path": "codigo/Dockerfile",
+        "bytes": 477,
+        "sha256": "3d422fd69b09c2f1f4614d98260e556ff01d8cc91eb3b207d88afefa8d09d46b"
+      },
+      {
+        "path": "codigo/artifacts/api-server/package.json",
+        "bytes": 260,
+        "sha256": "0dfbad12596d565ab2f9be54768c832f2fb2deb4fb534789e5adabd840bdce5e"
+      },
+      {
+        "path": "codigo/artifacts/api-server/src/index.js",
+        "bytes": 4794,
+        "sha256": "82af88b4d389bf656393064bbb7d05e6cb48463e14aed76047b23cbda3a34acb"
+      },
+      {
+        "path": "codigo/artifacts/web/index.html",
+        "bytes": 183,
+        "sha256": "992176ebd12ca834c0f9de1bd975214d86c4cf35363a9abf6e529ee3213e145b"
+      },
+      {
+        "path": "codigo/artifacts/web/package.json",
+        "bytes": 289,
+        "sha256": "54dde1e6d5c9428547859a6292b2abf07de1761897213b33e11d3912b0e8fe76"
+      },
+      {
+        "path": "codigo/artifacts/web/src/main.jsx",
+        "bytes": 2247,
+        "sha256": "161bf3612282a5ef7279ac21c4c604278e8dc046871ed3235d07ffafc22ae2c6"
+      },
+      {
+        "path": "codigo/artifacts/web/vite.config.js",
+        "bytes": 188,
+        "sha256": "fe5d992f0b9ea6ed951b38523bcabf7beccfb7e3b7460aa8b00e09c62d23ad3c"
+      },
+      {
+        "path": "codigo/lib/db/index.js",
+        "bytes": 498,
+        "sha256": "e3b3433dcef92b1c04b440820bcbac800286b62d267f8efc937f9f12b55f0292"
+      },
+      {
+        "path": "codigo/lib/db/package.json",
+        "bytes": 143,
+        "sha256": "e83b6dd4af8dcfcc9c3b752afccbaa65d5a2e53be381afe8f0c358c630d91bcf"
+      },
+      {
+        "path": "codigo/package.json",
+        "bytes": 146,
+        "sha256": "24ef366bec07aab3b855a5f4309077d222fcfa1c23d77d46ed19b5016490c2b5"
+      },
+      {
+        "path": "codigo/pnpm-lock.yaml",
+        "bytes": 71996,
+        "sha256": "b0f73154d0197bb20ffae62a9c8b9d48ee160941b23b4a968045d55e47fe0a8d"
+      },
+      {
+        "path": "codigo/pnpm-workspace.yaml",
+        "bytes": 71,
+        "sha256": "6e0e894a9aaae300f3d7b844ec08b2c57646b564ea2dbdc2b37e266c128820fa"
+      },
+      {
+        "path": "project.yaml",
+        "bytes": 3322,
+        "sha256": "f3bd63f0ea5ef65651cab9c8bbab9aea53108d19da4ff0feaecea72123f31911"
+      }
+    ]
+  },
+  "inputs": {
+    "correo": {
+      "type": "text",
+      "label": "Correo con el que entraste a Weppa"
+    }
+  },
+  "secretNames": [
+    "db_password",
+    "auth_secret"
+  ],
+  "apps": [
+    {
+      "id": "web",
+      "recipe": "app-custom"
+    },
+    {
+      "id": "base",
+      "recipe": "app-postgres-17",
+      "version": ">=17 <18"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [
+    {
+      "id": "web-calls-base",
+      "from": "web",
+      "to": "base",
+      "type": "calls",
+      "via": "account-db",
+      "auth": "db_password"
+    },
+    {
+      "id": "web-usa-clave-base",
+      "from": "web",
+      "to": "db_password",
+      "type": "uses_secret",
+      "as": "PGPASSWORD"
+    },
+    {
+      "id": "web-usa-clave-sesiones",
+      "from": "web",
+      "to": "auth_secret",
+      "type": "uses_secret",
+      "as": "BETTER_AUTH_SECRET"
+    },
+    {
+      "id": "web-lee-correo",
+      "from": "web",
+      "to": "correo",
+      "type": "reads_input"
+    }
+  ],
+  "steps": [
+    {
+      "id": "pegar-clave-base",
+      "who": "owner",
+      "action": "paste-secret",
+      "target": "web-usa-clave-base"
+    },
+    {
+      "id": "crear-disco",
+      "who": "agent",
+      "action": "configure-app",
+      "target": "web",
+      "dependsOn": [
+        "pegar-clave-base"
+      ]
+    },
+    {
+      "id": "desplegar",
+      "who": "agent",
+      "action": "deploy-code",
+      "target": "web",
+      "dependsOn": [
+        "crear-disco"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "base-lista",
+      "kind": "ready",
+      "target": "base",
+      "expect": "La base acepta la conexión de la app"
+    },
+    {
+      "id": "registro-y-archivo",
+      "kind": "e2e",
+      "target": "web",
+      "expect": "Un usuario se registra, sube un archivo y lo descarga; sigue ahí tras reiniciar la app",
+      "covers": [
+        "web:code",
+        "web-calls-base",
+        "desplegar",
+        "crear-disco"
+      ]
+    }
+  ]
+}

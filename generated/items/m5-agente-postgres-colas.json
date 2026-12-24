@@ -1,0 +1,194 @@
+{
+  "id": "m5-agente-postgres-colas",
+  "title": "Una API que trabaja en segundo plano",
+  "agentUrl": "https://weppa.ai/d/m5-agente-postgres-colas",
+  "agentPath": "generated/agent/m5-agente-postgres-colas.md",
+  "agentPrompt": "Despliega «Una API que trabaja en segundo plano» con Weppa: https://weppa.ai/d/m5-agente-postgres-colas",
+  "knownIssue": {
+    "description": "El dueño no puede completar el registro con el token de arranque."
+  },
+  "origin": "project-manifest",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "verificationLabel": "Con un error conocido",
+  "kind": "project",
+  "outcome": "Ejemplo de API con login y cola de trabajos en tu Postgres, para tu agente",
+  "useWhen": "Programaste un agente o una API y necesitas procesar trabajos aparte",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "visuals": {
+    "nodes": {
+      "base": {
+        "family": "dato",
+        "icon": null
+      },
+      "api": {
+        "family": "auto",
+        "icon": null
+      }
+    }
+  },
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.backend-agentes",
+    "version": "1.1.2",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "projects/m5-agente-postgres-colas/project.yaml",
+    "sha256": "ba5d251dce74899dbfe3c00974760aac10d7f230647dbbf974b4b500ce8e2ef3",
+    "files": [
+      {
+        "path": "codigo/.dockerignore",
+        "bytes": 13,
+        "sha256": "16d30e4462189fb14dd611bdb708c510630c576a1f35b9383e89a4352da36c97"
+      },
+      {
+        "path": "codigo/Dockerfile",
+        "bytes": 245,
+        "sha256": "383677767ad7904d8692d561db13ee248e8044f1aeab0290b7dd5a84f2c01500"
+      },
+      {
+        "path": "codigo/db.mjs",
+        "bytes": 337,
+        "sha256": "4c756065246d5412de608ec9bf9a0a51d723572e85da92c99fd70f91ff1ef4ec"
+      },
+      {
+        "path": "codigo/invite.mjs",
+        "bytes": 3108,
+        "sha256": "7497360e8fa3c35fe44c658651baaf7fd38bd62d8ef90e2668d1475f8846674f"
+      },
+      {
+        "path": "codigo/package-lock.json",
+        "bytes": 22078,
+        "sha256": "5cc8052e7742a78f286d177cb85d6870960527a126f724d308f0e3a83c37e0a1"
+      },
+      {
+        "path": "codigo/package.json",
+        "bytes": 223,
+        "sha256": "40b2114d461b7564f37e30dee7a378a89517a705a2f782f90031e6d6f4cf5fd9"
+      },
+      {
+        "path": "codigo/queue.mjs",
+        "bytes": 394,
+        "sha256": "acd2534e53ce26997a7747b3147c40b46156e82551ce09539cc8291be1e36008"
+      },
+      {
+        "path": "codigo/server.mjs",
+        "bytes": 3969,
+        "sha256": "4080bc37268c60b3d006fb9e660ead3e06dd3abd54a6e3e4a88a7e8e1a5127c3"
+      },
+      {
+        "path": "codigo/start.mjs",
+        "bytes": 650,
+        "sha256": "fee42f66e255c0532140af7ca7db451982972c517416f71166cd040763c075b3"
+      },
+      {
+        "path": "codigo/worker.mjs",
+        "bytes": 881,
+        "sha256": "ea51963b183390a5530af33807bb8ff6b09f96c557b91de12ef5626a8ec89c17"
+      },
+      {
+        "path": "project.yaml",
+        "bytes": 3331,
+        "sha256": "6af5a30d9e4f512eb2dde97e7cf150267421eda5c6a8d42551cc182398c4b011"
+      }
+    ]
+  },
+  "inputs": {
+    "correo": {
+      "type": "text",
+      "label": "Correo con el que entraste a Weppa; solo él puede registrarse e invitar"
+    }
+  },
+  "secretNames": [
+    "db_password",
+    "auth_secret"
+  ],
+  "apps": [
+    {
+      "id": "base",
+      "recipe": "app-postgres-17",
+      "version": ">=17 <18"
+    },
+    {
+      "id": "api",
+      "recipe": "app-custom"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [
+    {
+      "id": "calls-base",
+      "from": "api",
+      "to": "base",
+      "type": "calls",
+      "via": "account-db",
+      "auth": "db_password"
+    },
+    {
+      "id": "usa-clave-base",
+      "from": "api",
+      "to": "db_password",
+      "type": "uses_secret",
+      "as": "DATABASE_PASSWORD"
+    },
+    {
+      "id": "usa-clave-sesion",
+      "from": "api",
+      "to": "auth_secret",
+      "type": "uses_secret",
+      "as": "BETTER_AUTH_SECRET"
+    },
+    {
+      "id": "lee-correo",
+      "from": "api",
+      "to": "correo",
+      "type": "reads_input"
+    }
+  ],
+  "steps": [
+    {
+      "id": "pegar-clave-base",
+      "who": "owner",
+      "action": "paste-secret",
+      "target": "usa-clave-base"
+    },
+    {
+      "id": "desplegar",
+      "who": "agent",
+      "action": "deploy-code",
+      "target": "api",
+      "dependsOn": [
+        "pegar-clave-base"
+      ]
+    },
+    {
+      "id": "handoff",
+      "who": "owner",
+      "action": "manual",
+      "target": "api",
+      "dependsOn": [
+        "desplegar"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "base-lista",
+      "kind": "ready",
+      "target": "base",
+      "expect": "La base acepta la conexión de la app"
+    },
+    {
+      "id": "trabajo",
+      "kind": "e2e",
+      "target": "api",
+      "expect": "Sin sesión responde 401; un correo invitado sin token no se registra; el correo del dueño sin el token de arranque no se registra; un usuario de prueba crea un trabajo y el worker lo deja listo",
+      "covers": [
+        "api:code",
+        "desplegar"
+      ]
+    }
+  ]
+}

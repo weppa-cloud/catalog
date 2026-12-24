@@ -1,0 +1,169 @@
+{
+  "$schema": "https://weppa.co/schemas/automations/1.json",
+  "version": 1,
+  "automations": [
+    {
+      "id": "asistente-whatsapp",
+      "name": "Asistente WhatsApp",
+      "trigger": {
+        "http": {
+          "source": "connection",
+          "access": "token",
+          "auth": "chatwoot_hmac",
+          "secret": "CHATWOOT_WEBHOOK_SECRET",
+          "rate_per_minute": 60
+        }
+      },
+      "type": "co.weppa.chatwoot.message_created",
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "event": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "message_type": {
+            "type": "string",
+            "maxLength": 32
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 8000
+          },
+          "private": {
+            "type": "boolean"
+          },
+          "conversation": {
+            "type": "object"
+          },
+          "account": {
+            "type": "object"
+          }
+        },
+        "examples": [
+          {
+            "event": "message_created",
+            "message_type": "incoming",
+            "content": "Hola, ¿tienen pan de bono? ¿Me muestras una foto?",
+            "private": false,
+            "conversation": {
+              "id": 1,
+              "labels": []
+            },
+            "account": {
+              "id": 1
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "id": "leer",
+          "name": "Leer la conversación y el cliente en Chatwoot",
+          "uses": "connection:{{app.bandeja.namespace}}"
+        },
+        {
+          "id": "leer-odoo",
+          "name": "Leer productos, precios y existencias de Odoo",
+          "uses": "connection:{{app.erp.namespace}}",
+          "after": [
+            "leer"
+          ]
+        },
+        {
+          "id": "leer-hoja",
+          "name": "Leer la hoja de Google (Preguntas, No hacer)",
+          "uses": "egress:docs.google.com",
+          "after": [
+            "leer-odoo"
+          ]
+        },
+        {
+          "id": "decidir",
+          "name": "Decidir con IA (OpenAI): responder o pasar a una persona",
+          "uses": "egress:api.openai.com",
+          "after": [
+            "leer-hoja"
+          ]
+        },
+        {
+          "id": "pasar-humano",
+          "name": "Etiquetar «humano» y asignar al dueño",
+          "uses": "connection:{{app.bandeja.namespace}}",
+          "after": [
+            "decidir"
+          ]
+        },
+        {
+          "id": "responder",
+          "name": "Responder al cliente",
+          "uses": "connection:{{app.bandeja.namespace}}",
+          "after": [
+            "decidir"
+          ]
+        },
+        {
+          "id": "enviar-foto",
+          "name": "Mandar la foto del producto (de Odoo) por WhatsApp",
+          "uses": "connection:{{app.bandeja.namespace}}",
+          "after": [
+            "responder"
+          ]
+        },
+        {
+          "id": "cotizacion",
+          "name": "Crear la cotización en Odoo con el nombre y número del cliente",
+          "uses": "connection:{{app.erp.namespace}}",
+          "after": [
+            "responder"
+          ]
+        },
+        {
+          "id": "enviar-pdf",
+          "name": "Mandar por WhatsApp el PDF de la cotización (de Odoo) y la línea de despedida",
+          "uses": "connection:{{app.bandeja.namespace}}",
+          "after": [
+            "cotizacion"
+          ]
+        },
+        {
+          "id": "nota-pedido",
+          "name": "Nota interna: cotización y PDF (o aviso si el PDF falla)",
+          "uses": "connection:{{app.bandeja.namespace}}",
+          "after": [
+            "enviar-pdf"
+          ]
+        },
+        {
+          "id": "persona-tomo",
+          "name": "Una persona escribió: marcar «humano»",
+          "uses": "connection:{{app.bandeja.namespace}}"
+        }
+      ],
+      "secrets": [
+        "OPENAI_API_KEY",
+        "{{app.bandeja.connectionEnv}}",
+        "CHATWOOT_WEBHOOK_SECRET",
+        "{{app.erp.connectionEnv}}"
+      ],
+      "connections": [
+        "{{app.bandeja.namespace}}",
+        "{{app.erp.namespace}}"
+      ],
+      "retry": {
+        "max_attempts": 2,
+        "factor": 2,
+        "min_delay_ms": 2000,
+        "max_delay_ms": 10000
+      },
+      "timeout_s": 30,
+      "ttl_s": 600,
+      "concurrency": 2,
+      "egress": [
+        "api.openai.com",
+        "docs.google.com"
+      ]
+    }
+  ]
+}

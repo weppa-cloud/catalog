@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=./schema.json
+apiVersion: weppa.co/v1alpha2
+kind: Project
+metadata:
+  name: weppa.backend-agentes
+  version: 1.1.2
+  card:
+    outcome: "Ejemplo de API con login y cola de trabajos en tu Postgres, para tu agente"
+    use_when: "Programaste un agente o una API y necesitas procesar trabajos aparte"
+spec:
+  inputs:
+    correo:
+      type: text
+      label: "Correo con el que entraste a Weppa; solo él puede registrarse e invitar"
+  secrets:
+    db_password:
+      issuer: base
+      ask:
+        help: "La clave inicial de tu base, en Claves de esa app"
+    auth_secret:
+      issuer: api
+      generate:
+        format: base64url
+  apps:
+    base:
+      recipe: app-postgres-17
+      size:
+        min: lite
+      version: ">=17 <18"
+    api:
+      recipe: app-custom
+      size:
+        min: lite
+      image: "node:22.23.3-alpine@sha256:0a7108bf6c7bf5de370ffb1a3ed6be93d405b43ff159f681a8d18c0e2bc2e402"
+      code:
+        dir: "codigo/"
+        start: "npm ci --omit=dev && node start.mjs"
+      env:
+        NODE_ENV: "production"
+        OWNER_EMAIL: "{{input.correo}}"
+        DATABASE_HOST: "{{app.base.namespace}}-db.{{app.base.namespace}}.svc"
+        DATABASE_NAME: "{{app.base.namespace}}"
+        DATABASE_USER: "{{input.correo}}"
+        BETTER_AUTH_URL: "{{app.api.url}}"
+  links:
+    - id: calls-base
+      from: api
+      to: base
+      type: calls
+      via: account-db
+      auth: db_password
+    - id: usa-clave-base
+      from: api
+      to: db_password
+      type: uses_secret
+      as: DATABASE_PASSWORD
+    - id: usa-clave-sesion
+      from: api
+      to: auth_secret
+      type: uses_secret
+      as: BETTER_AUTH_SECRET
+    - id: lee-correo
+      from: api
+      to: correo
+      type: reads_input
+  steps:
+    - id: pegar-clave-base
+      who: owner
+      target: usa-clave-base
+      do: paste-secret
+      text: "El dueño pega, en UN solo formulario de claves de la app api (no de la base), nombre db-password (guion), con DATABASE_PASSWORD (clave inicial), DATABASE_USER y OWNER_EMAIL (su correo de Weppa) y BOOTSTRAP_TOKEN (24+ caracteres que inventa él; Weppa no lo genera)"
+    - id: desplegar
+      who: agent
+      target: api
+      do: deploy-code
+      text: "Imagen de codigo/ (GitHub Actions) por digest; el start no se usa. Deployment y Service se llaman como la app; Service 80 hacia 8080. runAsUser 1000, allowPrivilegeEscalation false, drop ALL, seccomp RuntimeDefault, automountServiceAccountToken false. 1 GiB, sondas /health"
+      dependsOn:
+        - pegar-clave-base
+    - id: handoff
+      who: owner
+      target: api
+      do: manual
+      dependsOn:
+        - desplegar
+      text: "Son 2 apps. Regístrate ya con tu correo y tu token de arranque: solo tú invitas, y cada invitación lleva un token de un solo uso. Para publicar un cambio, pide a tu agente que lo despliegue; hacer push no publica solo"
+  checks:
+    - id: base-lista
+      kind: ready
+      target: base
+      expect: "La base acepta la conexión de la app"
+    - id: trabajo
+      kind: e2e
+      target: api
+      expect: "Sin sesión responde 401; un correo invitado sin token no se registra; el correo del dueño sin el token de arranque no se registra; un usuario de prueba crea un trabajo y el worker lo deja listo"
+      covers:
+        - api:code
+        - desplegar

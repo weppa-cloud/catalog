@@ -1,9 +1,45 @@
 # Catálogo de Weppa
 
-Este corte contiene 37 Apps con manifiesto y cinco fichas candidatas. Cada ficha indica su origen y si existe evidencia de despliegue vinculada. Las candidatas todavía requieren un paquete compatible.
+Los manifiestos describen Projects y Apps. Cada carpeta de `projects/` contiene un `project.yaml` y los archivos de su paquete. Ambos grupos usan el formato 4.4, `weppa.co/v1alpha2` y `kind: Project`.
 
-- [Índice del catálogo](generated/index.json)
-- [Ejemplo de ficha para el agente](generated/agent/app-n8n.md)
-- [Ejemplo de manifiesto](generated/manifests/app-n8n/project.yaml)
+[Abre el visor de Weppa](https://visor.weppa.co/?utm_source=github-repo).
 
-El campo `agentUrl` identifica la ruta corta prevista para el sitio y el visor. `agentPath` señala la guía dentro de la revisión del catálogo. En ella se indica cómo conectar el MCP y qué archivos consultar. Para leer un paquete completo, usa un mismo commit para la ficha, el manifiesto y su inventario de archivos.
+<!-- catalog-count:start -->
+Manifiestos: 44 (6 proyectos y 38 apps). Apps candidatas: 5.
+<!-- catalog-count:end -->
+
+## Consulta
+
+1. Lee [el índice](generated/index.json) y usa el resultado y cuándo elegirlo para seleccionar una ficha.
+2. Abre únicamente el detalle indicado. Consulta las entradas requeridas, los responsables y las comprobaciones.
+3. Lee el manifiesto y sus archivos desde el mismo commit que el índice. Comprueba las huellas del inventario y valida el paquete antes de iniciar cambios. Consulta la cuenta y el destino antes de reintentar. Los nombres de clave identifican secretos que se configuran por el canal de Weppa.
+
+El sitio, el visor y el agente pueden leer los mismos archivos generados desde una revisión fijada. El grupo de la ficha se calcula a partir de las apps y automatizaciones declaradas. La versión inicial deja sin asignar la certificación y el motor recomendado hasta vincular sus fuentes.
+
+## Pedido para el agente
+
+El sitio y el visor copian `agentPrompt` para la misma ficha y revisión. El texto contiene la URL corta de `agentUrl`. El sitio resuelve ese ID en el índice que sirve y redirige a `https://raw.githubusercontent.com/weppa-cloud/catalog/<commit>/<agentPath>` usando el commit de esa revisión. La ruta del archivo se expresa desde la raíz del repositorio. Las fichas candidatas carecen de estos tres campos.
+
+La ficha Markdown explica cómo autorizar el MCP de Weppa y referencia un manifiesto con su inventario. Recupera todos los archivos desde el commit del enlace y verifica las huellas antes de ejecutar. La ficha enumera la huella de cada archivo del paquete.
+
+## Apps de una sola pieza
+
+`standalone-apps.json` selecciona las 7 recetas y 30 plantillas del prototipo. El generador deriva el manifiesto en `generated/manifests/<id>/project.yaml` y lo valida con el mismo esquema que los paquetes de `projects/`. Las fichas muestran el origen `weppa-recipe` («Receta de Weppa») o `community-template` («Plantilla de Comunidad»).
+
+`manifestValidation: passed` indica que el YAML pasó el validador. `verification: not-established` se muestra como «Sin evidencia de despliegue vinculada». La verificación se refiere al paquete, a su versión y a sus dependencias. Las fichas muestran «Sin certificación» o «Con un error conocido» cuando el paquete tiene un fallo identificado. Las candidatas sin paquete mantienen `untested` («Sin probar»).
+
+## Apps candidatas
+
+El índice incluye `candidates` para las apps aprobadas sin receta que esperan un paquete válido (#9386). El estado `untested` se muestra como «Sin probar». El sitio y el visor pueden mostrar estas fichas sin acción de despliegue.
+
+## Gráficos
+
+`assets/visuals.json` asigna una familia gráfica a cada nodo. Usa la inicial si el nodo tiene `icon: null`.
+
+Weppa Sites se activa en el nodo Front cuando el proyecto usa sus capacidades. El proyecto «Una página que te avisa cuando te escriben» lo requiere por su formulario.
+
+## Desarrollo
+
+Requiere Node.js 24. Ejecuta `npm ci`, `npm run build` y `npm run check`. Revisa los diagnósticos en la [guía del manifiesto](projects/README.md). Cada cambio en los archivos de un paquete altera su huella. Las huellas sirven para verificar contenido obtenido desde una revisión confiable.
+
+El validador y los ejemplos del paquete son de Weppa. Las dependencias y las imágenes referenciadas conservan sus propias licencias. Consulta [Apache 2.0](LICENSE) para el contenido de este repositorio.

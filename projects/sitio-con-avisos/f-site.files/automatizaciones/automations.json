@@ -1,0 +1,13 @@
+{
+  "$schema": "https://weppa.co/schemas/automations/1.json",
+  "version": 1,
+  "automations": [
+    {
+      "id": "contact",
+      "name": "Aviso de contacto",
+      "trigger": {"site": {"collection": "contactos", "secret": "SITE_HMAC"}},
+      "steps": [{"id": "notify", "name": "Avisar", "uses": "email:account"}],
+      "secrets": ["SITE_HMAC"]
+    }
+  ]
+}

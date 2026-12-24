@@ -7,11 +7,20 @@
   "origin": "weppa-recipe",
   "manifestValidation": "passed",
   "verification": "not-established",
+  "verificationLabel": "Sin certificación",
   "kind": "app",
   "outcome": "Atiende a tus clientes desde una sola bandeja para chat, correo y otros canales.",
   "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
   "minimumManifestLevel": "v0",
   "certification": null,
+  "visuals": {
+    "nodes": {
+      "app": {
+        "family": "chat",
+        "icon": null
+      }
+    }
+  },
   "recommendedEngine": null,
   "manifest": {
     "name": "weppa.solo-chatwoot",
@@ -19,12 +28,12 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/app-chatwoot/project.yaml",
-    "sha256": "164a67ccb832c537e2ca4759eb646eb3d0321ad9365b3df323cce3cf0b20d589",
+    "sha256": "2adf6fe7dd6accc14b0e7527abaaa58351beb8c8b82041a7c6c7262a7d6d8cfb",
     "files": [
       {
         "path": "project.yaml",
         "bytes": 766,
-        "sha256": "ff96f6501fdbe85a45cff707a746982a882c4d281c1b5da3dbf9677cd47015e0"
+        "sha256": "798829e233f01a4bb043b4709e13cd230ec9b010acb2e4a94ada6734dcd1905f"
       }
     ]
   },

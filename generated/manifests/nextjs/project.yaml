@@ -4,7 +4,7 @@ metadata:
   name: 'weppa.solo-nextjs'
   version: '1.0.0'
   card:
-    outcome: "Publica tu sitio o aplicación de Next.js con una dirección propia."
+    outcome: 'Publica tu sitio o aplicación de Next.js con una dirección propia.'
     use_when: 'Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes'
 spec:
   apps:

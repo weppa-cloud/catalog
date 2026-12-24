@@ -7,11 +7,20 @@
   "origin": "community-template",
   "manifestValidation": "passed",
   "verification": "not-established",
+  "verificationLabel": "Sin certificación",
   "kind": "app",
   "outcome": "Guarda y comparte las contraseñas de tu equipo en tu propio gestor, compatible con Bitwarden.",
   "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
   "minimumManifestLevel": "v0",
   "certification": null,
+  "visuals": {
+    "nodes": {
+      "app": {
+        "family": "app",
+        "icon": null
+      }
+    }
+  },
   "recommendedEngine": null,
   "manifest": {
     "name": "weppa.solo-vaultwarden",
@@ -19,7 +28,7 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/vaultwarden/project.yaml",
-    "sha256": "af8118d866432fad37c5a38903a21acf034702407ec77f5d4aa4240c19fb3412",
+    "sha256": "ce710c8e789612e7b3bf34a392f6bad28603c65e11e1a389cb1e414b56e1dfe1",
     "files": [
       {
         "path": "project.yaml",

@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=./schema.json
+apiVersion: weppa.co/v1alpha2
+kind: Project
+metadata:
+  name: weppa.frontend-api-postgres
+  version: 1.1.3
+  card:
+    outcome: Ejemplo de web con API, cuentas y archivos sobre tu base Postgres
+    use_when: Quieres un molde para una app con servidor propio; no migra tu exportación ni tus datos
+spec:
+  secrets:
+    db_password:
+      issuer: base
+      ask:
+        help: La clave inicial de tu base, en Claves de esa app
+    auth_secret:
+      issuer: web
+      generate:
+        format: base64url
+  apps:
+    web:
+      recipe: app-custom
+      size:
+        min: lite
+      image: node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+      code:
+        dir: codigo/
+        start: corepack pnpm install --frozen-lockfile --prod=false && corepack pnpm --filter @workspace/web run build && node artifacts/api-server/src/index.js
+      env:
+        DATABASE_URL: "postgresql://{{app.base.namespace}}-db.{{app.base.namespace}}.svc:5432/{{app.base.namespace}}"
+        PGUSER: "{{input.correo}}"
+        BETTER_AUTH_URL: "{{app.web.url}}"
+        COREPACK_HOME: /tmp/corepack
+        CI: "true"
+        HOME: /tmp
+        NODE_ENV: production
+        UPLOAD_QUOTA_MB: "50"
+        UPLOAD_TOTAL_MB: "500"
+        PORT: "8080"
+        STATIC_DIR: artifacts/web/dist
+        UPLOAD_DIR: /data/uploads
+    base:
+      recipe: app-postgres-17
+      version: ">=17 <18"
+      size:
+        min: lite
+  links:
+    - id: web-calls-base
+      from: web
+      to: base
+      type: calls
+      via: account-db
+      auth: db_password
+    - id: web-usa-clave-base
+      from: web
+      to: db_password
+      type: uses_secret
+      as: PGPASSWORD
+    - id: web-usa-clave-sesiones
+      from: web
+      to: auth_secret
+      type: uses_secret
+      as: BETTER_AUTH_SECRET
+    - id: web-lee-correo
+      from: web
+      to: correo
+      type: reads_input
+  steps:
+    - id: pegar-clave-base
+      who: owner
+      target: web-usa-clave-base
+      do: paste-secret
+      text: "El dueño pega, en UN formulario de claves de la app web (no de la base), nombre db-password (guion), la clave inicial de la base en PGPASSWORD y su correo de Weppa en PGUSER"
+    - id: crear-disco
+      who: agent
+      target: web
+      do: configure-app
+      text: Crear el disco web-data de 1Gi en weppa-longhorn-single y montarlo en /data, con usuario y fsGroup 1000
+      dependsOn:
+        - pegar-clave-base
+    - id: desplegar
+      who: agent
+      target: web
+      do: deploy-code
+      text: "Imagen de codigo/ (GitHub Actions) por digest; el start no se usa. Deployment y Service se llaman como la app; Service 80 hacia 8080; 1Gi, sonda /api/healthz; runAsUser 1000, sin escalada, drop ALL, seccomp RuntimeDefault, automountServiceAccountToken false"
+      dependsOn:
+        - crear-disco
+  checks:
+    - id: base-lista
+      kind: ready
+      target: base
+      expect: La base acepta la conexión de la app
+    - id: registro-y-archivo
+      kind: e2e
+      target: web
+      expect: Un usuario se registra, sube un archivo y lo descarga; sigue ahí tras reiniciar la app
+      covers:
+        - web:code
+        - web-calls-base
+        - desplegar
+        - crear-disco
+  inputs:
+    correo:
+      type: text
+      label: Correo con el que entraste a Weppa

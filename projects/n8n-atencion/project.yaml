@@ -1,0 +1,113 @@
+# yaml-language-server: $schema=./schema.json
+apiVersion: weppa.co/v1alpha2
+kind: Project
+metadata:
+  name: weppa.n8n-atencion
+  version: 1.0.1
+  card:
+    outcome: Chatwoot y un flujo de n8n que responde con IA y etiqueta mensajes
+    use_when: Quieres empezar con un flujo de ejemplo para tu bandeja de Chatwoot
+spec:
+  secrets:
+    chatwoot_token:
+      issuer: bandeja
+      derive:
+        kind: user-token
+      fallback: ask
+      ask:
+        help: En Chatwoot, tu perfil, Configuración, Token de acceso
+    openai_key:
+      issuer: openai
+      ask:
+        help: En el panel de tu proveedor de IA, claves de API
+  apps:
+    bandeja:
+      recipe: app-chatwoot
+    flujos:
+      recipe: app-n8n
+      version: ">=2.49 <3"
+      seeds:
+        - kind: n8n.workflow
+          file: g-n8n.files/semillas/responder.json
+  externals:
+    openai:
+      host: api.openai.com
+      secret: openai_key
+  links:
+    - from: chatwoot_token
+      to: bandeja
+      type: derive
+      id: chatwoot-token-derive-bandeja
+    - from: flujos
+      to: bandeja
+      type: calls
+      via: public-url
+      auth: chatwoot_token
+      id: flujos-calls-bandeja
+    - from: bandeja
+      to: flujos
+      type: notifies
+      via: public-url
+      id: bandeja-notifies-flujos
+    - from: flujos
+      to: openai
+      type: egress
+      auth: openai_key
+      id: flujos-egress-openai
+    - from: flujos
+      to: chatwoot_token
+      type: uses_secret
+      as: chatwoot
+      id: flujos-uses-secret-chatwoot-token
+    - from: flujos
+      to: openai_key
+      type: uses_secret
+      as: openai
+      id: flujos-uses-secret-openai-key
+  steps:
+    - id: crear-cuenta
+      who: owner
+      target: bandeja
+      do: manual
+      text: Entrar a Chatwoot y crear tu cuenta
+    - id: cred-chatwoot
+      who: owner
+      target: flujos-uses-secret-chatwoot-token
+      do: create-credential
+      text: Credencial de cabecera llamada chatwoot
+      dependsOn:
+        - crear-cuenta
+    - id: cred-openai
+      who: owner
+      target: flujos-uses-secret-openai-key
+      do: create-credential
+      text: Credencial de cabecera llamada openai
+    - id: bandeja-prueba
+      who: agent
+      target: bandeja
+      do: connect-inbox
+    - id: webhook
+      who: agent
+      target: bandeja-notifies-flujos
+      do: create-webhook
+    - id: encender
+      who: owner
+      target: flujos
+      do: enable
+      text: Revisar destinos de red y activar el flujo
+      dependsOn:
+        - cred-chatwoot
+        - cred-openai
+  checks:
+    - id: flujos-listos
+      kind: ready
+      target: flujos
+      expect: El flujo está importado con sus credenciales
+    - id: respuesta
+      kind: e2e
+      target: flujos-calls-bandeja
+      expect: Un mensaje de prueba recibe respuesta y etiqueta
+      covers:
+        - flujos:responder.json
+        - webhook
+        - encender

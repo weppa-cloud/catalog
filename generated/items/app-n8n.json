@@ -7,11 +7,20 @@
   "origin": "weppa-recipe",
   "manifestValidation": "passed",
   "verification": "not-established",
+  "verificationLabel": "Sin certificación",
   "kind": "app",
   "outcome": "Automatiza tareas repetitivas conectando tus apps y servicios, con flujos que armas sin programar.",
   "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
   "minimumManifestLevel": "v0",
   "certification": null,
+  "visuals": {
+    "nodes": {
+      "app": {
+        "family": "auto",
+        "icon": null
+      }
+    }
+  },
   "recommendedEngine": null,
   "manifest": {
     "name": "weppa.solo-n8n",
@@ -19,7 +28,7 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/app-n8n/project.yaml",
-    "sha256": "e3c05e6faac2ece8ed363ed0d3aa0947c10fe55e0c04db83fa59a4ea23c7aba7",
+    "sha256": "ac1cbbd1b88088e4c4e7fab0567222fb1f1527366f17f4f1086e30199dcc1b75",
     "files": [
       {
         "path": "project.yaml",

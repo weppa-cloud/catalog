@@ -1,0 +1,454 @@
+{
+  "families": {
+    "app": {
+      "name": "Aplicaciones",
+      "shape": "planeta",
+      "color": "app"
+    },
+    "auto": {
+      "name": "Automatizaciones",
+      "shape": "satelite"
+    },
+    "sitio": {
+      "name": "Páginas y sitios",
+      "shape": "pagina"
+    },
+    "chat": {
+      "name": "Conversación",
+      "shape": "planeta",
+      "color": "chat"
+    },
+    "dato": {
+      "name": "Datos",
+      "shape": "planeta",
+      "color": "dato"
+    }
+  },
+  "icons": {},
+  "cards": {
+    "documenso": {
+      "nodes": {
+        "firma": {
+          "family": "app",
+          "icon": null
+        }
+      }
+    },
+    "erpnext": {
+      "nodes": {
+        "negocio": {
+          "family": "app",
+          "icon": null
+        }
+      }
+    },
+    "frappe-crm": {
+      "nodes": {
+        "negocio": {
+          "family": "app",
+          "icon": null
+        }
+      }
+    },
+    "m1-next-postgres-auth": {
+      "nodes": {
+        "base": {
+          "family": "dato",
+          "icon": null
+        },
+        "web": {
+          "family": "sitio",
+          "icon": null
+        }
+      }
+    },
+    "m2-front-api-postgres": {
+      "nodes": {
+        "web": {
+          "family": "sitio",
+          "icon": null
+        },
+        "base": {
+          "family": "dato",
+          "icon": null
+        }
+      }
+    },
+    "m5-agente-postgres-colas": {
+      "nodes": {
+        "base": {
+          "family": "dato",
+          "icon": null
+        },
+        "api": {
+          "family": "auto",
+          "icon": null
+        }
+      }
+    },
+    "n8n-atencion": {
+      "nodes": {
+        "bandeja": {
+          "family": "chat",
+          "icon": null
+        },
+        "flujos": {
+          "family": "auto",
+          "icon": null
+        }
+      }
+    },
+    "odoo-facturacion-dian": {
+      "nodes": {
+        "erp": {
+          "family": "app",
+          "icon": null
+        }
+      }
+    },
+    "payload": {
+      "nodes": {
+        "panel": {
+          "family": "sitio",
+          "icon": null
+        }
+      }
+    },
+    "plane": {
+      "nodes": {
+        "tablero": {
+          "family": "app",
+          "icon": null
+        }
+      }
+    },
+    "sitio-con-avisos": {
+      "nodes": {
+        "sitio": {
+          "family": "sitio",
+          "icon": null
+        },
+        "avisos": {
+          "family": "auto",
+          "icon": null
+        }
+      }
+    },
+    "whatsapp-ia-pedidos": {
+      "nodes": {
+        "bandeja": {
+          "family": "chat",
+          "icon": null
+        },
+        "whatsapp": {
+          "family": "app",
+          "icon": null
+        },
+        "erp": {
+          "family": "app",
+          "icon": null
+        },
+        "asistente": {
+          "family": "auto",
+          "icon": null
+        }
+      }
+    },
+    "app-odoo-20": {
+      "nodes": {
+        "app": {
+          "family": "app",
+          "icon": null
+        }
+      }
+    },
+    "app-chatwoot": {
+      "nodes": {
+        "app": {
+          "family": "chat",
+          "icon": null
+        }
+      }
+    },
+    "twenty": {
+      "nodes": {
+        "app": {
+          "family": "app",
+          "icon": null
+        }
+      }
+    },
+    "dolibarr": {
+      "nodes": {
+        "app": {
+          "family": "app",
+          "icon": null
+        }
+      }
+    },
+    "calcom": {
+      "nodes": {
+        "app": {
+          "family": "app",
+          "icon": null
+        }
+      }
+    },
+    "kimai": {
+      "nodes": {
+        "app": {
+          "family": "app",
+          "icon": null
+        }
+      }
+    },
+    "mautic": {
+      "nodes": {
+        "app": {
+          "family": "app",
+          "icon": null
+        }
+      }
+    },
+    "listmonk": {
+      "nodes": {
+        "app": {
+          "family": "app",
+          "icon": null
+        }
+      }
+    },
+    "postiz": {
+      "nodes": {
+        "app": {
+          "family": "app",
+          "icon": null
+        }
+      }
+    },
+    "nextcloud": {
+      "nodes": {
+        "app": {
+          "family": "app",
+          "icon": null
+        }
+      }
+    },
+    "docmost": {
+      "nodes": {
+        "app": {
+          "family": "app",
+          "icon": null
+        }
+      }
+    },
+    "mattermost": {
+      "nodes": {
+        "app": {
+          "family": "chat",
+          "icon": null
+        }
+      }
+    },
+    "paperless-ngx": {
+      "nodes": {
+        "app": {
+          "family": "app",
+          "icon": null
+        }
+      }
+    },
+    "vaultwarden": {
+      "nodes": {
+        "app": {
+          "family": "app",
+          "icon": null
+        }
+      }
+    },
+    "wordpress": {
+      "nodes": {
+        "app": {
+          "family": "sitio",
+          "icon": null
+        }
+      }
+    },
+    "ghost": {
+      "nodes": {
+        "app": {
+          "family": "sitio",
+          "icon": null
+        }
+      }
+    },
+    "nextjs": {
+      "nodes": {
+        "app": {
+          "family": "sitio",
+          "icon": null
+        }
+      }
+    },
+    "umami": {
+      "nodes": {
+        "app": {
+          "family": "dato",
+          "icon": null
+        }
+      }
+    },
+    "app-postgres-17": {
+      "nodes": {
+        "app": {
+          "family": "dato",
+          "icon": null
+        }
+      }
+    },
+    "app-redis": {
+      "nodes": {
+        "app": {
+          "family": "dato",
+          "icon": null
+        }
+      }
+    },
+    "nocodb": {
+      "nodes": {
+        "app": {
+          "family": "dato",
+          "icon": null
+        }
+      }
+    },
+    "metabase": {
+      "nodes": {
+        "app": {
+          "family": "dato",
+          "icon": null
+        }
+      }
+    },
+    "grafana": {
+      "nodes": {
+        "app": {
+          "family": "dato",
+          "icon": null
+        }
+      }
+    },
+    "uptime-kuma": {
+      "nodes": {
+        "app": {
+          "family": "app",
+          "icon": null
+        }
+      }
+    },
+    "gitea": {
+      "nodes": {
+        "app": {
+          "family": "app",
+          "icon": null
+        }
+      }
+    },
+    "searxng": {
+      "nodes": {
+        "app": {
+          "family": "app",
+          "icon": null
+        }
+      }
+    },
+    "app-hermes": {
+      "nodes": {
+        "app": {
+          "family": "chat",
+          "icon": null
+        }
+      }
+    },
+    "app-openclaw": {
+      "nodes": {
+        "app": {
+          "family": "chat",
+          "icon": null
+        }
+      }
+    },
+    "open-webui": {
+      "nodes": {
+        "app": {
+          "family": "chat",
+          "icon": null
+        }
+      }
+    },
+    "anythingllm": {
+      "nodes": {
+        "app": {
+          "family": "chat",
+          "icon": null
+        }
+      }
+    },
+    "flowise": {
+      "nodes": {
+        "app": {
+          "family": "auto",
+          "icon": null
+        }
+      }
+    },
+    "langflow": {
+      "nodes": {
+        "app": {
+          "family": "auto",
+          "icon": null
+        }
+      }
+    },
+    "ollama": {
+      "nodes": {
+        "app": {
+          "family": "chat",
+          "icon": null
+        }
+      }
+    },
+    "app-n8n": {
+      "nodes": {
+        "app": {
+          "family": "auto",
+          "icon": null
+        }
+      }
+    },
+    "activepieces": {
+      "nodes": {
+        "app": {
+          "family": "auto",
+          "icon": null
+        }
+      }
+    },
+    "evolution-api": {
+      "nodes": {
+        "app": {
+          "family": "app",
+          "icon": null
+        }
+      }
+    },
+    "waha": {
+      "nodes": {
+        "app": {
+          "family": "app",
+          "icon": null
+        }
+      }
+    }
+  }
+}

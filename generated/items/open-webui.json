@@ -7,11 +7,20 @@
   "origin": "community-template",
   "manifestValidation": "passed",
   "verification": "not-established",
+  "verificationLabel": "Sin certificación",
   "kind": "app",
   "outcome": "Chatea con modelos de IA desde tu propia interfaz, con la clave de tu proveedor.",
   "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
   "minimumManifestLevel": "v0",
   "certification": null,
+  "visuals": {
+    "nodes": {
+      "app": {
+        "family": "chat",
+        "icon": null
+      }
+    }
+  },
   "recommendedEngine": null,
   "manifest": {
     "name": "weppa.solo-open-webui",
@@ -19,7 +28,7 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/open-webui/project.yaml",
-    "sha256": "6f9b528870c65d052ba631b6b0d3b24fbad9b5f679ecf6f080b251ceefca07d0",
+    "sha256": "d4cfce5c17ac7671524849f223f38bbe28145ec0ecd5a376be0b871e0a095e67",
     "files": [
       {
         "path": "project.yaml",

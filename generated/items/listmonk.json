@@ -7,11 +7,20 @@
   "origin": "community-template",
   "manifestValidation": "passed",
   "verification": "not-established",
+  "verificationLabel": "Sin certificación",
   "kind": "app",
   "outcome": "Gestiona tus listas de suscriptores y envía boletines y campañas de correo con estadísticas.",
   "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
   "minimumManifestLevel": "v0",
   "certification": null,
+  "visuals": {
+    "nodes": {
+      "app": {
+        "family": "app",
+        "icon": null
+      }
+    }
+  },
   "recommendedEngine": null,
   "manifest": {
     "name": "weppa.solo-listmonk",
@@ -19,7 +28,7 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/listmonk/project.yaml",
-    "sha256": "db4544120696f7bee241212271e29a1feeeba117e8a6d9989b0c49939d82839d",
+    "sha256": "2d34e640ae5e719c4c496ec3fe89f0cd8a23e060b3cab2b3611fa43e68d3100f",
     "files": [
       {
         "path": "project.yaml",
