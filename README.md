@@ -34,7 +34,9 @@ El índice incluye `candidates` para las apps aprobadas sin receta que esperan u
 
 ## Gráficos
 
-`assets/visuals.json` asigna una familia gráfica a cada nodo. Usa la inicial si el nodo tiene `icon: null`.
+`assets/visuals.json` asigna una familia gráfica a cada nodo: app, conversación, datos, automatización o página. El aspecto lo define la marca de Weppa, no este repositorio.
+
+Si un nodo tiene `icon: null`, usa las dos letras de su app en `letters`. No se repiten entre apps. La clave es el ID de la ficha de la app. En un proyecto, busca el nodo en `apps` del detalle y usa su `recipe` o `template`. El código propio y las automatizaciones no llevan letras.
 
 Weppa Sites se activa en el nodo Front cuando el proyecto usa sus capacidades. El proyecto «Una página que te avisa cuando te escriben» lo requiere por su formulario.
 

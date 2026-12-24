@@ -46,6 +46,17 @@ for (const [id, card] of Object.entries(visuals.cards)) {
   }
 }
 
+const appIds = ['standalone-apps.json', 'candidates.json']
+  .flatMap((path) => JSON.parse(readFileSync(join(root, path), 'utf8')).map(({id}) => id));
+const usedLetters = new Set();
+for (const id of new Set([...appIds, ...Object.keys(visuals.letters)])) {
+  const letters = visuals.letters[id];
+  if (!appIds.includes(id) || !/^[A-Z][a-z0-9]$/.test(letters) || usedLetters.has(letters.toLowerCase())) {
+    throw new Error(`Letras faltantes, sobrantes o repetidas: ${id}`);
+  }
+  usedLetters.add(letters.toLowerCase());
+}
+
 const sourceFiles = inventory(projects);
 const pieces = sourceFiles.filter(({path}) => ['schema.json', 'pieces.json', 'verbs.json'].includes(path));
 const results = validateAll(projects);
