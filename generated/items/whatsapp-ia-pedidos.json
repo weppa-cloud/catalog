@@ -339,18 +339,21 @@
       "id": "crear-cuenta",
       "who": "owner",
       "action": "manual",
+      "text": "Un paso a mano",
       "target": "bandeja"
     },
     {
       "id": "pegar-evolution-key",
       "who": "owner",
       "action": "paste-secret",
+      "text": "Pegar una clave en Weppa",
       "target": "whatsapp-uses-key"
     },
     {
       "id": "enlazar",
       "who": "agent",
       "action": "configure-app",
+      "text": "Configurar",
       "target": "whatsapp",
       "dependsOn": [
         "crear-cuenta",
@@ -363,6 +366,7 @@
       "id": "webhook",
       "who": "agent",
       "action": "create-webhook",
+      "text": "Crear el aviso automático (webhook)",
       "target": "bandeja-notifies-whatsapp",
       "dependsOn": [
         "enlazar"
@@ -372,6 +376,7 @@
       "id": "escanear",
       "who": "owner",
       "action": "scan-qr",
+      "text": "Escanear el código QR",
       "target": "whatsapp",
       "dependsOn": [
         "webhook"
@@ -381,6 +386,7 @@
       "id": "etiqueta",
       "who": "agent",
       "action": "configure-app",
+      "text": "Configurar",
       "target": "bandeja",
       "dependsOn": [
         "crear-cuenta"
@@ -390,12 +396,14 @@
       "id": "empresa",
       "who": "agent",
       "action": "configure-app",
+      "text": "Configurar",
       "target": "erp"
     },
     {
       "id": "fotos",
       "who": "owner",
       "action": "manual",
+      "text": "Un paso a mano",
       "target": "erp",
       "dependsOn": [
         "empresa"
@@ -405,6 +413,7 @@
       "id": "pegar-token",
       "who": "owner",
       "action": "paste-secret",
+      "text": "Pegar una clave en Weppa",
       "target": "asistente-uses-chatwoot",
       "dependsOn": [
         "crear-cuenta"
@@ -414,6 +423,7 @@
       "id": "pegar-odoo",
       "who": "owner",
       "action": "paste-secret",
+      "text": "Pegar una clave en Weppa",
       "target": "asistente-uses-odoo",
       "dependsOn": [
         "empresa"
@@ -423,30 +433,35 @@
       "id": "pegar-openai",
       "who": "owner",
       "action": "paste-secret",
+      "text": "Pegar una clave en Weppa",
       "target": "asistente-uses-openai"
     },
     {
       "id": "conectar-bandeja",
       "who": "agent",
       "action": "connect-automations",
+      "text": "Activar las automatizaciones",
       "target": "asistente-calls-bandeja"
     },
     {
       "id": "conectar-erp",
       "who": "agent",
       "action": "connect-automations",
+      "text": "Activar las automatizaciones",
       "target": "asistente-calls-erp"
     },
     {
       "id": "encender",
       "who": "owner",
       "action": "confirm",
+      "text": "Revisar y confirmar",
       "target": "asistente"
     },
     {
       "id": "activar",
       "who": "agent",
       "action": "connect-automations",
+      "text": "Activar las automatizaciones",
       "target": "bandeja-notifies-asistente",
       "dependsOn": [
         "etiqueta",
@@ -462,6 +477,7 @@
       "id": "probar",
       "who": "owner",
       "action": "test",
+      "text": "Probar que funciona",
       "target": "bandeja",
       "dependsOn": [
         "activar",
@@ -473,6 +489,7 @@
       "id": "handoff",
       "who": "owner",
       "action": "manual",
+      "text": "Un paso a mano",
       "target": "erp",
       "dependsOn": [
         "probar"

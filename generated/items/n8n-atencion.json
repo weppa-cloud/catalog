@@ -181,12 +181,14 @@
       "id": "crear-cuenta",
       "who": "owner",
       "action": "manual",
+      "text": "Un paso a mano",
       "target": "bandeja"
     },
     {
       "id": "cred-chatwoot",
       "who": "owner",
       "action": "create-credential",
+      "text": "Crear una credencial",
       "target": "flujos-uses-secret-chatwoot-token",
       "dependsOn": [
         "crear-cuenta"
@@ -196,24 +198,28 @@
       "id": "cred-openai",
       "who": "owner",
       "action": "create-credential",
+      "text": "Crear una credencial",
       "target": "flujos-uses-secret-openai-key"
     },
     {
       "id": "bandeja-prueba",
       "who": "agent",
       "action": "connect-inbox",
+      "text": "Conectar la bandeja",
       "target": "bandeja"
     },
     {
       "id": "webhook",
       "who": "agent",
       "action": "create-webhook",
+      "text": "Crear el aviso automático (webhook)",
       "target": "bandeja-notifies-flujos"
     },
     {
       "id": "encender",
       "who": "owner",
       "action": "enable",
+      "text": "Encender la automatización",
       "target": "flujos",
       "dependsOn": [
         "cred-chatwoot",

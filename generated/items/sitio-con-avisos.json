@@ -157,12 +157,14 @@
       "id": "disenar",
       "who": "agent",
       "action": "build-site",
+      "text": "Armar la página",
       "target": "sitio"
     },
     {
       "id": "publicar",
       "who": "owner",
       "action": "confirm",
+      "text": "Revisar y confirmar",
       "target": "sitio",
       "dependsOn": [
         "disenar"
@@ -172,12 +174,14 @@
       "id": "conectar",
       "who": "agent",
       "action": "connect-domain",
+      "text": "Conectar el dominio",
       "target": "dominio-routes-sitio"
     },
     {
       "id": "encender",
       "who": "owner",
       "action": "confirm",
+      "text": "Revisar y confirmar",
       "target": "avisos",
       "dependsOn": [
         "publicar"
@@ -187,6 +191,7 @@
       "id": "activar",
       "who": "agent",
       "action": "connect-automations",
+      "text": "Activar las automatizaciones",
       "target": "sitio-notifies-avisos",
       "dependsOn": [
         "encender"

@@ -220,12 +220,14 @@
       "id": "pegar-clave-base",
       "who": "owner",
       "action": "paste-secret",
+      "text": "Pegar una clave en Weppa",
       "target": "usa-clave-base"
     },
     {
       "id": "desplegar",
       "who": "agent",
       "action": "deploy-code",
+      "text": "Desplegar el código",
       "target": "web",
       "dependsOn": [
         "pegar-clave-base"
@@ -235,6 +237,7 @@
       "id": "handoff",
       "who": "owner",
       "action": "manual",
+      "text": "Un paso a mano",
       "target": "web",
       "dependsOn": [
         "desplegar"

@@ -230,12 +230,14 @@
       "id": "pegar-clave-base",
       "who": "owner",
       "action": "paste-secret",
+      "text": "Pegar una clave en Weppa",
       "target": "web-usa-clave-base"
     },
     {
       "id": "crear-disco",
       "who": "agent",
       "action": "configure-app",
+      "text": "Configurar",
       "target": "web",
       "dependsOn": [
         "pegar-clave-base"
@@ -245,6 +247,7 @@
       "id": "desplegar",
       "who": "agent",
       "action": "deploy-code",
+      "text": "Desplegar el código",
       "target": "web",
       "dependsOn": [
         "crear-disco"

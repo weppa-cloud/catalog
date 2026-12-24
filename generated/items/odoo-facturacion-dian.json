@@ -103,12 +103,14 @@
       "id": "origen",
       "who": "owner",
       "action": "manual",
+      "text": "Un paso a mano",
       "target": "erp"
     },
     {
       "id": "instalar",
       "who": "agent",
       "action": "install-addon",
+      "text": "Instalar el módulo",
       "target": "erp",
       "dependsOn": [
         "origen"
@@ -118,6 +120,7 @@
       "id": "dependencias",
       "who": "owner",
       "action": "manual",
+      "text": "Un paso a mano",
       "target": "erp",
       "dependsOn": [
         "origen"
@@ -127,6 +130,7 @@
       "id": "empresa",
       "who": "owner",
       "action": "manual",
+      "text": "Un paso a mano",
       "target": "erp",
       "dependsOn": [
         "instalar"
@@ -136,6 +140,7 @@
       "id": "dian",
       "who": "owner",
       "action": "manual",
+      "text": "Un paso a mano",
       "target": "erp",
       "dependsOn": [
         "empresa"
@@ -145,6 +150,7 @@
       "id": "datos",
       "who": "owner",
       "action": "manual",
+      "text": "Un paso a mano",
       "target": "erp",
       "dependsOn": [
         "dian"
@@ -154,6 +160,7 @@
       "id": "probar",
       "who": "owner",
       "action": "test",
+      "text": "Probar que funciona",
       "target": "erp",
       "dependsOn": [
         "datos"

@@ -1,0 +1,17 @@
+{
+  "paste-secret": "Pegar una clave en Weppa",
+  "deploy-code": "Desplegar el código",
+  "manual": "Un paso a mano",
+  "configure-app": "Configurar",
+  "create-credential": "Crear una credencial",
+  "connect-inbox": "Conectar la bandeja",
+  "create-webhook": "Crear el aviso automático (webhook)",
+  "enable": "Encender la automatización",
+  "install-addon": "Instalar el módulo",
+  "test": "Probar que funciona",
+  "build-site": "Armar la página",
+  "confirm": "Revisar y confirmar",
+  "connect-domain": "Conectar el dominio",
+  "connect-automations": "Activar las automatizaciones",
+  "scan-qr": "Escanear el código QR"
+}

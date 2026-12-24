@@ -32,6 +32,8 @@ function inventory(path, relative = '') {
 const visualsPath = 'assets/visuals.json';
 const visuals = JSON.parse(readFileSync(join(root, visualsPath), 'utf8'));
 
+// Cómo se lee cada acción de un paso; el sitio y el visor muestran este texto.
+const stepText = JSON.parse(readFileSync(join(root, 'assets/steps.json'), 'utf8'));
 for (const [id, icon] of Object.entries(visuals.icons)) {
   const paths = [`assets/icons/${id}.svg`, `assets/icons/${id}.png`];
   if (!paths.includes(icon.path) || hash(readFileSync(join(root, icon.path))) !== icon.sha256) {
@@ -136,7 +138,10 @@ function detail({id, nivel, path, manifest, files, title, knownIssue, requiremen
     automations: Object.keys(spec.automations ?? {}),
     externals: spec.externals ?? {},
     links: spec.links ?? [],
-    steps: (spec.steps ?? []).map(({id, who, do: action, target, dependsOn}) => ({id, who, action, target, dependsOn})),
+    steps: (spec.steps ?? []).map(({id, who, do: action, target, dependsOn}) => {
+      if (!stepText[action]) throw new Error(`Paso sin texto en assets/steps.json: ${action}`);
+      return {id, who, action, text: stepText[action], target, dependsOn};
+    }),
     checks: spec.checks ?? [],
   };
 }
