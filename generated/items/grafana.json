@@ -2,7 +2,6 @@
   "id": "grafana",
   "title": "Grafana",
   "web": {
-    "category": "Datos y sistemas",
     "categories": [
       "Datos"
     ]

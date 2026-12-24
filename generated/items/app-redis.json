@@ -2,7 +2,6 @@
   "id": "app-redis",
   "title": "Redis",
   "web": {
-    "category": "Datos y sistemas",
     "categories": [
       "Datos"
     ]

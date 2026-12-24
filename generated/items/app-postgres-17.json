@@ -2,7 +2,6 @@
   "id": "app-postgres-17",
   "title": "PostgreSQL",
   "web": {
-    "category": "Datos y sistemas",
     "categories": [
       "Datos"
     ]

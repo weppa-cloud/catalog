@@ -2,7 +2,6 @@
   "id": "dolibarr",
   "title": "Dolibarr",
   "web": {
-    "category": "Negocio",
     "categories": [
       "Ventas y clientes"
     ]

@@ -2,7 +2,6 @@
   "id": "mattermost",
   "title": "Mattermost",
   "web": {
-    "category": "Equipo",
     "categories": [
       "Atención y chat"
     ]

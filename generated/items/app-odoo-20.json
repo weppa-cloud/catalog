@@ -2,7 +2,6 @@
   "id": "app-odoo-20",
   "title": "Odoo",
   "web": {
-    "category": "Negocio",
     "categories": [
       "Ventas y clientes"
     ]

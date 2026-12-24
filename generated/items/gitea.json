@@ -2,7 +2,6 @@
   "id": "gitea",
   "title": "Gitea",
   "web": {
-    "category": "Datos y sistemas",
     "categories": [
       "Desarrollo y operación"
     ]

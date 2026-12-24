@@ -6,7 +6,6 @@
     "goals": [
       "vender"
     ],
-    "category": "Negocio",
     "summary": "Envía documentos para firmar y guarda cada firma en tu cuenta",
     "categories": [
       "Trabajo y documentos"
@@ -19,7 +18,6 @@
     "goals": [
       "vender"
     ],
-    "category": "Negocio",
     "summary": "Contabilidad, ventas, compras e inventario en un solo sistema",
     "categories": [
       "Ventas y clientes"
@@ -32,7 +30,6 @@
     "goals": [
       "vender"
     ],
-    "category": "Negocio",
     "summary": "Contactos, oportunidades y seguimiento de ventas",
     "categories": [
       "Ventas y clientes"
@@ -171,7 +168,6 @@
       "pagina",
       "app"
     ],
-    "category": "Web",
     "summary": "Un panel para editar el contenido de tu sitio o tu app",
     "categories": [
       "Sitios y contenido"
@@ -185,7 +181,6 @@
     "goals": [
       "equipo"
     ],
-    "category": "Equipo",
     "summary": "Tareas, ciclos y proyectos de tu equipo en un tablero propio",
     "categories": [
       "Trabajo y documentos"
@@ -265,223 +260,186 @@
     ]
   },
   "app-odoo-20": {
-    "category": "Negocio",
     "categories": [
       "Ventas y clientes"
     ]
   },
   "app-chatwoot": {
-    "category": "Negocio",
     "categories": [
       "Atención y chat"
     ]
   },
   "twenty": {
-    "category": "Negocio",
     "categories": [
       "Ventas y clientes"
     ]
   },
   "dolibarr": {
-    "category": "Negocio",
     "categories": [
       "Ventas y clientes"
     ]
   },
   "calcom": {
-    "category": "Negocio",
     "categories": [
       "Ventas y clientes"
     ]
   },
   "kimai": {
-    "category": "Negocio",
     "categories": [
       "Facturación y finanzas"
     ]
   },
   "mautic": {
-    "category": "Negocio",
     "categories": [
       "Marketing"
     ]
   },
   "listmonk": {
-    "category": "Negocio",
     "categories": [
       "Marketing"
     ]
   },
   "postiz": {
-    "category": "Negocio",
     "categories": [
       "Marketing"
     ]
   },
   "nextcloud": {
-    "category": "Equipo",
     "categories": [
       "Trabajo y documentos"
     ]
   },
   "docmost": {
-    "category": "Equipo",
     "categories": [
       "Trabajo y documentos"
     ]
   },
   "mattermost": {
-    "category": "Equipo",
     "categories": [
       "Atención y chat"
     ]
   },
   "paperless-ngx": {
-    "category": "Equipo",
     "categories": [
       "Trabajo y documentos"
     ]
   },
   "vaultwarden": {
-    "category": "Equipo",
     "categories": [
       "Trabajo y documentos"
     ]
   },
   "wordpress": {
-    "category": "Web",
     "categories": [
       "Sitios y contenido"
     ]
   },
   "ghost": {
-    "category": "Web",
     "categories": [
       "Marketing"
     ]
   },
   "nextjs": {
-    "category": "Web",
     "categories": [
       "Desarrollo y operación"
     ]
   },
   "umami": {
-    "category": "Web",
     "categories": [
       "Marketing"
     ]
   },
   "app-postgres-17": {
-    "category": "Datos y sistemas",
     "categories": [
       "Datos"
     ]
   },
   "app-redis": {
-    "category": "Datos y sistemas",
     "categories": [
       "Datos"
     ]
   },
   "nocodb": {
-    "category": "Datos y sistemas",
     "categories": [
       "Datos"
     ]
   },
   "metabase": {
-    "category": "Datos y sistemas",
     "categories": [
       "Datos"
     ]
   },
   "grafana": {
-    "category": "Datos y sistemas",
     "categories": [
       "Datos"
     ]
   },
   "uptime-kuma": {
-    "category": "Datos y sistemas",
     "categories": [
       "Desarrollo y operación"
     ]
   },
   "gitea": {
-    "category": "Datos y sistemas",
     "categories": [
       "Desarrollo y operación"
     ]
   },
   "searxng": {
-    "category": "Datos y sistemas",
     "categories": [
       "Desarrollo y operación"
     ]
   },
   "app-hermes": {
-    "category": "Agentes",
     "categories": [
       "IA y agentes"
     ]
   },
   "app-openclaw": {
-    "category": "Agentes",
     "categories": [
       "IA y agentes"
     ]
   },
   "open-webui": {
-    "category": "Agentes",
     "categories": [
       "IA y agentes"
     ]
   },
   "anythingllm": {
-    "category": "Agentes",
     "categories": [
       "IA y agentes"
     ]
   },
   "flowise": {
-    "category": "Agentes",
     "categories": [
       "IA y agentes"
     ]
   },
   "langflow": {
-    "category": "Agentes",
     "categories": [
       "IA y agentes"
     ]
   },
   "ollama": {
-    "category": "Agentes",
     "categories": [
       "IA y agentes"
     ]
   },
   "app-n8n": {
-    "category": "Automatización",
     "categories": [
       "Automatización"
     ]
   },
   "activepieces": {
-    "category": "Automatización",
     "categories": [
       "Automatización"
     ]
   },
   "evolution-api": {
-    "category": "Automatización",
     "categories": [
       "Atención y chat"
     ]
   },
   "waha": {
-    "category": "Automatización",
     "categories": [
       "Atención y chat"
     ]

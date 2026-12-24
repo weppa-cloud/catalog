@@ -2,7 +2,6 @@
   "id": "nextcloud",
   "title": "Nextcloud",
   "web": {
-    "category": "Equipo",
     "categories": [
       "Trabajo y documentos"
     ]

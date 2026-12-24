@@ -2,7 +2,6 @@
   "id": "ollama",
   "title": "Ollama",
   "web": {
-    "category": "Agentes",
     "categories": [
       "IA y agentes"
     ]

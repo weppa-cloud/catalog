@@ -2,7 +2,6 @@
   "id": "open-webui",
   "title": "Open WebUI",
   "web": {
-    "category": "Agentes",
     "categories": [
       "IA y agentes"
     ]
