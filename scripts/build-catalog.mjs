@@ -57,10 +57,18 @@ if (JSON.stringify(Object.keys(projectCards).sort()) !== JSON.stringify(results.
   throw new Error('Cada paquete de projects/ debe tener su ficha editorial');
 }
 const names = new Set();
-function detail({id, nivel, path, manifest, files, title, knownIssue, requirements, origin = 'project-manifest'}) {
+function detail({id, nivel, path, manifest, files, title, knownIssue, requirements, certification, origin = 'project-manifest'}) {
   const {apiVersion, metadata, spec} = manifest;
   if (names.has(metadata.name)) throw new Error(`Nombre de manifiesto repetido: ${metadata.name}`);
   names.add(metadata.name);
+  const sha256 = hash(JSON.stringify({files, pieces}));
+  const evidencePath = `evidence/${id}-${metadata.version}.md`;
+  if (certification && (knownIssue || certification.version !== metadata.version || certification.sha256 !== sha256)) {
+    throw new Error(`La certificación no corresponde al paquete publicado: ${id}`);
+  }
+  if (certification && !lstatSync(join(root, evidencePath)).isFile()) {
+    throw new Error(`La evidencia no es un archivo: ${evidencePath}`);
+  }
   const parts = Object.keys(spec.apps ?? {}).length + Object.keys(spec.automations ?? {}).length;
   return {
     id,
@@ -70,18 +78,18 @@ function detail({id, nivel, path, manifest, files, title, knownIssue, requiremen
     ...(requirements && {requirements}),
     origin,
     manifestValidation: 'passed',
-    verification: 'not-established',
-    verificationLabel: knownIssue ? 'Con un error conocido' : 'Sin certificación',
+    verification: certification ? 'certified' : 'not-established',
+    verificationLabel: knownIssue ? 'Con un error conocido' : (certification ? 'Certificada' : 'Sin certificación'),
     kind: parts > 1 ? 'project' : 'app',
     outcome: metadata.card.outcome,
     useWhen: metadata.card.use_when,
     minimumManifestLevel: nivel,
-    certification: null,
+    certification: certification ? {...certification, evidencePath} : null,
     visuals: visuals.cards[id] ?? null,
     recommendedEngine: null,
     manifest: {
       name: metadata.name, version: metadata.version, apiVersion,
-      formatVersion: VERSION, path, sha256: hash(JSON.stringify({files, pieces})), files,
+      formatVersion: VERSION, path, sha256, files,
     },
     inputs: spec.inputs ?? {},
     secretNames: Object.keys(spec.secrets ?? {}),
@@ -116,8 +124,8 @@ const details = [
   })),
 ];
 
-const index = details.map(({id, title, kind, outcome, useWhen, origin, manifestValidation, verification, verificationLabel, knownIssue, agentUrl, agentPath, agentPrompt}) => ({
-  id, title, kind, outcome, useWhen, origin, manifestValidation, verification, verificationLabel, knownIssue, agentUrl, agentPath, agentPrompt, detail: `items/${id}.json`,
+const index = details.map(({id, title, kind, outcome, useWhen, origin, manifestValidation, verification, verificationLabel, knownIssue, certification, agentUrl, agentPath, agentPrompt}) => ({
+  id, title, kind, outcome, useWhen, origin, manifestValidation, verification, verificationLabel, knownIssue, ...(certification && {certification}), agentUrl, agentPath, agentPrompt, detail: `items/${id}.json`,
 }));
 const candidates = JSON.parse(readFileSync(join(root, 'candidates.json'), 'utf8'))
   .map((candidate) => ({...candidate, visuals: visuals.cards[candidate.id] ?? null}));

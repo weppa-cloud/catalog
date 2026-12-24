@@ -2,7 +2,7 @@
 
 Manifiesto `weppa.frontend-api-postgres` · versión `1.1.3` · formato `weppa.co/v1alpha2`.
 
-Sin certificación vinculada a este paquete.
+Certificada para esta versión. [Consulta la evidencia](../../evidence/m2-front-api-postgres-1.1.3.md).
 
 ## Requisitos
 
