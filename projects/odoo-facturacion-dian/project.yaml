@@ -1,0 +1,80 @@
+apiVersion: weppa.co/v1alpha2
+kind: Project
+metadata:
+  name: weppa.odoo-dian
+  version: 1.0.1
+  card:
+    outcome: "Odoo 20 Community para probar la facturación DIAN con tus propios módulos"
+    use_when: "La empresa es colombiana, usa Odoo Community y quiere probar la factura electrónica"
+spec:
+  inputs: {}
+  secrets: {}
+  apps:
+    erp:
+      recipe: app-odoo-20
+      seeds:
+        - kind: odoo.modules
+          file: facturacion-dian.files/semillas/modulos.txt
+  automations: {}
+  externals: {}
+  links: []
+  steps:
+    - id: origen
+      who: owner
+      target: erp
+      do: manual
+      text: "Dar al agente el repositorio, el commit y la carpeta de los dos módulos DIAN"
+    - id: instalar
+      who: agent
+      target: erp
+      do: install-addon
+      dependsOn:
+        - origen
+    - id: dependencias
+      who: owner
+      target: erp
+      do: manual
+      text: "Autorizar en el chat los módulos adicionales que la instalación arrastra"
+      dependsOn:
+        - origen
+    - id: empresa
+      who: owner
+      target: erp
+      do: manual
+      text: "Español, datos de la empresa y RUT, plan contable de Colombia y diario con documentos"
+      dependsOn:
+        - instalar
+    - id: dian
+      who: owner
+      target: erp
+      do: manual
+      text: "Modo demostración, software, PIN, resolución, rango y clave técnica de ejemplo"
+      dependsOn:
+        - empresa
+    - id: datos
+      who: owner
+      target: erp
+      do: manual
+      text: "Crear un cliente y un producto de prueba con código"
+      dependsOn:
+        - dian
+    - id: probar
+      who: owner
+      target: erp
+      do: test
+      text: "Emitir una factura y revisar el estado Aceptado y el PDF"
+      dependsOn:
+        - datos
+  checks:
+    - id: erp-listo
+      kind: ready
+      target: erp
+      expect: "Los dos módulos aparecen instalados"
+    - id: factura
+      kind: e2e
+      target: erp
+      expect: "Factura de demostración en estado Aceptado (simulado) con PDF"
+      covers:
+        - erp:modulos.txt
+        - instalar
+        - probar

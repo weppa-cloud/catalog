@@ -7,11 +7,20 @@
   "origin": "community-template",
   "manifestValidation": "passed",
   "verification": "not-established",
+  "verificationLabel": "Sin certificación",
   "kind": "app",
   "outcome": "Publica tu sitio o aplicación de Next.js con una dirección propia.",
   "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
   "minimumManifestLevel": "v0",
   "certification": null,
+  "visuals": {
+    "nodes": {
+      "app": {
+        "family": "sitio",
+        "icon": null
+      }
+    }
+  },
   "recommendedEngine": null,
   "manifest": {
     "name": "weppa.solo-nextjs",
@@ -19,12 +28,12 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/nextjs/project.yaml",
-    "sha256": "7b0c865ffc9eee5bb4043f15af65600381f96b0b1aed24b75eb697c007015c6f",
+    "sha256": "c97dfccea93702943c31f5cb1d7d254c659fecb61f1c82ad6ea84c420487216a",
     "files": [
       {
         "path": "project.yaml",
         "bytes": 836,
-        "sha256": "83236c7e9391427a6f080f0c48ccfde1509dadd2159a4e4e5d33d88b2d294ef9"
+        "sha256": "d4c22beb2a0413e4f0ec5e9276b641d95844e4d0faec7337c2da626080cf6fd1"
       }
     ]
   },

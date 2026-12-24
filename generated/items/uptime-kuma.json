@@ -7,11 +7,20 @@
   "origin": "community-template",
   "manifestValidation": "passed",
   "verification": "not-established",
+  "verificationLabel": "Sin certificación",
   "kind": "app",
   "outcome": "Vigila que tus sitios y servicios respondan y recibe un aviso en cuanto alguno se caiga.",
   "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
   "minimumManifestLevel": "v0",
   "certification": null,
+  "visuals": {
+    "nodes": {
+      "app": {
+        "family": "app",
+        "icon": null
+      }
+    }
+  },
   "recommendedEngine": null,
   "manifest": {
     "name": "weppa.solo-uptime-kuma",
@@ -19,7 +28,7 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/uptime-kuma/project.yaml",
-    "sha256": "24446f11624f16f68c1afae62c502bfe3760c15c6474a9eb59cca42b0767d9c3",
+    "sha256": "83fb66098bd26659e217dd248b231622a663e89d134c05b9e53f9d5d9df93141",
     "files": [
       {
         "path": "project.yaml",

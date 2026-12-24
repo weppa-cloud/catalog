@@ -7,11 +7,20 @@
   "origin": "community-template",
   "manifestValidation": "passed",
   "verification": "not-established",
+  "verificationLabel": "Sin certificación",
   "kind": "app",
   "outcome": "Automatiza tareas entre tus apps sin escribir código, como una alternativa a Zapier.",
   "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
   "minimumManifestLevel": "v0",
   "certification": null,
+  "visuals": {
+    "nodes": {
+      "app": {
+        "family": "auto",
+        "icon": null
+      }
+    }
+  },
   "recommendedEngine": null,
   "manifest": {
     "name": "weppa.solo-activepieces",
@@ -19,7 +28,7 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/activepieces/project.yaml",
-    "sha256": "f3bb4af410aeeb7607a8b0148c9906d8d99831dabdcb767515c9c0cd84ea01f1",
+    "sha256": "0eb8abf1148cb13e6f467c3f92aba662e880f296305860637a2fea08dacf9d68",
     "files": [
       {
         "path": "project.yaml",

@@ -7,11 +7,20 @@
   "origin": "community-template",
   "manifestValidation": "passed",
   "verification": "not-established",
+  "verificationLabel": "Sin certificación",
   "kind": "app",
   "outcome": "Conecta WhatsApp a tus sistemas con una API HTTP.",
   "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
   "minimumManifestLevel": "v0",
   "certification": null,
+  "visuals": {
+    "nodes": {
+      "app": {
+        "family": "app",
+        "icon": null
+      }
+    }
+  },
   "recommendedEngine": null,
   "manifest": {
     "name": "weppa.solo-waha",
@@ -19,7 +28,7 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/waha/project.yaml",
-    "sha256": "70c821e3f7d01128b45972df39c2e01f793e32cc1bbdb92222867ce0a09e1582",
+    "sha256": "c52de80647b075fd45b0dbca142fda25721e0ab39bbb249c935720ad942e7799",
     "files": [
       {
         "path": "project.yaml",

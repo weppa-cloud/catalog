@@ -1,0 +1,154 @@
+[
+  {
+    "id": "app-odoo-20",
+    "title": "Odoo"
+  },
+  {
+    "id": "app-chatwoot",
+    "title": "Chatwoot",
+    "outcome": "Atiende a tus clientes desde una sola bandeja para chat, correo y otros canales."
+  },
+  {
+    "id": "twenty",
+    "title": "Twenty"
+  },
+  {
+    "id": "dolibarr",
+    "title": "Dolibarr"
+  },
+  {
+    "id": "calcom",
+    "title": "Cal.com"
+  },
+  {
+    "id": "kimai",
+    "title": "Kimai"
+  },
+  {
+    "id": "mautic",
+    "title": "Mautic"
+  },
+  {
+    "id": "listmonk",
+    "title": "listmonk"
+  },
+  {
+    "id": "postiz",
+    "title": "Postiz"
+  },
+  {
+    "id": "nextcloud",
+    "title": "Nextcloud"
+  },
+  {
+    "id": "docmost",
+    "title": "Docmost"
+  },
+  {
+    "id": "mattermost",
+    "title": "Mattermost"
+  },
+  {
+    "id": "paperless-ngx",
+    "title": "Paperless-ngx"
+  },
+  {
+    "id": "vaultwarden",
+    "title": "Vaultwarden"
+  },
+  {
+    "id": "wordpress",
+    "title": "WordPress"
+  },
+  {
+    "id": "ghost",
+    "title": "Ghost"
+  },
+  {
+    "id": "nextjs",
+    "title": "Next.js",
+    "outcome": "Publica tu sitio o aplicación de Next.js con una dirección propia."
+  },
+  {
+    "id": "umami",
+    "title": "Umami"
+  },
+  {
+    "id": "app-postgres-17",
+    "title": "PostgreSQL",
+    "outcome": "Una base de datos PostgreSQL para conectar tus aplicaciones en Weppa."
+  },
+  {
+    "id": "app-redis",
+    "title": "Redis",
+    "outcome": "Redis para caché, colas y sesiones de tus aplicaciones."
+  },
+  {
+    "id": "nocodb",
+    "title": "NocoDB"
+  },
+  {
+    "id": "metabase",
+    "title": "Metabase"
+  },
+  {
+    "id": "grafana",
+    "title": "Grafana"
+  },
+  {
+    "id": "uptime-kuma",
+    "title": "Uptime Kuma"
+  },
+  {
+    "id": "gitea",
+    "title": "Gitea"
+  },
+  {
+    "id": "searxng",
+    "title": "SearXNG"
+  },
+  {
+    "id": "app-hermes",
+    "title": "Hermes"
+  },
+  {
+    "id": "app-openclaw",
+    "title": "OpenClaw"
+  },
+  {
+    "id": "open-webui",
+    "title": "Open WebUI"
+  },
+  {
+    "id": "anythingllm",
+    "title": "AnythingLLM"
+  },
+  {
+    "id": "flowise",
+    "title": "Flowise"
+  },
+  {
+    "id": "langflow",
+    "title": "Langflow"
+  },
+  {
+    "id": "ollama",
+    "title": "Ollama"
+  },
+  {
+    "id": "app-n8n",
+    "title": "n8n"
+  },
+  {
+    "id": "activepieces",
+    "title": "Activepieces"
+  },
+  {
+    "id": "evolution-api",
+    "title": "Evolution API"
+  },
+  {
+    "id": "waha",
+    "title": "WAHA"
+  }
+]

@@ -1,0 +1,153 @@
+{
+  "id": "sitio-con-avisos",
+  "title": "Una página que te avisa cuando te escriben",
+  "agentUrl": "https://weppa.ai/d/sitio-con-avisos",
+  "agentPath": "generated/agent/sitio-con-avisos.md",
+  "agentPrompt": "Despliega «Una página que te avisa cuando te escriben» con Weppa: https://weppa.ai/d/sitio-con-avisos",
+  "requirements": [
+    "El formulario de este proyecto usa Weppa Sites en el nodo Front."
+  ],
+  "origin": "project-manifest",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "verificationLabel": "Sin certificación",
+  "kind": "project",
+  "outcome": "Un sitio cuyo formulario te avisa por correo",
+  "useWhen": "Quieres una página y enterarte de cada contacto",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "visuals": {
+    "nodes": {
+      "sitio": {
+        "family": "sitio",
+        "icon": null
+      },
+      "avisos": {
+        "family": "auto",
+        "icon": null
+      }
+    }
+  },
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.sitio-con-avisos",
+    "version": "1.0.0",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "projects/sitio-con-avisos/project.yaml",
+    "sha256": "0d347d30c1be28163c77fc362ad0ea21741dfb4ef72df44bb60697511f863b20",
+    "files": [
+      {
+        "path": "f-site.files/automatizaciones/automations.json",
+        "bytes": 361,
+        "sha256": "7a9c9d644a2229d7542c80c80171231b7c4f9a53df98406db79159e9bf7d76af"
+      },
+      {
+        "path": "f-site.files/automatizaciones/contact.mjs",
+        "bytes": 171,
+        "sha256": "451746206fe88301ddfc4d123aec2a84b79b9195106649add062af116b0301a5"
+      },
+      {
+        "path": "f-site.files/semillas/colecciones.json",
+        "bytes": 215,
+        "sha256": "1bc9e9756cd2224d74bd63c21fb516c2739ad93f81c5529388c88a64e70edacc"
+      },
+      {
+        "path": "project.yaml",
+        "bytes": 1762,
+        "sha256": "d018fcd3b55f65d015d3349a8474eb5bcf068d3a3160b0a3d073a0a05ea2249a"
+      }
+    ]
+  },
+  "inputs": {
+    "dominio": {
+      "type": "domain",
+      "label": "Tu dominio, si ya tienes uno"
+    }
+  },
+  "secretNames": [],
+  "apps": [
+    {
+      "id": "sitio",
+      "recipe": "app-weppa-site"
+    }
+  ],
+  "automations": [
+    "avisos"
+  ],
+  "externals": {},
+  "links": [
+    {
+      "from": "sitio",
+      "to": "avisos",
+      "type": "notifies",
+      "via": "public-url",
+      "id": "sitio-notifies-avisos"
+    },
+    {
+      "from": "dominio",
+      "to": "sitio",
+      "type": "routes",
+      "id": "dominio-routes-sitio"
+    }
+  ],
+  "steps": [
+    {
+      "id": "disenar",
+      "who": "agent",
+      "action": "build-site",
+      "target": "sitio"
+    },
+    {
+      "id": "publicar",
+      "who": "owner",
+      "action": "confirm",
+      "target": "sitio",
+      "dependsOn": [
+        "disenar"
+      ]
+    },
+    {
+      "id": "conectar",
+      "who": "agent",
+      "action": "connect-domain",
+      "target": "dominio-routes-sitio"
+    },
+    {
+      "id": "encender",
+      "who": "owner",
+      "action": "confirm",
+      "target": "avisos",
+      "dependsOn": [
+        "publicar"
+      ]
+    },
+    {
+      "id": "activar",
+      "who": "agent",
+      "action": "connect-automations",
+      "target": "sitio-notifies-avisos",
+      "dependsOn": [
+        "encender"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sitio-listo",
+      "kind": "ready",
+      "target": "sitio",
+      "expect": "La página carga con el formulario"
+    },
+    {
+      "id": "aviso",
+      "kind": "e2e",
+      "target": "sitio-notifies-avisos",
+      "expect": "Enviar el formulario hace llegar un correo al dueño",
+      "covers": [
+        "sitio:colecciones.json",
+        "avisos/contact.notify"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=./schema.json
+apiVersion: weppa.co/v1alpha2
+kind: Project
+metadata:
+  name: weppa.sitio-con-avisos
+  version: 1.0.0
+  card:
+    outcome: Un sitio cuyo formulario te avisa por correo
+    use_when: Quieres una página y enterarte de cada contacto
+spec:
+  inputs:
+    dominio:
+      type: domain
+      label: Tu dominio, si ya tienes uno
+  apps:
+    sitio:
+      recipe: app-weppa-site
+      seeds:
+        - kind: site.collections
+          file: f-site.files/semillas/colecciones.json
+  automations:
+    avisos:
+      code: f-site.files/automatizaciones/
+      idPrefix: sitio
+  links:
+    - from: sitio
+      to: avisos
+      type: notifies
+      via: public-url
+      id: sitio-notifies-avisos
+    - from: dominio
+      to: sitio
+      type: routes
+      id: dominio-routes-sitio
+  steps:
+    - id: disenar
+      who: agent
+      target: sitio
+      do: build-site
+    - id: publicar
+      who: owner
+      target: sitio
+      do: confirm
+      text: Publicar el sitio
+      dependsOn:
+        - disenar
+    - id: conectar
+      who: agent
+      target: dominio-routes-sitio
+      do: connect-domain
+    - id: encender
+      who: owner
+      target: avisos
+      do: confirm
+      text: Recibir un correo por cada contacto
+      dependsOn:
+        - publicar
+    - id: activar
+      who: agent
+      target: sitio-notifies-avisos
+      do: connect-automations
+      dependsOn:
+        - encender
+  checks:
+    - id: sitio-listo
+      kind: ready
+      target: sitio
+      expect: La página carga con el formulario
+    - id: aviso
+      kind: e2e
+      target: sitio-notifies-avisos
+      expect: Enviar el formulario hace llegar un correo al dueño
+      covers:
+        - sitio:colecciones.json
+        - avisos/contact.notify

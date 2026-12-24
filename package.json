@@ -1,0 +1,16 @@
+{
+  "name": "weppa-catalog",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/validate-projects.ts",
+    "build": "node scripts/build-catalog.mjs",
+    "check": "npm run validate && node scripts/build-catalog.mjs --check"
+  },
+  "dependencies": {
+    "js-yaml": "5.5.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

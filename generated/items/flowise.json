@@ -7,11 +7,20 @@
   "origin": "community-template",
   "manifestValidation": "passed",
   "verification": "not-established",
+  "verificationLabel": "Sin certificación",
   "kind": "app",
   "outcome": "Arma agentes y flujos con IA arrastrando bloques, conectados al proveedor de IA que elijas.",
   "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
   "minimumManifestLevel": "v0",
   "certification": null,
+  "visuals": {
+    "nodes": {
+      "app": {
+        "family": "auto",
+        "icon": null
+      }
+    }
+  },
   "recommendedEngine": null,
   "manifest": {
     "name": "weppa.solo-flowise",
@@ -19,7 +28,7 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/flowise/project.yaml",
-    "sha256": "11dbc34616ef69f56cba1781c10d9b33a84eb96d58f3f1adb0347fb28e1c7764",
+    "sha256": "440c25381b950217236b520116d1a6030c44414a4aaeac7fca6428cbe7685d5f",
     "files": [
       {
         "path": "project.yaml",

@@ -7,11 +7,20 @@
   "origin": "community-template",
   "manifestValidation": "passed",
   "verification": "not-established",
+  "verificationLabel": "Sin certificación",
   "kind": "app",
   "outcome": "Organiza tus datos en tablas que se ven y se editan como una hoja de cálculo, con vistas, formularios y API.",
   "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
   "minimumManifestLevel": "v0",
   "certification": null,
+  "visuals": {
+    "nodes": {
+      "app": {
+        "family": "dato",
+        "icon": null
+      }
+    }
+  },
   "recommendedEngine": null,
   "manifest": {
     "name": "weppa.solo-nocodb",
@@ -19,7 +28,7 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/nocodb/project.yaml",
-    "sha256": "8b8ccd2a6209ea0b745806fb5dd2b40d65d8f7787da57879801cf928c0333ad4",
+    "sha256": "2805f02bb3a26193a81b48e22a2dff7d108cf524fd95874e3e621226deb4ebda",
     "files": [
       {
         "path": "project.yaml",

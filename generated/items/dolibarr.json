@@ -7,11 +7,20 @@
   "origin": "community-template",
   "manifestValidation": "passed",
   "verification": "not-established",
+  "verificationLabel": "Sin certificación",
   "kind": "app",
   "outcome": "Lleva clientes, presupuestos, facturas, stock y proyectos de tu pequeña empresa en un solo ERP y CRM.",
   "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
   "minimumManifestLevel": "v0",
   "certification": null,
+  "visuals": {
+    "nodes": {
+      "app": {
+        "family": "app",
+        "icon": null
+      }
+    }
+  },
   "recommendedEngine": null,
   "manifest": {
     "name": "weppa.solo-dolibarr",
@@ -19,7 +28,7 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/dolibarr/project.yaml",
-    "sha256": "d021daf744bb938425b40ec683792cc5bdaa62e5c4f5e4534870435944470d32",
+    "sha256": "ee71566643ea16873739a68359a35ae54f55bc607d4ba5d1506d8d52b7c821af",
     "files": [
       {
         "path": "project.yaml",

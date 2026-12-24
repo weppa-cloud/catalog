@@ -4,7 +4,7 @@ metadata:
   name: 'weppa.solo-redis'
   version: '1.0.0'
   card:
-    outcome: "Redis para caché, colas y sesiones de tus aplicaciones."
+    outcome: 'Redis para caché, colas y sesiones de tus aplicaciones.'
     use_when: 'Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes'
 spec:
   apps:

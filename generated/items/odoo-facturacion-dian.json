@@ -1,0 +1,140 @@
+{
+  "id": "odoo-facturacion-dian",
+  "title": "Prueba la factura electrónica en Odoo",
+  "agentUrl": "https://weppa.ai/d/odoo-facturacion-dian",
+  "agentPath": "generated/agent/odoo-facturacion-dian.md",
+  "agentPrompt": "Despliega «Prueba la factura electrónica en Odoo» con Weppa: https://weppa.ai/d/odoo-facturacion-dian",
+  "requirements": [
+    "Aporta el repositorio, el commit y la carpeta de tus módulos DIAN. El paquete incluye la lista de módulos."
+  ],
+  "origin": "project-manifest",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "verificationLabel": "Sin certificación",
+  "kind": "app",
+  "outcome": "Odoo 20 Community para probar la facturación DIAN con tus propios módulos",
+  "useWhen": "La empresa es colombiana, usa Odoo Community y quiere probar la factura electrónica",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "visuals": {
+    "nodes": {
+      "erp": {
+        "family": "app",
+        "icon": null
+      }
+    }
+  },
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.odoo-dian",
+    "version": "1.0.1",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "projects/odoo-facturacion-dian/project.yaml",
+    "sha256": "c36b1b035813111491e4e943d241c07ddde75d29675ebcb9a4f2bfc438b38883",
+    "files": [
+      {
+        "path": "facturacion-dian.files/semillas/modulos.txt",
+        "bytes": 59,
+        "sha256": "1ce6a0c5791ca745e9dbab625e743531e1573bf59aa24674b3644be1902f7259"
+      },
+      {
+        "path": "project.yaml",
+        "bytes": 2068,
+        "sha256": "ba763f5ce7b714881ef3c9123b595a801930e2276c72a2b83545545f648fdc9f"
+      }
+    ]
+  },
+  "inputs": {},
+  "secretNames": [],
+  "apps": [
+    {
+      "id": "erp",
+      "recipe": "app-odoo-20"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [],
+  "steps": [
+    {
+      "id": "origen",
+      "who": "owner",
+      "action": "manual",
+      "target": "erp"
+    },
+    {
+      "id": "instalar",
+      "who": "agent",
+      "action": "install-addon",
+      "target": "erp",
+      "dependsOn": [
+        "origen"
+      ]
+    },
+    {
+      "id": "dependencias",
+      "who": "owner",
+      "action": "manual",
+      "target": "erp",
+      "dependsOn": [
+        "origen"
+      ]
+    },
+    {
+      "id": "empresa",
+      "who": "owner",
+      "action": "manual",
+      "target": "erp",
+      "dependsOn": [
+        "instalar"
+      ]
+    },
+    {
+      "id": "dian",
+      "who": "owner",
+      "action": "manual",
+      "target": "erp",
+      "dependsOn": [
+        "empresa"
+      ]
+    },
+    {
+      "id": "datos",
+      "who": "owner",
+      "action": "manual",
+      "target": "erp",
+      "dependsOn": [
+        "dian"
+      ]
+    },
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "target": "erp",
+      "dependsOn": [
+        "datos"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "erp-listo",
+      "kind": "ready",
+      "target": "erp",
+      "expect": "Los dos módulos aparecen instalados"
+    },
+    {
+      "id": "factura",
+      "kind": "e2e",
+      "target": "erp",
+      "expect": "Factura de demostración en estado Aceptado (simulado) con PDF",
+      "covers": [
+        "erp:modulos.txt",
+        "instalar",
+        "probar"
+      ]
+    }
+  ]
+}

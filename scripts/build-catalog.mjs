@@ -1,0 +1,167 @@
+import { createHash } from 'node:crypto';
+import { lstatSync, readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { validateAll, VERSION, yaml } from './validate-projects.ts';
+
+import { agentReference, buildAgentPage } from './build-agent-page.mjs';
+import { buildStandaloneApps } from './build-standalone-apps.mjs';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const projects = join(root, 'projects');
+const output = join(root, 'generated');
+const mode = process.argv.slice(2);
+if (mode.length > 1 || (mode.length && mode[0] !== '--check')) {
+  throw new Error('Uso: node scripts/build-catalog.mjs [--check]');
+}
+
+const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
+
+function inventory(path, relative = '') {
+  return readdirSync(path).sort().flatMap((name) => {
+    const file = join(path, name);
+    const entry = relative + name;
+    const stat = lstatSync(file);
+    if (stat.isDirectory()) return inventory(file, entry + '/');
+    if (!stat.isFile()) throw new Error(`Archivo no regular: ${entry}`);
+    const bytes = readFileSync(file);
+    return [{ path: entry, bytes: bytes.length, sha256: hash(bytes) }];
+  });
+}
+
+const visualsPath = 'assets/visuals.json';
+const visuals = JSON.parse(readFileSync(join(root, visualsPath), 'utf8'));
+
+for (const [id, icon] of Object.entries(visuals.icons)) {
+  const paths = [`assets/icons/${id}.svg`, `assets/icons/${id}.png`];
+  if (!paths.includes(icon.path) || hash(readFileSync(join(root, icon.path))) !== icon.sha256) {
+    throw new Error(`Logo inválido: ${id}`);
+  }
+}
+for (const [id, card] of Object.entries(visuals.cards)) {
+  for (const {family, icon} of Object.values(card.nodes)) {
+    if (!Object.hasOwn(visuals.families, family) || (icon !== null && !Object.hasOwn(visuals.icons, icon))) {
+      throw new Error(`Referencia visual inválida: ${id}`);
+    }
+  }
+}
+
+const sourceFiles = inventory(projects);
+const pieces = sourceFiles.filter(({path}) => ['schema.json', 'pieces.json', 'verbs.json'].includes(path));
+const results = validateAll(projects);
+const invalid = results.filter(({ok}) => !ok);
+if (invalid.length) throw new Error(invalid.map(({id, errores}) => `${id}: ${errores.join(', ')}`).join('\n'));
+
+const projectCards = JSON.parse(readFileSync(join(root, 'project-cards.json'), 'utf8'));
+if (JSON.stringify(Object.keys(projectCards).sort()) !== JSON.stringify(results.map(({id}) => id).sort())) {
+  throw new Error('Cada paquete de projects/ debe tener su ficha editorial');
+}
+const names = new Set();
+function detail({id, nivel, path, manifest, files, title, knownIssue, requirements, origin = 'project-manifest'}) {
+  const {apiVersion, metadata, spec} = manifest;
+  if (names.has(metadata.name)) throw new Error(`Nombre de manifiesto repetido: ${metadata.name}`);
+  names.add(metadata.name);
+  const parts = Object.keys(spec.apps ?? {}).length + Object.keys(spec.automations ?? {}).length;
+  return {
+    id,
+    title,
+    ...agentReference(id, origin === 'project-manifest' ? `«${title}»` : title),
+    ...(knownIssue && {knownIssue}),
+    ...(requirements && {requirements}),
+    origin,
+    manifestValidation: 'passed',
+    verification: 'not-established',
+    verificationLabel: knownIssue ? 'Con un error conocido' : 'Sin certificación',
+    kind: parts > 1 ? 'project' : 'app',
+    outcome: metadata.card.outcome,
+    useWhen: metadata.card.use_when,
+    minimumManifestLevel: nivel,
+    certification: null,
+    visuals: visuals.cards[id] ?? null,
+    recommendedEngine: null,
+    manifest: {
+      name: metadata.name, version: metadata.version, apiVersion,
+      formatVersion: VERSION, path, sha256: hash(JSON.stringify({files, pieces})), files,
+    },
+    inputs: spec.inputs ?? {},
+    secretNames: Object.keys(spec.secrets ?? {}),
+    apps: Object.entries(spec.apps ?? {}).map(([id, {recipe, template, version}]) => ({id, recipe, template, version})),
+    automations: Object.keys(spec.automations ?? {}),
+    externals: spec.externals ?? {},
+    links: spec.links ?? [],
+    steps: (spec.steps ?? []).map(({id, who, do: action, target, dependsOn}) => ({id, who, action, target, dependsOn})),
+    checks: spec.checks ?? [],
+  };
+}
+
+const piecesData = JSON.parse(readFileSync(join(projects, 'pieces.json'), 'utf8'));
+const appList = JSON.parse(readFileSync(join(root, 'standalone-apps.json'), 'utf8'));
+const standaloneApps = buildStandaloneApps(appList, piecesData.items);
+const details = [
+  ...results.map(({id, nivel}) => {
+    const path = `projects/${id}/project.yaml`;
+    const prefix = id + '/';
+    const files = sourceFiles.filter(({path}) => path.startsWith(prefix))
+      .map((file) => ({...file, path: file.path.slice(prefix.length)}));
+    const card = projectCards[id];
+    if (typeof card.title !== 'string' || !card.title.trim() || card.title === id) {
+      throw new Error(`Falta un título público: ${id}`);
+    }
+    return detail({id, nivel, path, ...card, manifest: yaml.load(readFileSync(join(root, path), 'utf8')), files});
+  }),
+  ...standaloneApps.map((app) => detail({
+    ...app,
+    path: `generated/manifests/${app.id}/project.yaml`,
+    files: [{path: 'project.yaml', bytes: Buffer.byteLength(app.bytes), sha256: hash(app.bytes)}],
+  })),
+];
+
+const index = details.map(({id, title, kind, outcome, useWhen, origin, manifestValidation, verification, verificationLabel, knownIssue, agentUrl, agentPath, agentPrompt}) => ({
+  id, title, kind, outcome, useWhen, origin, manifestValidation, verification, verificationLabel, knownIssue, agentUrl, agentPath, agentPrompt, detail: `items/${id}.json`,
+}));
+const candidates = JSON.parse(readFileSync(join(root, 'candidates.json'), 'utf8'))
+  .map((candidate) => ({...candidate, visuals: visuals.cards[candidate.id] ?? null}));
+const publishedIds = new Set(index.map(({id}) => id));
+if (publishedIds.size !== index.length) throw new Error('ID de ficha repetido');
+for (const candidate of candidates) {
+  if (publishedIds.has(candidate.id)) throw new Error(`Ficha repetida: ${candidate.id}`);
+  publishedIds.add(candidate.id);
+}
+const entries = new Map([
+  ['index.json', JSON.stringify({schemaVersion: '0.1-draft', pieces, visuals: visualsPath, items: index, candidates}, null, 2) + '\n'],
+  ...details.map((item) => [`items/${item.id}.json`, JSON.stringify(item, null, 2) + '\n']),
+  ...details.map((item) => [item.agentPath.replace(/^generated\//, ''), buildAgentPage(item)]),
+  ...standaloneApps.map(({id, bytes}) => [`manifests/${id}/project.yaml`, bytes]),
+]);
+
+if (mode[0] === '--check') {
+  const files = inventory(output).map(({path}) => path).sort();
+  if (JSON.stringify(files) !== JSON.stringify([...entries.keys()].sort())) {
+    throw new Error('Hay archivos generados faltantes o sobrantes');
+  }
+}
+
+for (const [path, bytes] of entries) {
+  const dest = join(output, path);
+  if (mode[0] === '--check') {
+    if (readFileSync(dest, 'utf8') !== bytes) throw new Error(`Regenera ${path}`);
+  } else {
+    mkdirSync(dirname(dest), {recursive: true});
+    writeFileSync(dest, bytes);
+  }
+}
+const readmePath = join(root, 'README.md');
+const readme = readFileSync(readmePath, 'utf8');
+const catalogCountStart = '<!-- catalog-count:start -->';
+const catalogCountEnd = '<!-- catalog-count:end -->';
+const catalogCountPattern = /<!-- catalog-count:start -->[\s\S]*?<!-- catalog-count:end -->/;
+if (!catalogCountPattern.test(readme)) throw new Error('Falta el bloque generado del README');
+const projectCount = index.filter(({kind}) => kind === 'project').length;
+const updatedReadme = readme.replace(catalogCountPattern,
+  [catalogCountStart, `Manifiestos: ${index.length} (${projectCount} proyectos y ${index.length - projectCount} apps). Apps candidatas: ${candidates.length}.`, catalogCountEnd].join('\n'));
+if (mode[0] === '--check') {
+  if (updatedReadme !== readme) throw new Error('Regenera el README');
+} else if (updatedReadme !== readme) {
+  writeFileSync(readmePath, updatedReadme);
+}
+console.log(`${details.length} fichas · ${projectCount} Projects`);

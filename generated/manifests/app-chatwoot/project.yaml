@@ -4,7 +4,7 @@ metadata:
   name: 'weppa.solo-chatwoot'
   version: '1.0.0'
   card:
-    outcome: "Atiende a tus clientes desde una sola bandeja para chat, correo y otros canales."
+    outcome: 'Atiende a tus clientes desde una sola bandeja para chat, correo y otros canales.'
     use_when: 'Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes'
 spec:
   apps:

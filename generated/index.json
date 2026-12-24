@@ -3,8 +3,8 @@
   "pieces": [
     {
       "path": "pieces.json",
-      "bytes": 13479,
-      "sha256": "8b7a8429d67f86ae5f8268f765956530c9a1123e9f723eb1f1ae563e9607f430"
+      "bytes": 11374,
+      "sha256": "1a035aea2b3dd7893be44b6a9541682cf237344df4d528209f3ba8ce2b3d7617"
     },
     {
       "path": "schema.json",
@@ -17,7 +17,119 @@
       "sha256": "4622996ddccc834ecbacca080eba32161e01225949827e78b391abb3c2b0aab5"
     }
   ],
+  "visuals": "assets/visuals.json",
   "items": [
+    {
+      "id": "m1-next-postgres-auth",
+      "title": "Tu app web, solo para quien invites",
+      "kind": "project",
+      "outcome": "Tu app web con usuarios y datos en tu propio Postgres",
+      "useWhen": "Quieres un ejemplo de app Next.js con login por invitación y base propia",
+      "origin": "project-manifest",
+      "manifestValidation": "passed",
+      "verification": "not-established",
+      "verificationLabel": "Con un error conocido",
+      "knownIssue": {
+        "description": "El dueño no puede completar el registro con el token de arranque."
+      },
+      "agentUrl": "https://weppa.ai/d/m1-next-postgres-auth",
+      "agentPath": "generated/agent/m1-next-postgres-auth.md",
+      "agentPrompt": "Despliega «Tu app web, solo para quien invites» con Weppa: https://weppa.ai/d/m1-next-postgres-auth",
+      "detail": "items/m1-next-postgres-auth.json"
+    },
+    {
+      "id": "m2-front-api-postgres",
+      "title": "Web, API y archivos sobre tu propia base",
+      "kind": "project",
+      "outcome": "Ejemplo de web con API, cuentas y archivos sobre tu base Postgres",
+      "useWhen": "Quieres un molde para una app con servidor propio; no migra tu exportación ni tus datos",
+      "origin": "project-manifest",
+      "manifestValidation": "passed",
+      "verification": "not-established",
+      "verificationLabel": "Sin certificación",
+      "agentUrl": "https://weppa.ai/d/m2-front-api-postgres",
+      "agentPath": "generated/agent/m2-front-api-postgres.md",
+      "agentPrompt": "Despliega «Web, API y archivos sobre tu propia base» con Weppa: https://weppa.ai/d/m2-front-api-postgres",
+      "detail": "items/m2-front-api-postgres.json"
+    },
+    {
+      "id": "m5-agente-postgres-colas",
+      "title": "Una API que trabaja en segundo plano",
+      "kind": "project",
+      "outcome": "Ejemplo de API con login y cola de trabajos en tu Postgres, para tu agente",
+      "useWhen": "Programaste un agente o una API y necesitas procesar trabajos aparte",
+      "origin": "project-manifest",
+      "manifestValidation": "passed",
+      "verification": "not-established",
+      "verificationLabel": "Con un error conocido",
+      "knownIssue": {
+        "description": "El dueño no puede completar el registro con el token de arranque."
+      },
+      "agentUrl": "https://weppa.ai/d/m5-agente-postgres-colas",
+      "agentPath": "generated/agent/m5-agente-postgres-colas.md",
+      "agentPrompt": "Despliega «Una API que trabaja en segundo plano» con Weppa: https://weppa.ai/d/m5-agente-postgres-colas",
+      "detail": "items/m5-agente-postgres-colas.json"
+    },
+    {
+      "id": "n8n-atencion",
+      "title": "Atiende tus chats con n8n detrás",
+      "kind": "project",
+      "outcome": "Chatwoot y un flujo de n8n que responde con IA y etiqueta mensajes",
+      "useWhen": "Quieres empezar con un flujo de ejemplo para tu bandeja de Chatwoot",
+      "origin": "project-manifest",
+      "manifestValidation": "passed",
+      "verification": "not-established",
+      "verificationLabel": "Sin certificación",
+      "agentUrl": "https://weppa.ai/d/n8n-atencion",
+      "agentPath": "generated/agent/n8n-atencion.md",
+      "agentPrompt": "Despliega «Atiende tus chats con n8n detrás» con Weppa: https://weppa.ai/d/n8n-atencion",
+      "detail": "items/n8n-atencion.json"
+    },
+    {
+      "id": "odoo-facturacion-dian",
+      "title": "Prueba la factura electrónica en Odoo",
+      "kind": "app",
+      "outcome": "Odoo 20 Community para probar la facturación DIAN con tus propios módulos",
+      "useWhen": "La empresa es colombiana, usa Odoo Community y quiere probar la factura electrónica",
+      "origin": "project-manifest",
+      "manifestValidation": "passed",
+      "verification": "not-established",
+      "verificationLabel": "Sin certificación",
+      "agentUrl": "https://weppa.ai/d/odoo-facturacion-dian",
+      "agentPath": "generated/agent/odoo-facturacion-dian.md",
+      "agentPrompt": "Despliega «Prueba la factura electrónica en Odoo» con Weppa: https://weppa.ai/d/odoo-facturacion-dian",
+      "detail": "items/odoo-facturacion-dian.json"
+    },
+    {
+      "id": "sitio-con-avisos",
+      "title": "Una página que te avisa cuando te escriben",
+      "kind": "project",
+      "outcome": "Un sitio cuyo formulario te avisa por correo",
+      "useWhen": "Quieres una página y enterarte de cada contacto",
+      "origin": "project-manifest",
+      "manifestValidation": "passed",
+      "verification": "not-established",
+      "verificationLabel": "Sin certificación",
+      "agentUrl": "https://weppa.ai/d/sitio-con-avisos",
+      "agentPath": "generated/agent/sitio-con-avisos.md",
+      "agentPrompt": "Despliega «Una página que te avisa cuando te escriben» con Weppa: https://weppa.ai/d/sitio-con-avisos",
+      "detail": "items/sitio-con-avisos.json"
+    },
+    {
+      "id": "whatsapp-ia-pedidos",
+      "title": "Toma pedidos por WhatsApp con IA",
+      "kind": "project",
+      "outcome": "Un asistente de WhatsApp que responde, manda fotos y cotiza desde Odoo, con pase a una persona",
+      "useWhen": "El negocio vende por WhatsApp y quiere atender con IA sobre su catálogo de Odoo y una hoja de preguntas",
+      "origin": "project-manifest",
+      "manifestValidation": "passed",
+      "verification": "not-established",
+      "verificationLabel": "Sin certificación",
+      "agentUrl": "https://weppa.ai/d/whatsapp-ia-pedidos",
+      "agentPath": "generated/agent/whatsapp-ia-pedidos.md",
+      "agentPrompt": "Despliega «Toma pedidos por WhatsApp con IA» con Weppa: https://weppa.ai/d/whatsapp-ia-pedidos",
+      "detail": "items/whatsapp-ia-pedidos.json"
+    },
     {
       "id": "app-odoo-20",
       "title": "Odoo",
@@ -27,6 +139,7 @@
       "origin": "weppa-recipe",
       "manifestValidation": "passed",
       "verification": "not-established",
+      "verificationLabel": "Sin certificación",
       "agentUrl": "https://weppa.ai/d/app-odoo-20",
       "agentPath": "generated/agent/app-odoo-20.md",
       "agentPrompt": "Despliega Odoo con Weppa: https://weppa.ai/d/app-odoo-20",
@@ -41,6 +154,7 @@
       "origin": "weppa-recipe",
       "manifestValidation": "passed",
       "verification": "not-established",
+      "verificationLabel": "Sin certificación",
       "agentUrl": "https://weppa.ai/d/app-chatwoot",
       "agentPath": "generated/agent/app-chatwoot.md",
       "agentPrompt": "Despliega Chatwoot con Weppa: https://weppa.ai/d/app-chatwoot",
@@ -55,6 +169,7 @@
       "origin": "community-template",
       "manifestValidation": "passed",
       "verification": "not-established",
+      "verificationLabel": "Sin certificación",
       "agentUrl": "https://weppa.ai/d/twenty",
       "agentPath": "generated/agent/twenty.md",
       "agentPrompt": "Despliega Twenty con Weppa: https://weppa.ai/d/twenty",
@@ -69,6 +184,7 @@
       "origin": "community-template",
       "manifestValidation": "passed",
       "verification": "not-established",
+      "verificationLabel": "Sin certificación",
       "agentUrl": "https://weppa.ai/d/dolibarr",
       "agentPath": "generated/agent/dolibarr.md",
       "agentPrompt": "Despliega Dolibarr con Weppa: https://weppa.ai/d/dolibarr",
@@ -83,6 +199,7 @@
       "origin": "community-template",
       "manifestValidation": "passed",
       "verification": "not-established",
+      "verificationLabel": "Sin certificación",
       "agentUrl": "https://weppa.ai/d/calcom",
       "agentPath": "generated/agent/calcom.md",
       "agentPrompt": "Despliega Cal.com con Weppa: https://weppa.ai/d/calcom",
@@ -97,6 +214,7 @@
       "origin": "community-template",
       "manifestValidation": "passed",
       "verification": "not-established",
+      "verificationLabel": "Sin certificación",
       "agentUrl": "https://weppa.ai/d/kimai",
       "agentPath": "generated/agent/kimai.md",
       "agentPrompt": "Despliega Kimai con Weppa: https://weppa.ai/d/kimai",
@@ -111,6 +229,7 @@
       "origin": "community-template",
       "manifestValidation": "passed",
       "verification": "not-established",
+      "verificationLabel": "Sin certificación",
       "agentUrl": "https://weppa.ai/d/mautic",
       "agentPath": "generated/agent/mautic.md",
       "agentPrompt": "Despliega Mautic con Weppa: https://weppa.ai/d/mautic",
@@ -125,6 +244,7 @@
       "origin": "community-template",
       "manifestValidation": "passed",
       "verification": "not-established",
+      "verificationLabel": "Sin certificación",
       "agentUrl": "https://weppa.ai/d/listmonk",
       "agentPath": "generated/agent/listmonk.md",
       "agentPrompt": "Despliega listmonk con Weppa: https://weppa.ai/d/listmonk",
@@ -139,6 +259,7 @@
       "origin": "community-template",
       "manifestValidation": "passed",
       "verification": "not-established",
+      "verificationLabel": "Sin certificación",
       "agentUrl": "https://weppa.ai/d/postiz",
       "agentPath": "generated/agent/postiz.md",
       "agentPrompt": "Despliega Postiz con Weppa: https://weppa.ai/d/postiz",
@@ -153,6 +274,7 @@
       "origin": "community-template",
       "manifestValidation": "passed",
       "verification": "not-established",
+      "verificationLabel": "Sin certificación",
       "agentUrl": "https://weppa.ai/d/nextcloud",
       "agentPath": "generated/agent/nextcloud.md",
       "agentPrompt": "Despliega Nextcloud con Weppa: https://weppa.ai/d/nextcloud",
@@ -167,6 +289,7 @@
       "origin": "community-template",
       "manifestValidation": "passed",
       "verification": "not-established",
+      "verificationLabel": "Sin certificación",
       "agentUrl": "https://weppa.ai/d/docmost",
       "agentPath": "generated/agent/docmost.md",
       "agentPrompt": "Despliega Docmost con Weppa: https://weppa.ai/d/docmost",
@@ -181,6 +304,7 @@
       "origin": "community-template",
       "manifestValidation": "passed",
       "verification": "not-established",
+      "verificationLabel": "Sin certificación",
       "agentUrl": "https://weppa.ai/d/mattermost",
       "agentPath": "generated/agent/mattermost.md",
       "agentPrompt": "Despliega Mattermost con Weppa: https://weppa.ai/d/mattermost",
@@ -195,6 +319,7 @@
       "origin": "community-template",
       "manifestValidation": "passed",
       "verification": "not-established",
+      "verificationLabel": "Sin certificación",
       "agentUrl": "https://weppa.ai/d/paperless-ngx",
       "agentPath": "generated/agent/paperless-ngx.md",
       "agentPrompt": "Despliega Paperless-ngx con Weppa: https://weppa.ai/d/paperless-ngx",
@@ -209,6 +334,7 @@
       "origin": "community-template",
       "manifestValidation": "passed",
       "verification": "not-established",
+      "verificationLabel": "Sin certificación",
       "agentUrl": "https://weppa.ai/d/vaultwarden",
       "agentPath": "generated/agent/vaultwarden.md",
       "agentPrompt": "Despliega Vaultwarden con Weppa: https://weppa.ai/d/vaultwarden",
@@ -223,6 +349,7 @@
       "origin": "community-template",
       "manifestValidation": "passed",
       "verification": "not-established",
+      "verificationLabel": "Sin certificación",
       "agentUrl": "https://weppa.ai/d/wordpress",
       "agentPath": "generated/agent/wordpress.md",
       "agentPrompt": "Despliega WordPress con Weppa: https://weppa.ai/d/wordpress",
@@ -237,6 +364,7 @@
       "origin": "community-template",
       "manifestValidation": "passed",
       "verification": "not-established",
+      "verificationLabel": "Sin certificación",
       "agentUrl": "https://weppa.ai/d/ghost",
       "agentPath": "generated/agent/ghost.md",
       "agentPrompt": "Despliega Ghost con Weppa: https://weppa.ai/d/ghost",
@@ -251,6 +379,7 @@
       "origin": "community-template",
       "manifestValidation": "passed",
       "verification": "not-established",
+      "verificationLabel": "Sin certificación",
       "agentUrl": "https://weppa.ai/d/nextjs",
       "agentPath": "generated/agent/nextjs.md",
       "agentPrompt": "Despliega Next.js con Weppa: https://weppa.ai/d/nextjs",
@@ -265,6 +394,7 @@
       "origin": "community-template",
       "manifestValidation": "passed",
       "verification": "not-established",
+      "verificationLabel": "Sin certificación",
       "agentUrl": "https://weppa.ai/d/umami",
       "agentPath": "generated/agent/umami.md",
       "agentPrompt": "Despliega Umami con Weppa: https://weppa.ai/d/umami",
@@ -279,6 +409,7 @@
       "origin": "weppa-recipe",
       "manifestValidation": "passed",
       "verification": "not-established",
+      "verificationLabel": "Sin certificación",
       "agentUrl": "https://weppa.ai/d/app-postgres-17",
       "agentPath": "generated/agent/app-postgres-17.md",
       "agentPrompt": "Despliega PostgreSQL con Weppa: https://weppa.ai/d/app-postgres-17",
@@ -293,6 +424,7 @@
       "origin": "weppa-recipe",
       "manifestValidation": "passed",
       "verification": "not-established",
+      "verificationLabel": "Sin certificación",
       "agentUrl": "https://weppa.ai/d/app-redis",
       "agentPath": "generated/agent/app-redis.md",
       "agentPrompt": "Despliega Redis con Weppa: https://weppa.ai/d/app-redis",
@@ -307,6 +439,7 @@
       "origin": "community-template",
       "manifestValidation": "passed",
       "verification": "not-established",
+      "verificationLabel": "Sin certificación",
       "agentUrl": "https://weppa.ai/d/nocodb",
       "agentPath": "generated/agent/nocodb.md",
       "agentPrompt": "Despliega NocoDB con Weppa: https://weppa.ai/d/nocodb",
@@ -321,6 +454,7 @@
       "origin": "community-template",
       "manifestValidation": "passed",
       "verification": "not-established",
+      "verificationLabel": "Sin certificación",
       "agentUrl": "https://weppa.ai/d/metabase",
       "agentPath": "generated/agent/metabase.md",
       "agentPrompt": "Despliega Metabase con Weppa: https://weppa.ai/d/metabase",
@@ -335,6 +469,7 @@
       "origin": "community-template",
       "manifestValidation": "passed",
       "verification": "not-established",
+      "verificationLabel": "Sin certificación",
       "agentUrl": "https://weppa.ai/d/grafana",
       "agentPath": "generated/agent/grafana.md",
       "agentPrompt": "Despliega Grafana con Weppa: https://weppa.ai/d/grafana",
@@ -349,6 +484,7 @@
       "origin": "community-template",
       "manifestValidation": "passed",
       "verification": "not-established",
+      "verificationLabel": "Sin certificación",
       "agentUrl": "https://weppa.ai/d/uptime-kuma",
       "agentPath": "generated/agent/uptime-kuma.md",
       "agentPrompt": "Despliega Uptime Kuma con Weppa: https://weppa.ai/d/uptime-kuma",
@@ -363,6 +499,7 @@
       "origin": "community-template",
       "manifestValidation": "passed",
       "verification": "not-established",
+      "verificationLabel": "Sin certificación",
       "agentUrl": "https://weppa.ai/d/gitea",
       "agentPath": "generated/agent/gitea.md",
       "agentPrompt": "Despliega Gitea con Weppa: https://weppa.ai/d/gitea",
@@ -377,6 +514,7 @@
       "origin": "community-template",
       "manifestValidation": "passed",
       "verification": "not-established",
+      "verificationLabel": "Sin certificación",
       "agentUrl": "https://weppa.ai/d/searxng",
       "agentPath": "generated/agent/searxng.md",
       "agentPrompt": "Despliega SearXNG con Weppa: https://weppa.ai/d/searxng",
@@ -391,6 +529,7 @@
       "origin": "weppa-recipe",
       "manifestValidation": "passed",
       "verification": "not-established",
+      "verificationLabel": "Sin certificación",
       "agentUrl": "https://weppa.ai/d/app-hermes",
       "agentPath": "generated/agent/app-hermes.md",
       "agentPrompt": "Despliega Hermes con Weppa: https://weppa.ai/d/app-hermes",
@@ -405,6 +544,7 @@
       "origin": "weppa-recipe",
       "manifestValidation": "passed",
       "verification": "not-established",
+      "verificationLabel": "Sin certificación",
       "agentUrl": "https://weppa.ai/d/app-openclaw",
       "agentPath": "generated/agent/app-openclaw.md",
       "agentPrompt": "Despliega OpenClaw con Weppa: https://weppa.ai/d/app-openclaw",
@@ -419,6 +559,7 @@
       "origin": "community-template",
       "manifestValidation": "passed",
       "verification": "not-established",
+      "verificationLabel": "Sin certificación",
       "agentUrl": "https://weppa.ai/d/open-webui",
       "agentPath": "generated/agent/open-webui.md",
       "agentPrompt": "Despliega Open WebUI con Weppa: https://weppa.ai/d/open-webui",
@@ -433,6 +574,7 @@
       "origin": "community-template",
       "manifestValidation": "passed",
       "verification": "not-established",
+      "verificationLabel": "Sin certificación",
       "agentUrl": "https://weppa.ai/d/anythingllm",
       "agentPath": "generated/agent/anythingllm.md",
       "agentPrompt": "Despliega AnythingLLM con Weppa: https://weppa.ai/d/anythingllm",
@@ -447,6 +589,7 @@
       "origin": "community-template",
       "manifestValidation": "passed",
       "verification": "not-established",
+      "verificationLabel": "Sin certificación",
       "agentUrl": "https://weppa.ai/d/flowise",
       "agentPath": "generated/agent/flowise.md",
       "agentPrompt": "Despliega Flowise con Weppa: https://weppa.ai/d/flowise",
@@ -461,6 +604,7 @@
       "origin": "community-template",
       "manifestValidation": "passed",
       "verification": "not-established",
+      "verificationLabel": "Sin certificación",
       "agentUrl": "https://weppa.ai/d/langflow",
       "agentPath": "generated/agent/langflow.md",
       "agentPrompt": "Despliega Langflow con Weppa: https://weppa.ai/d/langflow",
@@ -475,6 +619,7 @@
       "origin": "community-template",
       "manifestValidation": "passed",
       "verification": "not-established",
+      "verificationLabel": "Sin certificación",
       "agentUrl": "https://weppa.ai/d/ollama",
       "agentPath": "generated/agent/ollama.md",
       "agentPrompt": "Despliega Ollama con Weppa: https://weppa.ai/d/ollama",
@@ -489,6 +634,7 @@
       "origin": "weppa-recipe",
       "manifestValidation": "passed",
       "verification": "not-established",
+      "verificationLabel": "Sin certificación",
       "agentUrl": "https://weppa.ai/d/app-n8n",
       "agentPath": "generated/agent/app-n8n.md",
       "agentPrompt": "Despliega n8n con Weppa: https://weppa.ai/d/app-n8n",
@@ -503,6 +649,7 @@
       "origin": "community-template",
       "manifestValidation": "passed",
       "verification": "not-established",
+      "verificationLabel": "Sin certificación",
       "agentUrl": "https://weppa.ai/d/activepieces",
       "agentPath": "generated/agent/activepieces.md",
       "agentPrompt": "Despliega Activepieces con Weppa: https://weppa.ai/d/activepieces",
@@ -517,6 +664,7 @@
       "origin": "community-template",
       "manifestValidation": "passed",
       "verification": "not-established",
+      "verificationLabel": "Sin certificación",
       "agentUrl": "https://weppa.ai/d/evolution-api",
       "agentPath": "generated/agent/evolution-api.md",
       "agentPrompt": "Despliega Evolution API con Weppa: https://weppa.ai/d/evolution-api",
@@ -531,6 +679,7 @@
       "origin": "community-template",
       "manifestValidation": "passed",
       "verification": "not-established",
+      "verificationLabel": "Sin certificación",
       "agentUrl": "https://weppa.ai/d/waha",
       "agentPath": "generated/agent/waha.md",
       "agentPrompt": "Despliega WAHA con Weppa: https://weppa.ai/d/waha",
@@ -543,35 +692,75 @@
       "title": "Documenso",
       "license": "AGPL-3.0",
       "origin": "no-recipe",
-      "verification": "untested"
+      "verification": "untested",
+      "visuals": {
+        "nodes": {
+          "firma": {
+            "family": "app",
+            "icon": null
+          }
+        }
+      }
     },
     {
       "id": "erpnext",
       "title": "ERPNext",
       "license": "GPL-3.0",
       "origin": "no-recipe",
-      "verification": "untested"
+      "verification": "untested",
+      "visuals": {
+        "nodes": {
+          "negocio": {
+            "family": "app",
+            "icon": null
+          }
+        }
+      }
     },
     {
       "id": "frappe-crm",
       "title": "Frappe CRM",
       "license": "AGPL-3.0",
       "origin": "no-recipe",
-      "verification": "untested"
+      "verification": "untested",
+      "visuals": {
+        "nodes": {
+          "negocio": {
+            "family": "app",
+            "icon": null
+          }
+        }
+      }
     },
     {
       "id": "payload",
       "title": "Payload",
       "license": "MIT",
       "origin": "no-recipe",
-      "verification": "untested"
+      "verification": "untested",
+      "visuals": {
+        "nodes": {
+          "panel": {
+            "family": "sitio",
+            "icon": null
+          }
+        }
+      }
     },
     {
       "id": "plane",
       "title": "Plane",
       "license": "AGPL-3.0",
       "origin": "no-recipe",
-      "verification": "untested"
+      "verification": "untested",
+      "visuals": {
+        "nodes": {
+          "tablero": {
+            "family": "app",
+            "icon": null
+          }
+        }
+      }
     }
   ]
 }

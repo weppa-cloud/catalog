@@ -1,0 +1,1 @@
+[{"id": "contactos", "label": "Contactos", "fields": [{"name": "correo", "type": "email", "required": true}, {"name": "mensaje", "type": "longtext", "required": true, "max": 2000}], "access": {"public": "create"}}]

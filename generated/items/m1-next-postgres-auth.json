@@ -1,0 +1,229 @@
+{
+  "id": "m1-next-postgres-auth",
+  "title": "Tu app web, solo para quien invites",
+  "agentUrl": "https://weppa.ai/d/m1-next-postgres-auth",
+  "agentPath": "generated/agent/m1-next-postgres-auth.md",
+  "agentPrompt": "Despliega «Tu app web, solo para quien invites» con Weppa: https://weppa.ai/d/m1-next-postgres-auth",
+  "knownIssue": {
+    "description": "El dueño no puede completar el registro con el token de arranque."
+  },
+  "origin": "project-manifest",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "verificationLabel": "Con un error conocido",
+  "kind": "project",
+  "outcome": "Tu app web con usuarios y datos en tu propio Postgres",
+  "useWhen": "Quieres un ejemplo de app Next.js con login por invitación y base propia",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "visuals": {
+    "nodes": {
+      "base": {
+        "family": "dato",
+        "icon": null
+      },
+      "web": {
+        "family": "sitio",
+        "icon": null
+      }
+    }
+  },
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.web-postgres-login",
+    "version": "1.0.8",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "projects/m1-next-postgres-auth/project.yaml",
+    "sha256": "ace49518cddf62adcc8cf00f5f2ae3fd2ad60d6a1ca8824a34b2ad1cfe60102c",
+    "files": [
+      {
+        "path": "codigo/.dockerignore",
+        "bytes": 19,
+        "sha256": "9f8db0ef469e5891565dac7c5a0f188140dcbc36f500e9ad78c2204a24e541ff"
+      },
+      {
+        "path": "codigo/Dockerfile",
+        "bytes": 514,
+        "sha256": "6291454af92b3f5f603f4852741668e6c83265d09ca1fae25ffbfd3a0da3b90c"
+      },
+      {
+        "path": "codigo/app/api/auth/[...all]/route.js",
+        "bytes": 156,
+        "sha256": "3d1e80f47e9ab06fc74c95f16ccca8b2888f739f0ccb15647e6bca55e4749652"
+      },
+      {
+        "path": "codigo/app/api/health/route.js",
+        "bytes": 187,
+        "sha256": "0917934f407a9a29d2241fdc2eb87fd320d5a0367fc0d4ecd2585df0be39c131"
+      },
+      {
+        "path": "codigo/app/api/invitations/route.js",
+        "bytes": 800,
+        "sha256": "2bc58a2190e32f54a4a9691293540e385cd8436de1df7b867b353138dc292777"
+      },
+      {
+        "path": "codigo/app/api/tasks/[id]/route.js",
+        "bytes": 824,
+        "sha256": "21d44b397ef41ace4916b7cb0d315ee55c386347f64944d5dc78d6d0a972ccce"
+      },
+      {
+        "path": "codigo/app/api/tasks/route.js",
+        "bytes": 928,
+        "sha256": "3dd648d5e11340d8c08cf9a64a6af92fcbc709ec5aca43003f6811773352ed26"
+      },
+      {
+        "path": "codigo/app/layout.js",
+        "bytes": 128,
+        "sha256": "bdb08d72dbef129041cb010719b8dbf859b0443d15a4ddaa948951c360ea1c5a"
+      },
+      {
+        "path": "codigo/app/page.js",
+        "bytes": 3270,
+        "sha256": "52c5aac71a29a2364613aa4a2658d1e1340411c6f368675520e31d49b13ab205"
+      },
+      {
+        "path": "codigo/app/panel/page.js",
+        "bytes": 302,
+        "sha256": "caeab54548ae1f57891015f7b1dbf39c0093f639e3b98e681295e0d0f260c425"
+      },
+      {
+        "path": "codigo/instrumentation.js",
+        "bytes": 770,
+        "sha256": "011f1e9d3979df37682be8dc411c9e6e612d8a5092f6379c97baf9e55e229b42"
+      },
+      {
+        "path": "codigo/lib/auth.js",
+        "bytes": 663,
+        "sha256": "4d9ed9e0dfa7a52011bccd214c50a965afc94738ba814803598d4d3ac63b8e46"
+      },
+      {
+        "path": "codigo/lib/db.js",
+        "bytes": 465,
+        "sha256": "b478b022e13e7bda9bad2ee0a9c1c2124bd2e3483e04f6ee2a9c2db3f712c80d"
+      },
+      {
+        "path": "codigo/lib/invite.js",
+        "bytes": 3108,
+        "sha256": "7497360e8fa3c35fe44c658651baaf7fd38bd62d8ef90e2668d1475f8846674f"
+      },
+      {
+        "path": "codigo/next.config.mjs",
+        "bytes": 41,
+        "sha256": "22419a1ded75ca0dcbbcd050b23d0c93b3c9dd782c159e58bacee75102ec7356"
+      },
+      {
+        "path": "codigo/package-lock.json",
+        "bytes": 56457,
+        "sha256": "074cf54b595222d7b361812d8ec0c58991fc5e15fb564c91b789448d77db94ee"
+      },
+      {
+        "path": "codigo/package.json",
+        "bytes": 310,
+        "sha256": "f4a008f62a9c359fa747ab7451ebfcc75ba3b01fa0f0df59e6642d061e8cee22"
+      },
+      {
+        "path": "project.yaml",
+        "bytes": 3423,
+        "sha256": "56cf4f1bd5501447760f6d7f7abf29e4b0467e574e4ff7cf2ac60d1c5492561f"
+      }
+    ]
+  },
+  "inputs": {
+    "correo": {
+      "type": "text",
+      "label": "Correo con el que entraste a Weppa; solo él puede registrarse e invitar"
+    }
+  },
+  "secretNames": [
+    "db_password",
+    "auth_secret"
+  ],
+  "apps": [
+    {
+      "id": "base",
+      "recipe": "app-postgres-17",
+      "version": ">=17 <18"
+    },
+    {
+      "id": "web",
+      "recipe": "app-custom"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [
+    {
+      "id": "calls-base",
+      "from": "web",
+      "to": "base",
+      "type": "calls",
+      "via": "account-db",
+      "auth": "db_password"
+    },
+    {
+      "id": "usa-clave-base",
+      "from": "web",
+      "to": "db_password",
+      "type": "uses_secret",
+      "as": "DATABASE_PASSWORD"
+    },
+    {
+      "id": "usa-clave-sesion",
+      "from": "web",
+      "to": "auth_secret",
+      "type": "uses_secret",
+      "as": "BETTER_AUTH_SECRET"
+    },
+    {
+      "id": "lee-correo",
+      "from": "web",
+      "to": "correo",
+      "type": "reads_input"
+    }
+  ],
+  "steps": [
+    {
+      "id": "pegar-clave-base",
+      "who": "owner",
+      "action": "paste-secret",
+      "target": "usa-clave-base"
+    },
+    {
+      "id": "desplegar",
+      "who": "agent",
+      "action": "deploy-code",
+      "target": "web",
+      "dependsOn": [
+        "pegar-clave-base"
+      ]
+    },
+    {
+      "id": "handoff",
+      "who": "owner",
+      "action": "manual",
+      "target": "web",
+      "dependsOn": [
+        "desplegar"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "base-lista",
+      "kind": "ready",
+      "target": "base",
+      "expect": "La base acepta la conexión de la app"
+    },
+    {
+      "id": "registro",
+      "kind": "e2e",
+      "target": "web",
+      "expect": "Sin sesión responde 401; un correo invitado sin token no se registra; el correo del dueño sin el token de arranque no se registra; un usuario de prueba se registra, entra y crea, edita y borra un dato",
+      "covers": [
+        "web:code",
+        "desplegar"
+      ]
+    }
+  ]
+}

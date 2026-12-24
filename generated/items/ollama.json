@@ -7,11 +7,20 @@
   "origin": "community-template",
   "manifestValidation": "passed",
   "verification": "not-established",
+  "verificationLabel": "Sin certificación",
   "kind": "app",
   "outcome": "Corre modelos de IA pequeños en tu propio espacio, sin GPU y sin enviar tus datos a otro proveedor.",
   "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
   "minimumManifestLevel": "v0",
   "certification": null,
+  "visuals": {
+    "nodes": {
+      "app": {
+        "family": "chat",
+        "icon": null
+      }
+    }
+  },
   "recommendedEngine": null,
   "manifest": {
     "name": "weppa.solo-ollama",
@@ -19,7 +28,7 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/ollama/project.yaml",
-    "sha256": "13e3c76538f9804e96162a60bdff28c0b351b3fd7ee05fd3f340b8d20bc9183f",
+    "sha256": "86faec2e59c4e9c9a56358b336990b2e0c1fb8a109d8e2763438f680326fd32f",
     "files": [
       {
         "path": "project.yaml",

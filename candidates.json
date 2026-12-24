@@ -1,0 +1,37 @@
+[
+  {
+    "id": "documenso",
+    "title": "Documenso",
+    "license": "AGPL-3.0",
+    "origin": "no-recipe",
+    "verification": "untested"
+  },
+  {
+    "id": "erpnext",
+    "title": "ERPNext",
+    "license": "GPL-3.0",
+    "origin": "no-recipe",
+    "verification": "untested"
+  },
+  {
+    "id": "frappe-crm",
+    "title": "Frappe CRM",
+    "license": "AGPL-3.0",
+    "origin": "no-recipe",
+    "verification": "untested"
+  },
+  {
+    "id": "payload",
+    "title": "Payload",
+    "license": "MIT",
+    "origin": "no-recipe",
+    "verification": "untested"
+  },
+  {
+    "id": "plane",
+    "title": "Plane",
+    "license": "AGPL-3.0",
+    "origin": "no-recipe",
+    "verification": "untested"
+  }
+]

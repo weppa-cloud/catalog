@@ -1,0 +1,42 @@
+{
+  "m1-next-postgres-auth": {
+    "title": "Tu app web, solo para quien invites",
+    "knownIssue": {
+      "description": "El dueño no puede completar el registro con el token de arranque."
+    }
+  },
+  "m2-front-api-postgres": {
+    "title": "Web, API y archivos sobre tu propia base",
+    "requirements": [
+      "Prepara el despliegue del código como imagen y configura el disco persistente que indica el manifiesto."
+    ]
+  },
+  "m5-agente-postgres-colas": {
+    "title": "Una API que trabaja en segundo plano",
+    "knownIssue": {
+      "description": "El dueño no puede completar el registro con el token de arranque."
+    }
+  },
+  "n8n-atencion": {
+    "title": "Atiende tus chats con n8n detrás"
+  },
+  "odoo-facturacion-dian": {
+    "title": "Prueba la factura electrónica en Odoo",
+    "requirements": [
+      "Aporta el repositorio, el commit y la carpeta de tus módulos DIAN. El paquete incluye la lista de módulos."
+    ]
+  },
+  "sitio-con-avisos": {
+    "title": "Una página que te avisa cuando te escriben",
+    "requirements": [
+      "El formulario de este proyecto usa Weppa Sites en el nodo Front."
+    ]
+  },
+  "whatsapp-ia-pedidos": {
+    "title": "Toma pedidos por WhatsApp con IA",
+    "requirements": [
+      "La conexión de WhatsApp usa Evolution API, una integración no oficial. WhatsApp puede bloquear el número.",
+      "Motor recomendado para Chatwoot: Pro, según el tamaño base de su receta."
+    ]
+  }
+}

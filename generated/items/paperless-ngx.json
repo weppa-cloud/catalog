@@ -7,11 +7,20 @@
   "origin": "community-template",
   "manifestValidation": "passed",
   "verification": "not-established",
+  "verificationLabel": "Sin certificación",
   "kind": "app",
   "outcome": "Escanea, ordena y busca tus documentos en un archivo digital, con reconocimiento de texto.",
   "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
   "minimumManifestLevel": "v0",
   "certification": null,
+  "visuals": {
+    "nodes": {
+      "app": {
+        "family": "app",
+        "icon": null
+      }
+    }
+  },
   "recommendedEngine": null,
   "manifest": {
     "name": "weppa.solo-paperless-ngx",
@@ -19,7 +28,7 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/paperless-ngx/project.yaml",
-    "sha256": "2a7493fd97884f3cfb12c83d30d1877c983ef73491efd0c0575a8b5c22cf15dd",
+    "sha256": "3b91beea69ddbe55c99df7f6fc945069afc7dd1036502491b315355de11d08c2",
     "files": [
       {
         "path": "project.yaml",

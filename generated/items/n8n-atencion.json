@@ -1,0 +1,180 @@
+{
+  "id": "n8n-atencion",
+  "title": "Atiende tus chats con n8n detrás",
+  "agentUrl": "https://weppa.ai/d/n8n-atencion",
+  "agentPath": "generated/agent/n8n-atencion.md",
+  "agentPrompt": "Despliega «Atiende tus chats con n8n detrás» con Weppa: https://weppa.ai/d/n8n-atencion",
+  "origin": "project-manifest",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "verificationLabel": "Sin certificación",
+  "kind": "project",
+  "outcome": "Chatwoot y un flujo de n8n que responde con IA y etiqueta mensajes",
+  "useWhen": "Quieres empezar con un flujo de ejemplo para tu bandeja de Chatwoot",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "visuals": {
+    "nodes": {
+      "bandeja": {
+        "family": "chat",
+        "icon": null
+      },
+      "flujos": {
+        "family": "auto",
+        "icon": null
+      }
+    }
+  },
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.n8n-atencion",
+    "version": "1.0.1",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "projects/n8n-atencion/project.yaml",
+    "sha256": "e8d4c14890f5bba7ef4f27c908f5e20c4e9ad50a0a57c6a389ae674fc2a6e3fe",
+    "files": [
+      {
+        "path": "g-n8n.files/semillas/responder.json",
+        "bytes": 3614,
+        "sha256": "2f54cdd87c962db65dc8e3d7d1b440e92acbdb2b813b595ff6c9cb5bb1490f20"
+      },
+      {
+        "path": "project.yaml",
+        "bytes": 2861,
+        "sha256": "b97ccfa9b3a33291a65c308426a9fa07123a000ab74c9ce466370ae4af58f6e3"
+      }
+    ]
+  },
+  "inputs": {},
+  "secretNames": [
+    "chatwoot_token",
+    "openai_key"
+  ],
+  "apps": [
+    {
+      "id": "bandeja",
+      "recipe": "app-chatwoot"
+    },
+    {
+      "id": "flujos",
+      "recipe": "app-n8n",
+      "version": ">=2.49 <3"
+    }
+  ],
+  "automations": [],
+  "externals": {
+    "openai": {
+      "host": "api.openai.com",
+      "secret": "openai_key"
+    }
+  },
+  "links": [
+    {
+      "from": "chatwoot_token",
+      "to": "bandeja",
+      "type": "derive",
+      "id": "chatwoot-token-derive-bandeja"
+    },
+    {
+      "from": "flujos",
+      "to": "bandeja",
+      "type": "calls",
+      "via": "public-url",
+      "auth": "chatwoot_token",
+      "id": "flujos-calls-bandeja"
+    },
+    {
+      "from": "bandeja",
+      "to": "flujos",
+      "type": "notifies",
+      "via": "public-url",
+      "id": "bandeja-notifies-flujos"
+    },
+    {
+      "from": "flujos",
+      "to": "openai",
+      "type": "egress",
+      "auth": "openai_key",
+      "id": "flujos-egress-openai"
+    },
+    {
+      "from": "flujos",
+      "to": "chatwoot_token",
+      "type": "uses_secret",
+      "as": "chatwoot",
+      "id": "flujos-uses-secret-chatwoot-token"
+    },
+    {
+      "from": "flujos",
+      "to": "openai_key",
+      "type": "uses_secret",
+      "as": "openai",
+      "id": "flujos-uses-secret-openai-key"
+    }
+  ],
+  "steps": [
+    {
+      "id": "crear-cuenta",
+      "who": "owner",
+      "action": "manual",
+      "target": "bandeja"
+    },
+    {
+      "id": "cred-chatwoot",
+      "who": "owner",
+      "action": "create-credential",
+      "target": "flujos-uses-secret-chatwoot-token",
+      "dependsOn": [
+        "crear-cuenta"
+      ]
+    },
+    {
+      "id": "cred-openai",
+      "who": "owner",
+      "action": "create-credential",
+      "target": "flujos-uses-secret-openai-key"
+    },
+    {
+      "id": "bandeja-prueba",
+      "who": "agent",
+      "action": "connect-inbox",
+      "target": "bandeja"
+    },
+    {
+      "id": "webhook",
+      "who": "agent",
+      "action": "create-webhook",
+      "target": "bandeja-notifies-flujos"
+    },
+    {
+      "id": "encender",
+      "who": "owner",
+      "action": "enable",
+      "target": "flujos",
+      "dependsOn": [
+        "cred-chatwoot",
+        "cred-openai"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "flujos-listos",
+      "kind": "ready",
+      "target": "flujos",
+      "expect": "El flujo está importado con sus credenciales"
+    },
+    {
+      "id": "respuesta",
+      "kind": "e2e",
+      "target": "flujos-calls-bandeja",
+      "expect": "Un mensaje de prueba recibe respuesta y etiqueta",
+      "covers": [
+        "flujos:responder.json",
+        "webhook",
+        "encender"
+      ]
+    }
+  ]
+}

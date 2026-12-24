@@ -7,11 +7,20 @@
   "origin": "community-template",
   "manifestValidation": "passed",
   "verification": "not-established",
+  "verificationLabel": "Sin certificación",
   "kind": "app",
   "outcome": "Deja que tus clientes reserven citas contigo en línea, según tu disponibilidad y tu calendario.",
   "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
   "minimumManifestLevel": "v0",
   "certification": null,
+  "visuals": {
+    "nodes": {
+      "app": {
+        "family": "app",
+        "icon": null
+      }
+    }
+  },
   "recommendedEngine": null,
   "manifest": {
     "name": "weppa.solo-calcom",
@@ -19,7 +28,7 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/calcom/project.yaml",
-    "sha256": "84a08883b3a8c5493d9d3e03bf57ce68f24d5d076aca0900b71c55fd039b7254",
+    "sha256": "87e8f898e7117e907ec73cc90d627f6345e311904ff20d9da7df21333c8c7750",
     "files": [
       {
         "path": "project.yaml",

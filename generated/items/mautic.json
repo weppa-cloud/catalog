@@ -7,11 +7,20 @@
   "origin": "community-template",
   "manifestValidation": "passed",
   "verification": "not-established",
+  "verificationLabel": "Sin certificación",
   "kind": "app",
   "outcome": "Automatiza tu marketing: segmenta contactos, arma campañas y mide formularios y páginas de tu sitio.",
   "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
   "minimumManifestLevel": "v0",
   "certification": null,
+  "visuals": {
+    "nodes": {
+      "app": {
+        "family": "app",
+        "icon": null
+      }
+    }
+  },
   "recommendedEngine": null,
   "manifest": {
     "name": "weppa.solo-mautic",
@@ -19,7 +28,7 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/mautic/project.yaml",
-    "sha256": "5a8e322d4d05434400b59d907dd1a74f4addeb0b97750baec1fe62c38ba5b2c6",
+    "sha256": "a4bef54b0263c661b2d1385af1425e1e35a63417189a10268339faa7b3835432",
     "files": [
       {
         "path": "project.yaml",

@@ -7,11 +7,20 @@
   "origin": "weppa-recipe",
   "manifestValidation": "passed",
   "verification": "not-established",
+  "verificationLabel": "Sin certificación",
   "kind": "app",
   "outcome": "Tu asistente de inteligencia artificial con memoria y herramientas, accesible desde la web con tu cuenta Weppa",
   "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
   "minimumManifestLevel": "v0",
   "certification": null,
+  "visuals": {
+    "nodes": {
+      "app": {
+        "family": "chat",
+        "icon": null
+      }
+    }
+  },
   "recommendedEngine": null,
   "manifest": {
     "name": "weppa.solo-openclaw",
@@ -19,7 +28,7 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/app-openclaw/project.yaml",
-    "sha256": "c731e243cb7299dcb87c3911c653a38f3a2833e576bfd3f5456de65533cd6ada",
+    "sha256": "a99fd5bb8cde3748665c0c7282c43ac69be27c857485b61219abbe3275a20589",
     "files": [
       {
         "path": "project.yaml",

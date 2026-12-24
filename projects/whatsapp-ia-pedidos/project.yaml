@@ -1,0 +1,300 @@
+apiVersion: weppa.co/v1alpha2
+kind: Project
+metadata:
+  name: weppa.whatsapp-ia-pedidos
+  version: 1.0.1
+  card:
+    outcome: "Un asistente de WhatsApp que responde, manda fotos y cotiza desde Odoo, con pase a una persona"
+    use_when: "El negocio vende por WhatsApp y quiere atender con IA sobre su catálogo de Odoo y una hoja de preguntas"
+spec:
+  inputs:
+    negocio:
+      type: text
+      label: "Nombre del negocio"
+    hoja:
+      type: url
+      label: "Enlace publicado de la hoja de preguntas y reglas"
+    pais:
+      type: text
+      label: "País de la empresa (para impuestos y contabilidad)"
+    moneda:
+      type: text
+      label: "Moneda"
+    impuesto:
+      type: text
+      label: "Impuesto de venta y si va incluido en el precio"
+  secrets:
+    evolution_key:
+      issuer: owner
+      ask:
+        help: "Inventa la clave del panel de WhatsApp y guárdala en tu gestor de claves"
+    chatwoot_token:
+      issuer: bandeja
+      derive:
+        kind: user-token
+      fallback: ask
+      ask:
+        help: "En Chatwoot, tu perfil, Token de acceso"
+    odoo_key:
+      issuer: erp
+      derive:
+        kind: api-key
+      fallback: ask
+      ask:
+        help: "En Odoo, tu perfil, Seguridad de la cuenta, nueva clave de API"
+    openai_key:
+      issuer: openai
+      ask:
+        help: "En la consola de OpenAI, crea una clave de API y configúrala en Weppa"
+  apps:
+    bandeja:
+      recipe: app-chatwoot
+      seeds:
+        - kind: chatwoot.labels
+          file: whatsapp-tutorial.files/semillas/etiquetas.json
+    whatsapp:
+      template: evolution-api
+      digest: sha256:b2712c06caf333c7a7ade3bbbdd25f70c32abb74537ec75f786c24c99675deb3
+    erp:
+      recipe: app-odoo-20
+      size:
+        min: pro
+      seeds:
+        - kind: odoo.modules
+          file: whatsapp-tutorial.files/semillas/modulos.txt
+        - kind: odoo.csv-import
+          apply: once
+          model: product.template
+          file: whatsapp-tutorial.files/semillas/productos.csv
+  automations:
+    asistente:
+      code: whatsapp-tutorial.files/automatizaciones/
+      idPrefix: wa
+  externals:
+    hojas:
+      host: docs.google.com
+    openai:
+      host: api.openai.com
+      secret: openai_key
+  links:
+    - from: erp
+      to: impuesto
+      type: reads_input
+      id: erp-reads-impuesto
+    - from: erp
+      to: moneda
+      type: reads_input
+      id: erp-reads-moneda
+    - from: erp
+      to: pais
+      type: reads_input
+      id: erp-reads-pais
+    - from: chatwoot_token
+      to: bandeja
+      type: derive
+      id: token-derive
+    - from: odoo_key
+      to: erp
+      type: derive
+      id: key-derive
+    - from: whatsapp
+      to: bandeja
+      type: calls
+      id: whatsapp-calls-bandeja
+      via: public-url
+    - from: bandeja
+      to: whatsapp
+      type: notifies
+      id: bandeja-notifies-whatsapp
+      via: public-url
+    - from: bandeja
+      to: asistente
+      type: notifies
+      id: bandeja-notifies-asistente
+      via: automations
+    - from: asistente
+      to: bandeja
+      type: calls
+      id: asistente-calls-bandeja
+      via: automations
+      auth: chatwoot_token
+    - from: asistente
+      to: erp
+      type: calls
+      id: asistente-calls-erp
+      via: automations
+      auth: odoo_key
+    - from: whatsapp
+      to: evolution_key
+      type: uses_secret
+      id: whatsapp-uses-key
+      as: AUTHENTICATION_API_KEY
+    - from: asistente
+      to: chatwoot_token
+      type: uses_secret
+      id: asistente-uses-chatwoot
+      as: "{{app.bandeja.connectionEnv}}"
+    - from: asistente
+      to: odoo_key
+      type: uses_secret
+      id: asistente-uses-odoo
+      as: "{{app.erp.connectionEnv}}"
+    - from: asistente
+      to: openai_key
+      type: uses_secret
+      id: asistente-uses-openai
+      as: OPENAI_API_KEY
+    - from: asistente
+      to: hojas
+      type: egress
+      id: asistente-egress-hoja
+    - from: asistente
+      to: openai
+      type: egress
+      id: asistente-egress-openai
+    - from: asistente
+      to: negocio
+      type: reads_input
+      id: asistente-reads-negocio
+    - from: asistente
+      to: hoja
+      type: reads_input
+      id: asistente-reads-hoja
+  steps:
+    - id: crear-cuenta
+      who: owner
+      target: bandeja
+      do: manual
+      text: "Entrar a Chatwoot con la contraseña inicial y crear la cuenta del negocio"
+    - id: pegar-evolution-key
+      who: owner
+      target: whatsapp-uses-key
+      do: paste-secret
+    - id: enlazar
+      who: agent
+      target: whatsapp
+      do: configure-app
+      text: "CHATWOOT_ENABLED; montar el token; crear instancia y chatwoot/set desde el pod sin imprimir claves; dueño en la bandeja; groupsIgnore=true; etiqueta humano al contacto EvolutionAPI; el dueño escanea el QR en el paso indicado"
+      dependsOn:
+        - crear-cuenta
+        - pegar-evolution-key
+        - pegar-token
+        - etiqueta
+    - id: webhook
+      who: agent
+      target: bandeja-notifies-whatsapp
+      do: create-webhook
+      dependsOn:
+        - enlazar
+    - id: escanear
+      who: owner
+      target: whatsapp
+      do: scan-qr
+      dependsOn:
+        - webhook
+    - id: etiqueta
+      who: agent
+      target: bandeja
+      do: configure-app
+      text: "Crear la etiqueta humano"
+      dependsOn:
+        - crear-cuenta
+    - id: empresa
+      who: agent
+      target: erp
+      do: configure-app
+      text: "Configurar Odoo con un solo proceso: idioma, empresa con el país, moneda e impuesto del dueño (si faltan, no activar cotizar) y existencias de ejemplo, una en 0"
+    - id: fotos
+      who: owner
+      target: erp
+      do: manual
+      text: "Subir la foto de al menos un producto"
+      dependsOn:
+        - empresa
+    - id: pegar-token
+      who: owner
+      target: asistente-uses-chatwoot
+      do: paste-secret
+      dependsOn:
+        - crear-cuenta
+    - id: pegar-odoo
+      who: owner
+      target: asistente-uses-odoo
+      do: paste-secret
+      dependsOn:
+        - empresa
+    - id: pegar-openai
+      who: owner
+      target: asistente-uses-openai
+      do: paste-secret
+    - id: conectar-bandeja
+      who: agent
+      target: asistente-calls-bandeja
+      do: connect-automations
+    - id: conectar-erp
+      who: agent
+      target: asistente-calls-erp
+      do: connect-automations
+    - id: encender
+      who: owner
+      target: asistente
+      do: confirm
+      text: "Responder a clientes; los mensajes se envían a OpenAI y se crean cotizaciones en Odoo"
+    - id: activar
+      who: agent
+      target: bandeja-notifies-asistente
+      do: connect-automations
+      dependsOn:
+        - etiqueta
+        - conectar-bandeja
+        - conectar-erp
+        - pegar-token
+        - pegar-odoo
+        - pegar-openai
+        - encender
+    - id: probar
+      who: owner
+      target: bandeja
+      do: test
+      text: "Pedir por WhatsApp desde otro teléfono: precio, foto, pedido, PDF y queja"
+      dependsOn:
+        - activar
+        - escanear
+        - fotos
+    - id: handoff
+      who: owner
+      target: erp
+      do: manual
+      text: "Administrado: claves, conexiones, módulos. Tuyo desde ya: empresa, impuesto, 3 productos de ejemplo, fotos, responsable y hoja. Pide a tu agente: carga mi catálogo y ajusta el tono"
+      dependsOn:
+        - probar
+  checks:
+    - id: bandeja-lista
+      kind: ready
+      target: bandeja
+      expect: "La bandeja abre"
+    - id: pedido
+      kind: e2e
+      target: asistente
+      expect: "Un mensaje de prueba recibe respuesta y foto; un pedido confirmado llega como PDF de cotización; una queja queda para una persona"
+      covers:
+        - asistente/asistente-whatsapp.responder
+        - asistente/asistente-whatsapp.enviar-foto
+        - asistente/asistente-whatsapp.cotizacion
+        - asistente/asistente-whatsapp.enviar-pdf
+        - asistente/asistente-whatsapp.pasar-humano
+        - probar
+    - id: pdf-cotizacion
+      kind: e2e
+      target: asistente
+      expect: "Un pedido confirmado genera en Odoo el PDF de la cotización y queda enviado en la conversación"
+      covers:
+        - asistente/asistente-whatsapp.cotizacion
+        - asistente/asistente-whatsapp.enviar-pdf
+    - id: humano-detiene
+      kind: e2e
+      target: asistente
+      expect: "Con la etiqueta humano, el asistente no responde"
+      covers:
+        - "bandeja:whatsapp-tutorial.files/semillas/etiquetas.json"
+        - asistente/asistente-whatsapp.pasar-humano

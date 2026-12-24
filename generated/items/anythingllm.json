@@ -7,11 +7,20 @@
   "origin": "community-template",
   "manifestValidation": "passed",
   "verification": "not-established",
+  "verificationLabel": "Sin certificación",
   "kind": "app",
   "outcome": "Chatea con tus documentos usando IA, conectada al proveedor que elijas con tu propia clave.",
   "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
   "minimumManifestLevel": "v0",
   "certification": null,
+  "visuals": {
+    "nodes": {
+      "app": {
+        "family": "chat",
+        "icon": null
+      }
+    }
+  },
   "recommendedEngine": null,
   "manifest": {
     "name": "weppa.solo-anythingllm",
@@ -19,7 +28,7 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/anythingllm/project.yaml",
-    "sha256": "a3a2374b3074af1772ff0a9c96549219f886c4d8a9b76a8df12894eb85cba9bf",
+    "sha256": "3bca30f8c922635c4925facfb4ca0239b51e7c61746576b1277348ebe5e7f3d6",
     "files": [
       {
         "path": "project.yaml",

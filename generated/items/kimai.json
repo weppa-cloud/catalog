@@ -7,11 +7,20 @@
   "origin": "community-template",
   "manifestValidation": "passed",
   "verification": "not-established",
+  "verificationLabel": "Sin certificación",
   "kind": "app",
   "outcome": "Registra las horas de tu equipo por cliente y proyecto, y conviértelas en informes y facturas.",
   "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
   "minimumManifestLevel": "v0",
   "certification": null,
+  "visuals": {
+    "nodes": {
+      "app": {
+        "family": "app",
+        "icon": null
+      }
+    }
+  },
   "recommendedEngine": null,
   "manifest": {
     "name": "weppa.solo-kimai",
@@ -19,7 +28,7 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/kimai/project.yaml",
-    "sha256": "e31b1e005cce595b6cd68487de28688116256c6c9e95a13a6345ff34d7f330e9",
+    "sha256": "0fff2b18730029533bec915f55b9d5ff658404ad3f67fcb5de5a8080fc4c9b6c",
     "files": [
       {
         "path": "project.yaml",

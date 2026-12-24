@@ -7,11 +7,20 @@
   "origin": "community-template",
   "manifestValidation": "passed",
   "verification": "not-established",
+  "verificationLabel": "Sin certificación",
   "kind": "app",
   "outcome": "Mide las visitas de tu sitio web sin cookies y con los datos en tu propia app.",
   "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
   "minimumManifestLevel": "v0",
   "certification": null,
+  "visuals": {
+    "nodes": {
+      "app": {
+        "family": "dato",
+        "icon": null
+      }
+    }
+  },
   "recommendedEngine": null,
   "manifest": {
     "name": "weppa.solo-umami",
@@ -19,7 +28,7 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/umami/project.yaml",
-    "sha256": "266946be981e95d95c58514dc2e44e777bae94e1e9ba72f4537529406f49e0fe",
+    "sha256": "4a5b41577c74e21e5e204b236e0b968979b0ca9c5ea0ee1d6fa6b34a0c71312f",
     "files": [
       {
         "path": "project.yaml",

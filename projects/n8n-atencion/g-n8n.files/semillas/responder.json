@@ -1,0 +1,160 @@
+{
+  "name": "responder",
+  "active": false,
+  "nodes": [
+    {
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "parameters": {
+        "path": "responder",
+        "httpMethod": "POST"
+      },
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Solo entrantes",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2,
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "leftValue": "={{ $json.body.message_type }}",
+              "rightValue": "incoming",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ]
+        }
+      },
+      "position": [
+        100,
+        0
+      ]
+    },
+    {
+      "name": "IA",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/responses",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"model\":\"gpt-4.1-mini\",\"input\":{{ JSON.stringify($('Webhook').item.json.body.content) }}}"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "openai",
+          "name": "openai"
+        }
+      },
+      "position": [
+        300,
+        0
+      ]
+    },
+    {
+      "name": "Chatwoot",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "parameters": {
+        "method": "POST",
+        "url": "={{app.bandeja.url}}/api/v1/accounts/1/conversations/{{ $('Webhook').item.json.body.conversation.id }}/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"content\":{{ JSON.stringify($json.output[0].content[0].text) }},\"message_type\":\"outgoing\"}"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "chatwoot",
+          "name": "chatwoot"
+        }
+      },
+      "position": [
+        500,
+        0
+      ]
+    },
+    {
+      "name": "Etiquetar",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "parameters": {
+        "method": "POST",
+        "url": "={{app.bandeja.url}}/api/v1/accounts/1/conversations/{{ $('Webhook').item.json.body.conversation.id }}/labels",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"labels\":[\"atendida\"]}"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "chatwoot",
+          "name": "chatwoot"
+        }
+      },
+      "position": [
+        700,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Solo entrantes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Solo entrantes": {
+      "main": [
+        [
+          {
+            "node": "IA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IA": {
+      "main": [
+        [
+          {
+            "node": "Chatwoot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chatwoot": {
+      "main": [
+        [
+          {
+            "node": "Etiquetar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
