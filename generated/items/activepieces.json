@@ -1,0 +1,67 @@
+{
+  "id": "activepieces",
+  "title": "Activepieces",
+  "agentUrl": "https://weppa.ai/d/activepieces",
+  "agentPath": "generated/agent/activepieces.md",
+  "agentPrompt": "Despliega Activepieces con Weppa: https://weppa.ai/d/activepieces",
+  "origin": "community-template",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "kind": "app",
+  "outcome": "Automatiza tareas entre tus apps sin escribir código, como una alternativa a Zapier.",
+  "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.solo-activepieces",
+    "version": "1.0.0",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "generated/manifests/activepieces/project.yaml",
+    "sha256": "f3bb4af410aeeb7607a8b0148c9906d8d99831dabdcb767515c9c0cd84ea01f1",
+    "files": [
+      {
+        "path": "project.yaml",
+        "bytes": 865,
+        "sha256": "3cce21ac3ec453d9a26efceff469be52a49bec481cfd5c313a7be8cf2ea85b8b"
+      }
+    ]
+  },
+  "inputs": {},
+  "secretNames": [],
+  "apps": [
+    {
+      "id": "app",
+      "template": "activepieces"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [],
+  "steps": [
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "target": "app"
+    }
+  ],
+  "checks": [
+    {
+      "id": "abre",
+      "kind": "ready",
+      "target": "app",
+      "expect": "La app abre en su dirección"
+    },
+    {
+      "id": "usar",
+      "kind": "e2e",
+      "target": "app",
+      "expect": "La prueba del dueño funciona tras reiniciar la app",
+      "covers": [
+        "probar"
+      ]
+    }
+  ]
+}

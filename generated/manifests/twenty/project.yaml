@@ -1,0 +1,31 @@
+apiVersion: 'weppa.co/v1alpha2'
+kind: 'Project'
+metadata:
+  name: 'weppa.solo-twenty'
+  version: '1.0.0'
+  card:
+    outcome: 'Organiza tus contactos, empresas y oportunidades de venta en un CRM moderno, rápido y fácil de usar.'
+    use_when: 'Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes'
+spec:
+  apps:
+    app:
+      template: 'twenty'
+      digest: 'sha256:be75cb8e66e1ae66e9cd934e92ef3b439afd9d9f46b718b79d03a0bafc3242a5'
+  links: []
+  steps:
+    - id: 'probar'
+      who: 'owner'
+      target: 'app'
+      do: 'test'
+      text: 'Abrir la app y hacer una prueba corta'
+  checks:
+    - id: 'abre'
+      kind: 'ready'
+      target: 'app'
+      expect: 'La app abre en su dirección'
+    - id: 'usar'
+      kind: 'e2e'
+      target: 'app'
+      expect: 'La prueba del dueño funciona tras reiniciar la app'
+      covers:
+        - 'probar'

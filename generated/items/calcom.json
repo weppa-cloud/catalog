@@ -1,0 +1,67 @@
+{
+  "id": "calcom",
+  "title": "Cal.com",
+  "agentUrl": "https://weppa.ai/d/calcom",
+  "agentPath": "generated/agent/calcom.md",
+  "agentPrompt": "Despliega Cal.com con Weppa: https://weppa.ai/d/calcom",
+  "origin": "community-template",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "kind": "app",
+  "outcome": "Deja que tus clientes reserven citas contigo en línea, según tu disponibilidad y tu calendario.",
+  "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.solo-calcom",
+    "version": "1.0.0",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "generated/manifests/calcom/project.yaml",
+    "sha256": "84a08883b3a8c5493d9d3e03bf57ce68f24d5d076aca0900b71c55fd039b7254",
+    "files": [
+      {
+        "path": "project.yaml",
+        "bytes": 865,
+        "sha256": "36bab41a04dc1e1b10982d0c452066024493b170b35225c3be10ae7a8b9ccea0"
+      }
+    ]
+  },
+  "inputs": {},
+  "secretNames": [],
+  "apps": [
+    {
+      "id": "app",
+      "template": "calcom"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [],
+  "steps": [
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "target": "app"
+    }
+  ],
+  "checks": [
+    {
+      "id": "abre",
+      "kind": "ready",
+      "target": "app",
+      "expect": "La app abre en su dirección"
+    },
+    {
+      "id": "usar",
+      "kind": "e2e",
+      "target": "app",
+      "expect": "La prueba del dueño funciona tras reiniciar la app",
+      "covers": [
+        "probar"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "app-odoo-20",
+  "title": "Odoo",
+  "agentUrl": "https://weppa.ai/d/app-odoo-20",
+  "agentPath": "generated/agent/app-odoo-20.md",
+  "agentPrompt": "Despliega Odoo con Weppa: https://weppa.ai/d/app-odoo-20",
+  "origin": "weppa-recipe",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "kind": "app",
+  "outcome": "Lleva ventas, facturas, inventario y clientes de tu negocio en un solo sistema.",
+  "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.solo-odoo-20",
+    "version": "1.0.0",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "generated/manifests/app-odoo-20/project.yaml",
+    "sha256": "6e252fa8c45136ba7b0032ee7814bf2624e3d67113fa0b58d3b4c12b832f9a92",
+    "files": [
+      {
+        "path": "project.yaml",
+        "bytes": 763,
+        "sha256": "419c54ebe7acf68ee95151211971798fc023872c548fee922f6c94793fa0d717"
+      }
+    ]
+  },
+  "inputs": {},
+  "secretNames": [],
+  "apps": [
+    {
+      "id": "app",
+      "recipe": "app-odoo-20"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [],
+  "steps": [
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "target": "app"
+    }
+  ],
+  "checks": [
+    {
+      "id": "abre",
+      "kind": "ready",
+      "target": "app",
+      "expect": "La app abre en su dirección"
+    },
+    {
+      "id": "usar",
+      "kind": "e2e",
+      "target": "app",
+      "expect": "La prueba del dueño funciona tras reiniciar la app",
+      "covers": [
+        "probar"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+apiVersion: 'weppa.co/v1alpha2'
+kind: 'Project'
+metadata:
+  name: 'weppa.solo-wordpress'
+  version: '1.0.0'
+  card:
+    outcome: 'Crea tu sitio web o tu blog con el gestor de contenidos más usado del mundo.'
+    use_when: 'Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes'
+spec:
+  apps:
+    app:
+      template: 'wordpress'
+      digest: 'sha256:5514072bf6fadd563e98959724880fbc0afb99455a8644e878d373aabf7706d5'
+  links: []
+  steps:
+    - id: 'probar'
+      who: 'owner'
+      target: 'app'
+      do: 'test'
+      text: 'Abrir la app y hacer una prueba corta'
+  checks:
+    - id: 'abre'
+      kind: 'ready'
+      target: 'app'
+      expect: 'La app abre en su dirección'
+    - id: 'usar'
+      kind: 'e2e'
+      target: 'app'
+      expect: 'La prueba del dueño funciona tras reiniciar la app'
+      covers:
+        - 'probar'

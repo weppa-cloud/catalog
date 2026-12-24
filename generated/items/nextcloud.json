@@ -1,0 +1,67 @@
+{
+  "id": "nextcloud",
+  "title": "Nextcloud",
+  "agentUrl": "https://weppa.ai/d/nextcloud",
+  "agentPath": "generated/agent/nextcloud.md",
+  "agentPrompt": "Despliega Nextcloud con Weppa: https://weppa.ai/d/nextcloud",
+  "origin": "community-template",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "kind": "app",
+  "outcome": "Guarda, comparte y edita tus archivos con tu equipo desde el navegador, con calendario y contactos.",
+  "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.solo-nextcloud",
+    "version": "1.0.0",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "generated/manifests/nextcloud/project.yaml",
+    "sha256": "487a27763fd342cfd2cb6f9bbdf608bcb91a12d5a11c98cade0a8bb18ed7326e",
+    "files": [
+      {
+        "path": "project.yaml",
+        "bytes": 873,
+        "sha256": "091908a6bd9853f9845bebb2a85292166870585bb2e8106708cbe2570b4b0265"
+      }
+    ]
+  },
+  "inputs": {},
+  "secretNames": [],
+  "apps": [
+    {
+      "id": "app",
+      "template": "nextcloud"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [],
+  "steps": [
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "target": "app"
+    }
+  ],
+  "checks": [
+    {
+      "id": "abre",
+      "kind": "ready",
+      "target": "app",
+      "expect": "La app abre en su dirección"
+    },
+    {
+      "id": "usar",
+      "kind": "e2e",
+      "target": "app",
+      "expect": "La prueba del dueño funciona tras reiniciar la app",
+      "covers": [
+        "probar"
+      ]
+    }
+  ]
+}

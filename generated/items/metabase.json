@@ -1,0 +1,67 @@
+{
+  "id": "metabase",
+  "title": "Metabase",
+  "agentUrl": "https://weppa.ai/d/metabase",
+  "agentPath": "generated/agent/metabase.md",
+  "agentPrompt": "Despliega Metabase con Weppa: https://weppa.ai/d/metabase",
+  "origin": "community-template",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "kind": "app",
+  "outcome": "Arma tableros y reportes con los datos de tu negocio, sin escribir código.",
+  "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.solo-metabase",
+    "version": "1.0.0",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "generated/manifests/metabase/project.yaml",
+    "sha256": "b0df739d2d2932f01b160a08eb40937f636baed0611fb34b3a41c9e1ef02f47d",
+    "files": [
+      {
+        "path": "project.yaml",
+        "bytes": 847,
+        "sha256": "118c50508061d4fa479fa46c99452ebf0a932357a54f6e15885de5f53ac8598c"
+      }
+    ]
+  },
+  "inputs": {},
+  "secretNames": [],
+  "apps": [
+    {
+      "id": "app",
+      "template": "metabase"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [],
+  "steps": [
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "target": "app"
+    }
+  ],
+  "checks": [
+    {
+      "id": "abre",
+      "kind": "ready",
+      "target": "app",
+      "expect": "La app abre en su dirección"
+    },
+    {
+      "id": "usar",
+      "kind": "e2e",
+      "target": "app",
+      "expect": "La prueba del dueño funciona tras reiniciar la app",
+      "covers": [
+        "probar"
+      ]
+    }
+  ]
+}

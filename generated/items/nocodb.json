@@ -1,0 +1,67 @@
+{
+  "id": "nocodb",
+  "title": "NocoDB",
+  "agentUrl": "https://weppa.ai/d/nocodb",
+  "agentPath": "generated/agent/nocodb.md",
+  "agentPrompt": "Despliega NocoDB con Weppa: https://weppa.ai/d/nocodb",
+  "origin": "community-template",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "kind": "app",
+  "outcome": "Organiza tus datos en tablas que se ven y se editan como una hoja de cálculo, con vistas, formularios y API.",
+  "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.solo-nocodb",
+    "version": "1.0.0",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "generated/manifests/nocodb/project.yaml",
+    "sha256": "8b8ccd2a6209ea0b745806fb5dd2b40d65d8f7787da57879801cf928c0333ad4",
+    "files": [
+      {
+        "path": "project.yaml",
+        "bytes": 877,
+        "sha256": "7858b4151149ad167f33a52ae40b7aab8d59c0efea4bf587e0f6a1aca07043b9"
+      }
+    ]
+  },
+  "inputs": {},
+  "secretNames": [],
+  "apps": [
+    {
+      "id": "app",
+      "template": "nocodb"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [],
+  "steps": [
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "target": "app"
+    }
+  ],
+  "checks": [
+    {
+      "id": "abre",
+      "kind": "ready",
+      "target": "app",
+      "expect": "La app abre en su dirección"
+    },
+    {
+      "id": "usar",
+      "kind": "e2e",
+      "target": "app",
+      "expect": "La prueba del dueño funciona tras reiniciar la app",
+      "covers": [
+        "probar"
+      ]
+    }
+  ]
+}

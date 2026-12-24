@@ -1,0 +1,67 @@
+{
+  "id": "langflow",
+  "title": "Langflow",
+  "agentUrl": "https://weppa.ai/d/langflow",
+  "agentPath": "generated/agent/langflow.md",
+  "agentPrompt": "Despliega Langflow con Weppa: https://weppa.ai/d/langflow",
+  "origin": "community-template",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "kind": "app",
+  "outcome": "Diseña flujos y agentes de IA de forma visual y publícalos como una API para tus apps.",
+  "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.solo-langflow",
+    "version": "1.0.0",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "generated/manifests/langflow/project.yaml",
+    "sha256": "3cea25ff30947cb32eff316478b2cc14c35e2505946bd5d70b46a21fcf9bf5bc",
+    "files": [
+      {
+        "path": "project.yaml",
+        "bytes": 860,
+        "sha256": "41e06f88b76f489034f837f57900ca39665cd4898fbcbd770cd6ecb743a2f772"
+      }
+    ]
+  },
+  "inputs": {},
+  "secretNames": [],
+  "apps": [
+    {
+      "id": "app",
+      "template": "langflow"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [],
+  "steps": [
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "target": "app"
+    }
+  ],
+  "checks": [
+    {
+      "id": "abre",
+      "kind": "ready",
+      "target": "app",
+      "expect": "La app abre en su dirección"
+    },
+    {
+      "id": "usar",
+      "kind": "e2e",
+      "target": "app",
+      "expect": "La prueba del dueño funciona tras reiniciar la app",
+      "covers": [
+        "probar"
+      ]
+    }
+  ]
+}

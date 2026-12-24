@@ -1,0 +1,67 @@
+{
+  "id": "ollama",
+  "title": "Ollama",
+  "agentUrl": "https://weppa.ai/d/ollama",
+  "agentPath": "generated/agent/ollama.md",
+  "agentPrompt": "Despliega Ollama con Weppa: https://weppa.ai/d/ollama",
+  "origin": "community-template",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "kind": "app",
+  "outcome": "Corre modelos de IA pequeños en tu propio espacio, sin GPU y sin enviar tus datos a otro proveedor.",
+  "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.solo-ollama",
+    "version": "1.0.0",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "generated/manifests/ollama/project.yaml",
+    "sha256": "13e3c76538f9804e96162a60bdff28c0b351b3fd7ee05fd3f340b8d20bc9183f",
+    "files": [
+      {
+        "path": "project.yaml",
+        "bytes": 868,
+        "sha256": "97d3cab1278f9c501d1dd6bf9dda29603dad35c53da0157378acd8f355a3070b"
+      }
+    ]
+  },
+  "inputs": {},
+  "secretNames": [],
+  "apps": [
+    {
+      "id": "app",
+      "template": "ollama"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [],
+  "steps": [
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "target": "app"
+    }
+  ],
+  "checks": [
+    {
+      "id": "abre",
+      "kind": "ready",
+      "target": "app",
+      "expect": "La app abre en su dirección"
+    },
+    {
+      "id": "usar",
+      "kind": "e2e",
+      "target": "app",
+      "expect": "La prueba del dueño funciona tras reiniciar la app",
+      "covers": [
+        "probar"
+      ]
+    }
+  ]
+}

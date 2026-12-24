@@ -1,0 +1,67 @@
+{
+  "id": "paperless-ngx",
+  "title": "Paperless-ngx",
+  "agentUrl": "https://weppa.ai/d/paperless-ngx",
+  "agentPath": "generated/agent/paperless-ngx.md",
+  "agentPrompt": "Despliega Paperless-ngx con Weppa: https://weppa.ai/d/paperless-ngx",
+  "origin": "community-template",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "kind": "app",
+  "outcome": "Escanea, ordena y busca tus documentos en un archivo digital, con reconocimiento de texto.",
+  "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.solo-paperless-ngx",
+    "version": "1.0.0",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "generated/manifests/paperless-ngx/project.yaml",
+    "sha256": "2a7493fd97884f3cfb12c83d30d1877c983ef73491efd0c0575a8b5c22cf15dd",
+    "files": [
+      {
+        "path": "project.yaml",
+        "bytes": 872,
+        "sha256": "42bfa43006617004eea418186c8091512436a20998f839b86d10c20ebf9a0654"
+      }
+    ]
+  },
+  "inputs": {},
+  "secretNames": [],
+  "apps": [
+    {
+      "id": "app",
+      "template": "paperless-ngx"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [],
+  "steps": [
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "target": "app"
+    }
+  ],
+  "checks": [
+    {
+      "id": "abre",
+      "kind": "ready",
+      "target": "app",
+      "expect": "La app abre en su dirección"
+    },
+    {
+      "id": "usar",
+      "kind": "e2e",
+      "target": "app",
+      "expect": "La prueba del dueño funciona tras reiniciar la app",
+      "covers": [
+        "probar"
+      ]
+    }
+  ]
+}

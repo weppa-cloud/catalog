@@ -1,0 +1,31 @@
+apiVersion: 'weppa.co/v1alpha2'
+kind: 'Project'
+metadata:
+  name: 'weppa.solo-docmost'
+  version: '1.0.0'
+  card:
+    outcome: 'Escribe la wiki y la documentación de tu equipo en espacios compartidos, con edición en tiempo real.'
+    use_when: 'Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes'
+spec:
+  apps:
+    app:
+      template: 'docmost'
+      digest: 'sha256:c3bdc84767de0fc9431763523636ddfd783c35c25ef7d4a3c95c064628e78d7a'
+  links: []
+  steps:
+    - id: 'probar'
+      who: 'owner'
+      target: 'app'
+      do: 'test'
+      text: 'Abrir la app y hacer una prueba corta'
+  checks:
+    - id: 'abre'
+      kind: 'ready'
+      target: 'app'
+      expect: 'La app abre en su dirección'
+    - id: 'usar'
+      kind: 'e2e'
+      target: 'app'
+      expect: 'La prueba del dueño funciona tras reiniciar la app'
+      covers:
+        - 'probar'

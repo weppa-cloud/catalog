@@ -1,0 +1,31 @@
+apiVersion: 'weppa.co/v1alpha2'
+kind: 'Project'
+metadata:
+  name: 'weppa.solo-kimai'
+  version: '1.0.0'
+  card:
+    outcome: 'Registra las horas de tu equipo por cliente y proyecto, y conviértelas en informes y facturas.'
+    use_when: 'Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes'
+spec:
+  apps:
+    app:
+      template: 'kimai'
+      digest: 'sha256:66538f228da652fb14ae5ec4046af76472200acc10c4c1825cf5cba4a3607a2b'
+  links: []
+  steps:
+    - id: 'probar'
+      who: 'owner'
+      target: 'app'
+      do: 'test'
+      text: 'Abrir la app y hacer una prueba corta'
+  checks:
+    - id: 'abre'
+      kind: 'ready'
+      target: 'app'
+      expect: 'La app abre en su dirección'
+    - id: 'usar'
+      kind: 'e2e'
+      target: 'app'
+      expect: 'La prueba del dueño funciona tras reiniciar la app'
+      covers:
+        - 'probar'

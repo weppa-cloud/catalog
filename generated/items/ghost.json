@@ -1,0 +1,67 @@
+{
+  "id": "ghost",
+  "title": "Ghost",
+  "agentUrl": "https://weppa.ai/d/ghost",
+  "agentPath": "generated/agent/ghost.md",
+  "agentPrompt": "Despliega Ghost con Weppa: https://weppa.ai/d/ghost",
+  "origin": "community-template",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "kind": "app",
+  "outcome": "Publica tu blog y envía tu boletín a tus suscriptores desde una plataforma hecha para escribir.",
+  "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.solo-ghost",
+    "version": "1.0.0",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "generated/manifests/ghost/project.yaml",
+    "sha256": "8cfd789d0d0afcfabf783238f24b2da224238f06402a5e409e34f30da311f4ca",
+    "files": [
+      {
+        "path": "project.yaml",
+        "bytes": 863,
+        "sha256": "e6082ebd038d9d67f5e86ed03f924ede2827eac73ccbf9642254f0ecddfd0dec"
+      }
+    ]
+  },
+  "inputs": {},
+  "secretNames": [],
+  "apps": [
+    {
+      "id": "app",
+      "template": "ghost"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [],
+  "steps": [
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "target": "app"
+    }
+  ],
+  "checks": [
+    {
+      "id": "abre",
+      "kind": "ready",
+      "target": "app",
+      "expect": "La app abre en su dirección"
+    },
+    {
+      "id": "usar",
+      "kind": "e2e",
+      "target": "app",
+      "expect": "La prueba del dueño funciona tras reiniciar la app",
+      "covers": [
+        "probar"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "kimai",
+  "title": "Kimai",
+  "agentUrl": "https://weppa.ai/d/kimai",
+  "agentPath": "generated/agent/kimai.md",
+  "agentPrompt": "Despliega Kimai con Weppa: https://weppa.ai/d/kimai",
+  "origin": "community-template",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "kind": "app",
+  "outcome": "Registra las horas de tu equipo por cliente y proyecto, y conviértelas en informes y facturas.",
+  "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.solo-kimai",
+    "version": "1.0.0",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "generated/manifests/kimai/project.yaml",
+    "sha256": "e31b1e005cce595b6cd68487de28688116256c6c9e95a13a6345ff34d7f330e9",
+    "files": [
+      {
+        "path": "project.yaml",
+        "bytes": 861,
+        "sha256": "3e4417e58e7fa958de1d7b65e4f6d1482ed03702783f2a20cf2d773decc5d352"
+      }
+    ]
+  },
+  "inputs": {},
+  "secretNames": [],
+  "apps": [
+    {
+      "id": "app",
+      "template": "kimai"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [],
+  "steps": [
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "target": "app"
+    }
+  ],
+  "checks": [
+    {
+      "id": "abre",
+      "kind": "ready",
+      "target": "app",
+      "expect": "La app abre en su dirección"
+    },
+    {
+      "id": "usar",
+      "kind": "e2e",
+      "target": "app",
+      "expect": "La prueba del dueño funciona tras reiniciar la app",
+      "covers": [
+        "probar"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "docmost",
+  "title": "Docmost",
+  "agentUrl": "https://weppa.ai/d/docmost",
+  "agentPath": "generated/agent/docmost.md",
+  "agentPrompt": "Despliega Docmost con Weppa: https://weppa.ai/d/docmost",
+  "origin": "community-template",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "kind": "app",
+  "outcome": "Escribe la wiki y la documentación de tu equipo en espacios compartidos, con edición en tiempo real.",
+  "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.solo-docmost",
+    "version": "1.0.0",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "generated/manifests/docmost/project.yaml",
+    "sha256": "e4e30459d3d438f24bbb1fdadcbdc434a744fec98ae8c633125d5338d1e2c5bd",
+    "files": [
+      {
+        "path": "project.yaml",
+        "bytes": 872,
+        "sha256": "323b6e0ddee765c3226649139fe3cc9abab057e0b2242aa49abe02d4c90f5b45"
+      }
+    ]
+  },
+  "inputs": {},
+  "secretNames": [],
+  "apps": [
+    {
+      "id": "app",
+      "template": "docmost"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [],
+  "steps": [
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "target": "app"
+    }
+  ],
+  "checks": [
+    {
+      "id": "abre",
+      "kind": "ready",
+      "target": "app",
+      "expect": "La app abre en su dirección"
+    },
+    {
+      "id": "usar",
+      "kind": "e2e",
+      "target": "app",
+      "expect": "La prueba del dueño funciona tras reiniciar la app",
+      "covers": [
+        "probar"
+      ]
+    }
+  ]
+}

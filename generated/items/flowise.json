@@ -1,0 +1,67 @@
+{
+  "id": "flowise",
+  "title": "Flowise",
+  "agentUrl": "https://weppa.ai/d/flowise",
+  "agentPath": "generated/agent/flowise.md",
+  "agentPrompt": "Despliega Flowise con Weppa: https://weppa.ai/d/flowise",
+  "origin": "community-template",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "kind": "app",
+  "outcome": "Arma agentes y flujos con IA arrastrando bloques, conectados al proveedor de IA que elijas.",
+  "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.solo-flowise",
+    "version": "1.0.0",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "generated/manifests/flowise/project.yaml",
+    "sha256": "11dbc34616ef69f56cba1781c10d9b33a84eb96d58f3f1adb0347fb28e1c7764",
+    "files": [
+      {
+        "path": "project.yaml",
+        "bytes": 861,
+        "sha256": "bddb9c5e03af3260e45f6c743f0b00b49237aa9086bf77ac7a9be07068830020"
+      }
+    ]
+  },
+  "inputs": {},
+  "secretNames": [],
+  "apps": [
+    {
+      "id": "app",
+      "template": "flowise"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [],
+  "steps": [
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "target": "app"
+    }
+  ],
+  "checks": [
+    {
+      "id": "abre",
+      "kind": "ready",
+      "target": "app",
+      "expect": "La app abre en su dirección"
+    },
+    {
+      "id": "usar",
+      "kind": "e2e",
+      "target": "app",
+      "expect": "La prueba del dueño funciona tras reiniciar la app",
+      "covers": [
+        "probar"
+      ]
+    }
+  ]
+}

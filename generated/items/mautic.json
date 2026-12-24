@@ -1,0 +1,67 @@
+{
+  "id": "mautic",
+  "title": "Mautic",
+  "agentUrl": "https://weppa.ai/d/mautic",
+  "agentPath": "generated/agent/mautic.md",
+  "agentPrompt": "Despliega Mautic con Weppa: https://weppa.ai/d/mautic",
+  "origin": "community-template",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "kind": "app",
+  "outcome": "Automatiza tu marketing: segmenta contactos, arma campañas y mide formularios y páginas de tu sitio.",
+  "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.solo-mautic",
+    "version": "1.0.0",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "generated/manifests/mautic/project.yaml",
+    "sha256": "5a8e322d4d05434400b59d907dd1a74f4addeb0b97750baec1fe62c38ba5b2c6",
+    "files": [
+      {
+        "path": "project.yaml",
+        "bytes": 870,
+        "sha256": "fb6b2b138a7fcc2c449b6823872a532d33357d1c3d45f79a4b35ba72b9e7ccf3"
+      }
+    ]
+  },
+  "inputs": {},
+  "secretNames": [],
+  "apps": [
+    {
+      "id": "app",
+      "template": "mautic"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [],
+  "steps": [
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "target": "app"
+    }
+  ],
+  "checks": [
+    {
+      "id": "abre",
+      "kind": "ready",
+      "target": "app",
+      "expect": "La app abre en su dirección"
+    },
+    {
+      "id": "usar",
+      "kind": "e2e",
+      "target": "app",
+      "expect": "La prueba del dueño funciona tras reiniciar la app",
+      "covers": [
+        "probar"
+      ]
+    }
+  ]
+}

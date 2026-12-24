@@ -1,0 +1,67 @@
+{
+  "id": "uptime-kuma",
+  "title": "Uptime Kuma",
+  "agentUrl": "https://weppa.ai/d/uptime-kuma",
+  "agentPath": "generated/agent/uptime-kuma.md",
+  "agentPrompt": "Despliega Uptime Kuma con Weppa: https://weppa.ai/d/uptime-kuma",
+  "origin": "community-template",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "kind": "app",
+  "outcome": "Vigila que tus sitios y servicios respondan y recibe un aviso en cuanto alguno se caiga.",
+  "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.solo-uptime-kuma",
+    "version": "1.0.0",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "generated/manifests/uptime-kuma/project.yaml",
+    "sha256": "24446f11624f16f68c1afae62c502bfe3760c15c6474a9eb59cca42b0767d9c3",
+    "files": [
+      {
+        "path": "project.yaml",
+        "bytes": 866,
+        "sha256": "b1605987e0f097322d06bf923d0331c1ece8041c0df172f06a56f4b9557b6955"
+      }
+    ]
+  },
+  "inputs": {},
+  "secretNames": [],
+  "apps": [
+    {
+      "id": "app",
+      "template": "uptime-kuma"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [],
+  "steps": [
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "target": "app"
+    }
+  ],
+  "checks": [
+    {
+      "id": "abre",
+      "kind": "ready",
+      "target": "app",
+      "expect": "La app abre en su dirección"
+    },
+    {
+      "id": "usar",
+      "kind": "e2e",
+      "target": "app",
+      "expect": "La prueba del dueño funciona tras reiniciar la app",
+      "covers": [
+        "probar"
+      ]
+    }
+  ]
+}

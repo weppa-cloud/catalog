@@ -1,0 +1,67 @@
+{
+  "id": "listmonk",
+  "title": "listmonk",
+  "agentUrl": "https://weppa.ai/d/listmonk",
+  "agentPath": "generated/agent/listmonk.md",
+  "agentPrompt": "Despliega listmonk con Weppa: https://weppa.ai/d/listmonk",
+  "origin": "community-template",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "kind": "app",
+  "outcome": "Gestiona tus listas de suscriptores y envía boletines y campañas de correo con estadísticas.",
+  "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.solo-listmonk",
+    "version": "1.0.0",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "generated/manifests/listmonk/project.yaml",
+    "sha256": "db4544120696f7bee241212271e29a1feeeba117e8a6d9989b0c49939d82839d",
+    "files": [
+      {
+        "path": "project.yaml",
+        "bytes": 867,
+        "sha256": "82cbfbb3e7d01869afc4df1384c9e765f7c646d71550f4ee682a5ae10d70c1d8"
+      }
+    ]
+  },
+  "inputs": {},
+  "secretNames": [],
+  "apps": [
+    {
+      "id": "app",
+      "template": "listmonk"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [],
+  "steps": [
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "target": "app"
+    }
+  ],
+  "checks": [
+    {
+      "id": "abre",
+      "kind": "ready",
+      "target": "app",
+      "expect": "La app abre en su dirección"
+    },
+    {
+      "id": "usar",
+      "kind": "e2e",
+      "target": "app",
+      "expect": "La prueba del dueño funciona tras reiniciar la app",
+      "covers": [
+        "probar"
+      ]
+    }
+  ]
+}

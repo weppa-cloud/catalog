@@ -1,0 +1,67 @@
+{
+  "id": "wordpress",
+  "title": "WordPress",
+  "agentUrl": "https://weppa.ai/d/wordpress",
+  "agentPath": "generated/agent/wordpress.md",
+  "agentPrompt": "Despliega WordPress con Weppa: https://weppa.ai/d/wordpress",
+  "origin": "community-template",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "kind": "app",
+  "outcome": "Crea tu sitio web o tu blog con el gestor de contenidos más usado del mundo.",
+  "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.solo-wordpress",
+    "version": "1.0.0",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "generated/manifests/wordpress/project.yaml",
+    "sha256": "bdd18f1693a88792809d331bb63dd15b14f6be3009c1af19c80e0dce17acc439",
+    "files": [
+      {
+        "path": "project.yaml",
+        "bytes": 851,
+        "sha256": "9d0641d79dd17ecb9a379115db230126f11985785acebd217dd071c062ac6da5"
+      }
+    ]
+  },
+  "inputs": {},
+  "secretNames": [],
+  "apps": [
+    {
+      "id": "app",
+      "template": "wordpress"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [],
+  "steps": [
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "target": "app"
+    }
+  ],
+  "checks": [
+    {
+      "id": "abre",
+      "kind": "ready",
+      "target": "app",
+      "expect": "La app abre en su dirección"
+    },
+    {
+      "id": "usar",
+      "kind": "e2e",
+      "target": "app",
+      "expect": "La prueba del dueño funciona tras reiniciar la app",
+      "covers": [
+        "probar"
+      ]
+    }
+  ]
+}

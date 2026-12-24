@@ -1,0 +1,67 @@
+{
+  "id": "app-hermes",
+  "title": "Hermes",
+  "agentUrl": "https://weppa.ai/d/app-hermes",
+  "agentPath": "generated/agent/app-hermes.md",
+  "agentPrompt": "Despliega Hermes con Weppa: https://weppa.ai/d/app-hermes",
+  "origin": "weppa-recipe",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "kind": "app",
+  "outcome": "Tu asistente de inteligencia artificial con memoria, herramientas y tareas programadas, accesible desde la web",
+  "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.solo-hermes",
+    "version": "1.0.0",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "generated/manifests/app-hermes/project.yaml",
+    "sha256": "7fcdd29b12a541245e9ae0937f1acddaf0f7e27491212c3f69898351bfc8b521",
+    "files": [
+      {
+        "path": "project.yaml",
+        "bytes": 792,
+        "sha256": "e142a897305a38ffe9572de919406b33aa87ef2996c8a5679b599d4432e6d3f1"
+      }
+    ]
+  },
+  "inputs": {},
+  "secretNames": [],
+  "apps": [
+    {
+      "id": "app",
+      "recipe": "app-hermes"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [],
+  "steps": [
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "target": "app"
+    }
+  ],
+  "checks": [
+    {
+      "id": "abre",
+      "kind": "ready",
+      "target": "app",
+      "expect": "La app abre en su dirección"
+    },
+    {
+      "id": "usar",
+      "kind": "e2e",
+      "target": "app",
+      "expect": "La prueba del dueño funciona tras reiniciar la app",
+      "covers": [
+        "probar"
+      ]
+    }
+  ]
+}

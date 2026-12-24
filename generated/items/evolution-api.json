@@ -1,0 +1,67 @@
+{
+  "id": "evolution-api",
+  "title": "Evolution API",
+  "agentUrl": "https://weppa.ai/d/evolution-api",
+  "agentPath": "generated/agent/evolution-api.md",
+  "agentPrompt": "Despliega Evolution API con Weppa: https://weppa.ai/d/evolution-api",
+  "origin": "community-template",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "kind": "app",
+  "outcome": "API de WhatsApp para tus automatizaciones.",
+  "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.solo-evolution-api",
+    "version": "1.0.0",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "generated/manifests/evolution-api/project.yaml",
+    "sha256": "b053d93d53b3818ef665afccb4bc3c6018bbedb11afdfffaae62f92855a1791f",
+    "files": [
+      {
+        "path": "project.yaml",
+        "bytes": 824,
+        "sha256": "cb9faa25529d905a42dca3654049c59c0fe012b9d57256344b3123805c345565"
+      }
+    ]
+  },
+  "inputs": {},
+  "secretNames": [],
+  "apps": [
+    {
+      "id": "app",
+      "template": "evolution-api"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [],
+  "steps": [
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "target": "app"
+    }
+  ],
+  "checks": [
+    {
+      "id": "abre",
+      "kind": "ready",
+      "target": "app",
+      "expect": "La app abre en su dirección"
+    },
+    {
+      "id": "usar",
+      "kind": "e2e",
+      "target": "app",
+      "expect": "La prueba del dueño funciona tras reiniciar la app",
+      "covers": [
+        "probar"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "waha",
+  "title": "WAHA",
+  "agentUrl": "https://weppa.ai/d/waha",
+  "agentPath": "generated/agent/waha.md",
+  "agentPrompt": "Despliega WAHA con Weppa: https://weppa.ai/d/waha",
+  "origin": "community-template",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "kind": "app",
+  "outcome": "Conecta WhatsApp a tus sistemas con una API HTTP.",
+  "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.solo-waha",
+    "version": "1.0.0",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "generated/manifests/waha/project.yaml",
+    "sha256": "70c821e3f7d01128b45972df39c2e01f793e32cc1bbdb92222867ce0a09e1582",
+    "files": [
+      {
+        "path": "project.yaml",
+        "bytes": 813,
+        "sha256": "3188845c79abc676f5ae38483b3e6358654515b41913554a1b5cfe8ef5b48b80"
+      }
+    ]
+  },
+  "inputs": {},
+  "secretNames": [],
+  "apps": [
+    {
+      "id": "app",
+      "template": "waha"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [],
+  "steps": [
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "target": "app"
+    }
+  ],
+  "checks": [
+    {
+      "id": "abre",
+      "kind": "ready",
+      "target": "app",
+      "expect": "La app abre en su dirección"
+    },
+    {
+      "id": "usar",
+      "kind": "e2e",
+      "target": "app",
+      "expect": "La prueba del dueño funciona tras reiniciar la app",
+      "covers": [
+        "probar"
+      ]
+    }
+  ]
+}

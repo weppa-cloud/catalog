@@ -1,0 +1,67 @@
+{
+  "id": "dolibarr",
+  "title": "Dolibarr",
+  "agentUrl": "https://weppa.ai/d/dolibarr",
+  "agentPath": "generated/agent/dolibarr.md",
+  "agentPrompt": "Despliega Dolibarr con Weppa: https://weppa.ai/d/dolibarr",
+  "origin": "community-template",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "kind": "app",
+  "outcome": "Lleva clientes, presupuestos, facturas, stock y proyectos de tu pequeña empresa en un solo ERP y CRM.",
+  "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.solo-dolibarr",
+    "version": "1.0.0",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "generated/manifests/dolibarr/project.yaml",
+    "sha256": "d021daf744bb938425b40ec683792cc5bdaa62e5c4f5e4534870435944470d32",
+    "files": [
+      {
+        "path": "project.yaml",
+        "bytes": 874,
+        "sha256": "fb9bd2035de5afe72cd0ac90f3d96163387a519b3b8c023de67c2dae12819cdf"
+      }
+    ]
+  },
+  "inputs": {},
+  "secretNames": [],
+  "apps": [
+    {
+      "id": "app",
+      "template": "dolibarr"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [],
+  "steps": [
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "target": "app"
+    }
+  ],
+  "checks": [
+    {
+      "id": "abre",
+      "kind": "ready",
+      "target": "app",
+      "expect": "La app abre en su dirección"
+    },
+    {
+      "id": "usar",
+      "kind": "e2e",
+      "target": "app",
+      "expect": "La prueba del dueño funciona tras reiniciar la app",
+      "covers": [
+        "probar"
+      ]
+    }
+  ]
+}

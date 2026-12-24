@@ -1,0 +1,67 @@
+{
+  "id": "postiz",
+  "title": "Postiz",
+  "agentUrl": "https://weppa.ai/d/postiz",
+  "agentPath": "generated/agent/postiz.md",
+  "agentPrompt": "Despliega Postiz con Weppa: https://weppa.ai/d/postiz",
+  "origin": "community-template",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "kind": "app",
+  "outcome": "Programa y publica en tus redes sociales desde un solo lugar, con tu equipo.",
+  "useWhen": "Solo necesitas esta app, o quieres sumarla a un proyecto que ya tienes",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "recommendedEngine": null,
+  "manifest": {
+    "name": "weppa.solo-postiz",
+    "version": "1.0.0",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.4.0",
+    "path": "generated/manifests/postiz/project.yaml",
+    "sha256": "ee985ad04775921ad16395a98cfa799c8322529528440185e6c7de65fc47440a",
+    "files": [
+      {
+        "path": "project.yaml",
+        "bytes": 844,
+        "sha256": "960199bd7c022a1c010415561e93f53e84d087b54d6303976b1cd2f35d1de8d8"
+      }
+    ]
+  },
+  "inputs": {},
+  "secretNames": [],
+  "apps": [
+    {
+      "id": "app",
+      "template": "postiz"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [],
+  "steps": [
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "target": "app"
+    }
+  ],
+  "checks": [
+    {
+      "id": "abre",
+      "kind": "ready",
+      "target": "app",
+      "expect": "La app abre en su dirección"
+    },
+    {
+      "id": "usar",
+      "kind": "e2e",
+      "target": "app",
+      "expect": "La prueba del dueño funciona tras reiniciar la app",
+      "covers": [
+        "probar"
+      ]
+    }
+  ]
+}
