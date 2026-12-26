@@ -38,7 +38,12 @@
     "order": 4,
     "categories": [
       "Facturación y finanzas"
-    ]
+    ],
+    "nodes": {
+      "erp": {
+        "name": "Odoo"
+      }
+    }
   },
   "categories": [
     "Facturación y finanzas"
@@ -72,7 +77,7 @@
       {
         "id": "erp",
         "family": "app",
-        "name": "Prueba la factura electrónica en Odoo",
+        "name": "Odoo",
         "recipe": "app-odoo-20"
       }
     ],

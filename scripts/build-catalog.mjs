@@ -59,10 +59,7 @@ function buildGraph(id, title, spec) {
   };
   const pieceList = [
     ...apps.map(([pieceId, {recipe, template}]) => {
-      // Solo la app propia no dice qué es la pieza: ahí la ficha puede declararlo.
-      const declared = texts.nodes?.[pieceId]?.family;
-      if (declared && recipe !== 'app-custom') throw new Error(`assets/web.json: ${id} ${pieceId} toma la familia de su receta`);
-      const family = declared ?? families[recipe ?? template];
+      const family = families[recipe ?? template];
       if (!family) throw new Error(`Receta sin familia en assets/families.json: ${recipe ?? template}`);
       return piece(pieceId, family, recipe ? {recipe} : {template});
     }),
@@ -71,7 +68,9 @@ function buildGraph(id, title, spec) {
   ];
   const known = new Set(pieceList.map((one) => one.id));
   const drawn = links.filter((link) => DRAWN.includes(link.type));
-  const connections = drawn.map(({id: linkId, from, to, type, via}) => {
+  // Las conexiones salen en el orden en que la ficha escribe sus textos.
+  const order = Object.keys(texts.links ?? {});
+  const connections = drawn.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id)).map(({id: linkId, from, to, type, via}) => {
     const purpose = texts.links?.[linkId];
     if (!linkId || !known.has(from) || !known.has(to)) throw new Error(`Conexión inválida: ${id} ${linkId}`);
     if (typeof purpose !== 'string' || !purpose.trim()) throw new Error(`Falta web.links.${linkId} en ${id}`);
@@ -79,7 +78,7 @@ function buildGraph(id, title, spec) {
   });
   const extra = Object.keys(texts.links ?? {}).filter((linkId) => !drawn.some((link) => link.id === linkId));
   if (extra.length) throw new Error(`assets/web.json: ${id} no tiene las conexiones ${extra}`);
-  const current = {pieces: [...known], connections: connections.map((one) => one.id)};
+  const current = {pieces: [...known].sort(), connections: connections.map((one) => one.id).sort()};
   if (JSON.stringify(current) !== JSON.stringify(lockedIds[id])) {
     throw new Error(`Los ids de ${id} no coinciden con assets/ids.json. No renombres ids publicados. Actual: ${JSON.stringify(current)}`);
   }

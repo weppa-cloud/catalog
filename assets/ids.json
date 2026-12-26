@@ -10,8 +10,8 @@
   },
   "m2-front-api-postgres": {
     "pieces": [
-      "web",
-      "base"
+      "base",
+      "web"
     ],
     "connections": [
       "web-calls-base"
@@ -19,8 +19,8 @@
   },
   "m5-agente-postgres-colas": {
     "pieces": [
-      "base",
-      "api"
+      "api",
+      "base"
     ],
     "connections": [
       "calls-base"
@@ -33,8 +33,8 @@
       "openai"
     ],
     "connections": [
-      "flujos-calls-bandeja",
       "bandeja-notifies-flujos",
+      "flujos-calls-bandeja",
       "flujos-egress-openai"
     ]
   },
@@ -46,8 +46,8 @@
   },
   "sitio-con-avisos": {
     "pieces": [
-      "sitio",
-      "avisos"
+      "avisos",
+      "sitio"
     ],
     "connections": [
       "sitio-notifies-avisos"
@@ -55,22 +55,22 @@
   },
   "whatsapp-ia-pedidos": {
     "pieces": [
-      "bandeja",
-      "whatsapp",
-      "erp",
       "asistente",
-      "whatsapp-web",
+      "bandeja",
+      "erp",
       "hojas",
-      "openai"
+      "openai",
+      "whatsapp",
+      "whatsapp-web"
     ],
     "connections": [
-      "whatsapp-calls-bandeja",
-      "bandeja-notifies-whatsapp",
-      "bandeja-notifies-asistente",
       "asistente-calls-bandeja",
       "asistente-calls-erp",
       "asistente-egress-hoja",
       "asistente-egress-openai",
+      "bandeja-notifies-asistente",
+      "bandeja-notifies-whatsapp",
+      "whatsapp-calls-bandeja",
       "whatsapp-egress-whatsapp-web"
     ]
   },

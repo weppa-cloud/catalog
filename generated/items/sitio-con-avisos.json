@@ -57,7 +57,7 @@
       "Ventas y clientes"
     ],
     "links": {
-      "sitio-notifies-avisos": "El sitio avisa cuando alguien envía el formulario"
+      "sitio-notifies-avisos": "Tu sitio te avisa por correo cuando alguien envía el formulario"
     }
   },
   "categories": [
@@ -113,7 +113,7 @@
         "to": "avisos",
         "type": "notifies",
         "via": "public-url",
-        "purpose": "El sitio avisa cuando alguien envía el formulario"
+        "purpose": "Tu sitio te avisa por correo cuando alguien envía el formulario"
       }
     ]
   },

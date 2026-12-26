@@ -58,8 +58,7 @@
       },
       "web": {
         "name": "Tu app",
-        "description": "La página y el ingreso",
-        "family": "sitio"
+        "description": "La página y el ingreso"
       }
     },
     "asks": [
@@ -71,7 +70,7 @@
       "Datos"
     ],
     "links": {
-      "calls-base": "La aplicación guarda y lee cuentas y datos en PostgreSQL"
+      "calls-base": "Tu app guarda y lee cuentas y datos en PostgreSQL"
     }
   },
   "m2-front-api-postgres": {
@@ -86,8 +85,7 @@
     "nodes": {
       "web": {
         "name": "Web y API",
-        "description": "La página, las cuentas y los archivos",
-        "family": "sitio"
+        "description": "La página, las cuentas y los archivos"
       },
       "base": {
         "name": "PostgreSQL",
@@ -102,7 +100,7 @@
       "Datos"
     ],
     "links": {
-      "web-calls-base": "La aplicación guarda y lee cuentas y datos en PostgreSQL"
+      "web-calls-base": "Web y API guarda y lee cuentas y datos en PostgreSQL"
     }
   },
   "m5-agente-postgres-colas": {
@@ -120,8 +118,7 @@
       },
       "api": {
         "name": "Tu API",
-        "description": "Recibe los trabajos y los hace",
-        "family": "auto"
+        "description": "Recibe los trabajos y los hace"
       }
     },
     "asks": [
@@ -133,7 +130,7 @@
       "IA y agentes"
     ],
     "links": {
-      "calls-base": "El agente guarda y lee su cola de trabajos en PostgreSQL"
+      "calls-base": "Tu API guarda y lee su cola de trabajos en PostgreSQL"
     }
   },
   "n8n-atencion": {
@@ -181,7 +178,12 @@
     "order": 4,
     "categories": [
       "Facturación y finanzas"
-    ]
+    ],
+    "nodes": {
+      "erp": {
+        "name": "Odoo"
+      }
+    }
   },
   "payload": {
     "profiles": [
@@ -239,7 +241,7 @@
       "Ventas y clientes"
     ],
     "links": {
-      "sitio-notifies-avisos": "El sitio avisa cuando alguien envía el formulario"
+      "sitio-notifies-avisos": "Tu sitio te avisa por correo cuando alguien envía el formulario"
     }
   },
   "whatsapp-ia-pedidos": {
@@ -290,14 +292,14 @@
       "Ventas y clientes"
     ],
     "links": {
+      "whatsapp-egress-whatsapp-web": "Evolution API envía y recibe los mensajes de tu número",
       "whatsapp-calls-bandeja": "Evolution API entrega en Chatwoot los mensajes de WhatsApp",
-      "bandeja-notifies-whatsapp": "Chatwoot avisa a Evolution API para enviar las respuestas",
       "bandeja-notifies-asistente": "Chatwoot avisa al asistente cuando escribe un cliente",
-      "asistente-calls-bandeja": "El asistente responde y pasa a una persona en Chatwoot",
-      "asistente-calls-erp": "El asistente consulta productos y crea cotizaciones en Odoo",
       "asistente-egress-hoja": "El asistente lee tus preguntas y reglas en la hoja de Google",
       "asistente-egress-openai": "El asistente pide a OpenAI que redacte la respuesta",
-      "whatsapp-egress-whatsapp-web": "Evolution API envía y recibe los mensajes de tu número"
+      "asistente-calls-erp": "El asistente consulta productos y crea cotizaciones en Odoo",
+      "asistente-calls-bandeja": "El asistente responde y pasa a una persona en Chatwoot",
+      "bandeja-notifies-whatsapp": "Chatwoot avisa a Evolution API para enviar las respuestas"
     }
   },
   "app-odoo-20": {

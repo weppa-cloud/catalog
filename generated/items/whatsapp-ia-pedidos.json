@@ -81,14 +81,14 @@
       "Ventas y clientes"
     ],
     "links": {
+      "whatsapp-egress-whatsapp-web": "Evolution API envía y recibe los mensajes de tu número",
       "whatsapp-calls-bandeja": "Evolution API entrega en Chatwoot los mensajes de WhatsApp",
-      "bandeja-notifies-whatsapp": "Chatwoot avisa a Evolution API para enviar las respuestas",
       "bandeja-notifies-asistente": "Chatwoot avisa al asistente cuando escribe un cliente",
-      "asistente-calls-bandeja": "El asistente responde y pasa a una persona en Chatwoot",
-      "asistente-calls-erp": "El asistente consulta productos y crea cotizaciones en Odoo",
       "asistente-egress-hoja": "El asistente lee tus preguntas y reglas en la hoja de Google",
       "asistente-egress-openai": "El asistente pide a OpenAI que redacte la respuesta",
-      "whatsapp-egress-whatsapp-web": "Evolution API envía y recibe los mensajes de tu número"
+      "asistente-calls-erp": "El asistente consulta productos y crea cotizaciones en Odoo",
+      "asistente-calls-bandeja": "El asistente responde y pasa a una persona en Chatwoot",
+      "bandeja-notifies-whatsapp": "Chatwoot avisa a Evolution API para enviar las respuestas"
     }
   },
   "categories": [
@@ -177,6 +177,13 @@
     ],
     "connections": [
       {
+        "id": "whatsapp-egress-whatsapp-web",
+        "from": "whatsapp",
+        "to": "whatsapp-web",
+        "type": "egress",
+        "purpose": "Evolution API envía y recibe los mensajes de tu número"
+      },
+      {
         "id": "whatsapp-calls-bandeja",
         "from": "whatsapp",
         "to": "bandeja",
@@ -185,36 +192,12 @@
         "purpose": "Evolution API entrega en Chatwoot los mensajes de WhatsApp"
       },
       {
-        "id": "bandeja-notifies-whatsapp",
-        "from": "bandeja",
-        "to": "whatsapp",
-        "type": "notifies",
-        "via": "public-url",
-        "purpose": "Chatwoot avisa a Evolution API para enviar las respuestas"
-      },
-      {
         "id": "bandeja-notifies-asistente",
         "from": "bandeja",
         "to": "asistente",
         "type": "notifies",
         "via": "automations",
         "purpose": "Chatwoot avisa al asistente cuando escribe un cliente"
-      },
-      {
-        "id": "asistente-calls-bandeja",
-        "from": "asistente",
-        "to": "bandeja",
-        "type": "calls",
-        "via": "automations",
-        "purpose": "El asistente responde y pasa a una persona en Chatwoot"
-      },
-      {
-        "id": "asistente-calls-erp",
-        "from": "asistente",
-        "to": "erp",
-        "type": "calls",
-        "via": "automations",
-        "purpose": "El asistente consulta productos y crea cotizaciones en Odoo"
       },
       {
         "id": "asistente-egress-hoja",
@@ -231,11 +214,28 @@
         "purpose": "El asistente pide a OpenAI que redacte la respuesta"
       },
       {
-        "id": "whatsapp-egress-whatsapp-web",
-        "from": "whatsapp",
-        "to": "whatsapp-web",
-        "type": "egress",
-        "purpose": "Evolution API envía y recibe los mensajes de tu número"
+        "id": "asistente-calls-erp",
+        "from": "asistente",
+        "to": "erp",
+        "type": "calls",
+        "via": "automations",
+        "purpose": "El asistente consulta productos y crea cotizaciones en Odoo"
+      },
+      {
+        "id": "asistente-calls-bandeja",
+        "from": "asistente",
+        "to": "bandeja",
+        "type": "calls",
+        "via": "automations",
+        "purpose": "El asistente responde y pasa a una persona en Chatwoot"
+      },
+      {
+        "id": "bandeja-notifies-whatsapp",
+        "from": "bandeja",
+        "to": "whatsapp",
+        "type": "notifies",
+        "via": "public-url",
+        "purpose": "Chatwoot avisa a Evolution API para enviar las respuestas"
       }
     ]
   },

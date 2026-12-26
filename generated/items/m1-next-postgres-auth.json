@@ -24,8 +24,7 @@
       },
       "web": {
         "name": "Tu app",
-        "description": "La página y el ingreso",
-        "family": "sitio"
+        "description": "La página y el ingreso"
       }
     },
     "asks": [
@@ -37,7 +36,7 @@
       "Datos"
     ],
     "links": {
-      "calls-base": "La aplicación guarda y lee cuentas y datos en PostgreSQL"
+      "calls-base": "Tu app guarda y lee cuentas y datos en PostgreSQL"
     }
   },
   "categories": [
@@ -65,7 +64,7 @@
         "icon": null
       },
       "web": {
-        "family": "sitio",
+        "family": "app",
         "icon": null
       }
     }
@@ -81,7 +80,7 @@
       },
       {
         "id": "web",
-        "family": "sitio",
+        "family": "app",
         "name": "Tu app",
         "recipe": "app-custom"
       }
@@ -93,7 +92,7 @@
         "to": "base",
         "type": "calls",
         "via": "account-db",
-        "purpose": "La aplicación guarda y lee cuentas y datos en PostgreSQL"
+        "purpose": "Tu app guarda y lee cuentas y datos en PostgreSQL"
       }
     ]
   },

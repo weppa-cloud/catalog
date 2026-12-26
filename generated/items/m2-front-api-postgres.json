@@ -40,8 +40,7 @@
     "nodes": {
       "web": {
         "name": "Web y API",
-        "description": "La página, las cuentas y los archivos",
-        "family": "sitio"
+        "description": "La página, las cuentas y los archivos"
       },
       "base": {
         "name": "PostgreSQL",
@@ -56,7 +55,7 @@
       "Datos"
     ],
     "links": {
-      "web-calls-base": "La aplicación guarda y lee cuentas y datos en PostgreSQL"
+      "web-calls-base": "Web y API guarda y lee cuentas y datos en PostgreSQL"
     }
   },
   "categories": [
@@ -84,7 +83,7 @@
   "visuals": {
     "nodes": {
       "web": {
-        "family": "sitio",
+        "family": "app",
         "icon": null
       },
       "base": {
@@ -98,7 +97,7 @@
     "pieces": [
       {
         "id": "web",
-        "family": "sitio",
+        "family": "app",
         "name": "Web y API",
         "recipe": "app-custom"
       },
@@ -116,7 +115,7 @@
         "to": "base",
         "type": "calls",
         "via": "account-db",
-        "purpose": "La aplicación guarda y lee cuentas y datos en PostgreSQL"
+        "purpose": "Web y API guarda y lee cuentas y datos en PostgreSQL"
       }
     ]
   },
