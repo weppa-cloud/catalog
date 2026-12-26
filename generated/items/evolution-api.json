@@ -29,6 +29,18 @@
       }
     }
   },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "app",
+        "family": "app",
+        "name": "Evolution API",
+        "template": "evolution-api"
+      }
+    ],
+    "connections": []
+  },
   "recommendedEngine": "lite",
   "manifest": {
     "name": "weppa.solo-evolution-api",
@@ -36,7 +48,8 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/evolution-api/project.yaml",
-    "sha256": "ea27ce2df9d1e003d0e32e92a58638c6b94f3a7cb26e0410e2997301aa1d0ef2",
+    "sha256": "36f7f39fa72d56882a1c603fe238433280b5a5f8e3f725ca110ea1d918a26aad",
+    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
     "files": [
       {
         "path": "project.yaml",

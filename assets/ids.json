@@ -1,0 +1,299 @@
+{
+  "m1-next-postgres-auth": {
+    "pieces": [
+      "base",
+      "web"
+    ],
+    "connections": [
+      "calls-base"
+    ]
+  },
+  "m2-front-api-postgres": {
+    "pieces": [
+      "web",
+      "base"
+    ],
+    "connections": [
+      "web-calls-base"
+    ]
+  },
+  "m5-agente-postgres-colas": {
+    "pieces": [
+      "base",
+      "api"
+    ],
+    "connections": [
+      "calls-base"
+    ]
+  },
+  "n8n-atencion": {
+    "pieces": [
+      "bandeja",
+      "flujos",
+      "openai"
+    ],
+    "connections": [
+      "flujos-calls-bandeja",
+      "bandeja-notifies-flujos",
+      "flujos-egress-openai"
+    ]
+  },
+  "odoo-facturacion-dian": {
+    "pieces": [
+      "erp"
+    ],
+    "connections": []
+  },
+  "sitio-con-avisos": {
+    "pieces": [
+      "sitio",
+      "avisos"
+    ],
+    "connections": [
+      "sitio-notifies-avisos"
+    ]
+  },
+  "whatsapp-ia-pedidos": {
+    "pieces": [
+      "bandeja",
+      "whatsapp",
+      "erp",
+      "asistente",
+      "whatsapp-web",
+      "hojas",
+      "openai"
+    ],
+    "connections": [
+      "whatsapp-calls-bandeja",
+      "bandeja-notifies-whatsapp",
+      "bandeja-notifies-asistente",
+      "asistente-calls-bandeja",
+      "asistente-calls-erp",
+      "asistente-egress-hoja",
+      "asistente-egress-openai",
+      "whatsapp-egress-whatsapp-web"
+    ]
+  },
+  "app-odoo-20": {
+    "pieces": [
+      "app"
+    ],
+    "connections": []
+  },
+  "app-chatwoot": {
+    "pieces": [
+      "app"
+    ],
+    "connections": []
+  },
+  "twenty": {
+    "pieces": [
+      "app"
+    ],
+    "connections": []
+  },
+  "dolibarr": {
+    "pieces": [
+      "app"
+    ],
+    "connections": []
+  },
+  "calcom": {
+    "pieces": [
+      "app"
+    ],
+    "connections": []
+  },
+  "kimai": {
+    "pieces": [
+      "app"
+    ],
+    "connections": []
+  },
+  "mautic": {
+    "pieces": [
+      "app"
+    ],
+    "connections": []
+  },
+  "listmonk": {
+    "pieces": [
+      "app"
+    ],
+    "connections": []
+  },
+  "postiz": {
+    "pieces": [
+      "app"
+    ],
+    "connections": []
+  },
+  "nextcloud": {
+    "pieces": [
+      "app"
+    ],
+    "connections": []
+  },
+  "docmost": {
+    "pieces": [
+      "app"
+    ],
+    "connections": []
+  },
+  "mattermost": {
+    "pieces": [
+      "app"
+    ],
+    "connections": []
+  },
+  "paperless-ngx": {
+    "pieces": [
+      "app"
+    ],
+    "connections": []
+  },
+  "vaultwarden": {
+    "pieces": [
+      "app"
+    ],
+    "connections": []
+  },
+  "wordpress": {
+    "pieces": [
+      "app"
+    ],
+    "connections": []
+  },
+  "ghost": {
+    "pieces": [
+      "app"
+    ],
+    "connections": []
+  },
+  "nextjs": {
+    "pieces": [
+      "app"
+    ],
+    "connections": []
+  },
+  "umami": {
+    "pieces": [
+      "app"
+    ],
+    "connections": []
+  },
+  "app-postgres-17": {
+    "pieces": [
+      "app"
+    ],
+    "connections": []
+  },
+  "app-redis": {
+    "pieces": [
+      "app"
+    ],
+    "connections": []
+  },
+  "nocodb": {
+    "pieces": [
+      "app"
+    ],
+    "connections": []
+  },
+  "metabase": {
+    "pieces": [
+      "app"
+    ],
+    "connections": []
+  },
+  "grafana": {
+    "pieces": [
+      "app"
+    ],
+    "connections": []
+  },
+  "uptime-kuma": {
+    "pieces": [
+      "app"
+    ],
+    "connections": []
+  },
+  "gitea": {
+    "pieces": [
+      "app"
+    ],
+    "connections": []
+  },
+  "searxng": {
+    "pieces": [
+      "app"
+    ],
+    "connections": []
+  },
+  "app-hermes": {
+    "pieces": [
+      "app"
+    ],
+    "connections": []
+  },
+  "app-openclaw": {
+    "pieces": [
+      "app"
+    ],
+    "connections": []
+  },
+  "open-webui": {
+    "pieces": [
+      "app"
+    ],
+    "connections": []
+  },
+  "anythingllm": {
+    "pieces": [
+      "app"
+    ],
+    "connections": []
+  },
+  "flowise": {
+    "pieces": [
+      "app"
+    ],
+    "connections": []
+  },
+  "langflow": {
+    "pieces": [
+      "app"
+    ],
+    "connections": []
+  },
+  "ollama": {
+    "pieces": [
+      "app"
+    ],
+    "connections": []
+  },
+  "app-n8n": {
+    "pieces": [
+      "app"
+    ],
+    "connections": []
+  },
+  "activepieces": {
+    "pieces": [
+      "app"
+    ],
+    "connections": []
+  },
+  "evolution-api": {
+    "pieces": [
+      "app"
+    ],
+    "connections": []
+  },
+  "waha": {
+    "pieces": [
+      "app"
+    ],
+    "connections": []
+  }
+}

@@ -66,6 +66,18 @@
       }
     }
   },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "erp",
+        "family": "app",
+        "name": "Prueba la factura electrónica en Odoo",
+        "recipe": "app-odoo-20"
+      }
+    ],
+    "connections": []
+  },
   "recommendedEngine": "pro",
   "manifest": {
     "name": "weppa.odoo-dian",
@@ -73,7 +85,8 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "projects/odoo-facturacion-dian/project.yaml",
-    "sha256": "c36b1b035813111491e4e943d241c07ddde75d29675ebcb9a4f2bfc438b38883",
+    "sha256": "d5aa4d4185e274046a669ba6ea8911183b36b436bfb4f0ab7165f53804603e87",
+    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
     "files": [
       {
         "path": "facturacion-dian.files/semillas/modulos.txt",

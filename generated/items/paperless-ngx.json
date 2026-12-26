@@ -29,6 +29,18 @@
       }
     }
   },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "app",
+        "family": "app",
+        "name": "Paperless-ngx",
+        "template": "paperless-ngx"
+      }
+    ],
+    "connections": []
+  },
   "recommendedEngine": "pro",
   "manifest": {
     "name": "weppa.solo-paperless-ngx",
@@ -36,7 +48,8 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/paperless-ngx/project.yaml",
-    "sha256": "3b91beea69ddbe55c99df7f6fc945069afc7dd1036502491b315355de11d08c2",
+    "sha256": "1064fa5dbfa35a24f4fd64d5ee1a1e64e2e55f5166b84c3a7b0d2ad3f0551a71",
+    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
     "files": [
       {
         "path": "project.yaml",

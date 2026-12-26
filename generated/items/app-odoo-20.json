@@ -29,6 +29,18 @@
       }
     }
   },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "app",
+        "family": "app",
+        "name": "Odoo",
+        "recipe": "app-odoo-20"
+      }
+    ],
+    "connections": []
+  },
   "recommendedEngine": "pro",
   "manifest": {
     "name": "weppa.solo-odoo-20",
@@ -36,7 +48,8 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/app-odoo-20/project.yaml",
-    "sha256": "1823843afe25eac4da4b22a11d89fe6d249dfcb70eedc599f952f9acb201aa22",
+    "sha256": "2a33772acbf98a640724a104732f7c7cdf7304a9819cb4c5fb24e7ff78fba934",
+    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
     "files": [
       {
         "path": "project.yaml",

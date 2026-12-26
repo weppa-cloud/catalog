@@ -53,7 +53,10 @@
     ],
     "categories": [
       "Datos"
-    ]
+    ],
+    "links": {
+      "web-calls-base": "La aplicación guarda y lee cuentas y datos en PostgreSQL"
+    }
   },
   "categories": [
     "Datos"
@@ -74,13 +77,13 @@
   "minimumManifestLevel": "v0",
   "certification": {
     "version": "1.1.3",
-    "sha256": "571ecc74e1e4c17d9c795fc895eec3e6691a5e53664f71f6bc9b9ac80bddb845",
+    "sha256": "bc34fa70075aee1c0dd23e3be7c6ecb0260803bbdfce2c48ca11f2cdbbb91195",
     "evidencePath": "evidence/m2-front-api-postgres-1.1.3.md"
   },
   "visuals": {
     "nodes": {
       "web": {
-        "family": "sitio",
+        "family": "app",
         "icon": null
       },
       "base": {
@@ -89,6 +92,33 @@
       }
     }
   },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "web",
+        "family": "app",
+        "name": "Web y API",
+        "recipe": "app-custom"
+      },
+      {
+        "id": "base",
+        "family": "dato",
+        "name": "PostgreSQL",
+        "recipe": "app-postgres-17"
+      }
+    ],
+    "connections": [
+      {
+        "id": "web-calls-base",
+        "from": "web",
+        "to": "base",
+        "type": "calls",
+        "via": "account-db",
+        "purpose": "La aplicación guarda y lee cuentas y datos en PostgreSQL"
+      }
+    ]
+  },
   "recommendedEngine": "lite",
   "manifest": {
     "name": "weppa.frontend-api-postgres",
@@ -96,7 +126,8 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "projects/m2-front-api-postgres/project.yaml",
-    "sha256": "571ecc74e1e4c17d9c795fc895eec3e6691a5e53664f71f6bc9b9ac80bddb845",
+    "sha256": "bc34fa70075aee1c0dd23e3be7c6ecb0260803bbdfce2c48ca11f2cdbbb91195",
+    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
     "files": [
       {
         "path": "codigo/.dockerignore",

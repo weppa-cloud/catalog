@@ -29,6 +29,18 @@
       }
     }
   },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "app",
+        "family": "chat",
+        "name": "AnythingLLM",
+        "template": "anythingllm"
+      }
+    ],
+    "connections": []
+  },
   "recommendedEngine": "lite",
   "manifest": {
     "name": "weppa.solo-anythingllm",
@@ -36,7 +48,8 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/anythingllm/project.yaml",
-    "sha256": "3bca30f8c922635c4925facfb4ca0239b51e7c61746576b1277348ebe5e7f3d6",
+    "sha256": "53c0d9ecf78efef4847eac6587a9b71f39f662dc8a313c6cca164fafbd72f4f6",
+    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
     "files": [
       {
         "path": "project.yaml",

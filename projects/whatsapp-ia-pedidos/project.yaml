@@ -2,7 +2,7 @@ apiVersion: weppa.co/v1alpha2
 kind: Project
 metadata:
   name: weppa.whatsapp-ia-pedidos
-  version: 1.0.1
+  version: 1.0.2
   card:
     outcome: "Un asistente de WhatsApp que responde, manda fotos y cotiza desde Odoo, con pase a una persona"
     use_when: "El negocio vende por WhatsApp y quiere atender con IA sobre su catálogo de Odoo y una hoja de preguntas"
@@ -71,6 +71,8 @@ spec:
       code: whatsapp-tutorial.files/automatizaciones/
       idPrefix: wa
   externals:
+    whatsapp-web:
+      host: web.whatsapp.com
     hojas:
       host: docs.google.com
     openai:
@@ -160,6 +162,10 @@ spec:
       to: hoja
       type: reads_input
       id: asistente-reads-hoja
+    - from: whatsapp
+      to: whatsapp-web
+      type: egress
+      id: whatsapp-egress-whatsapp-web
   steps:
     - id: crear-cuenta
       who: owner

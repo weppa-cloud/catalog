@@ -29,6 +29,18 @@
       }
     }
   },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "app",
+        "family": "app",
+        "name": "Nextcloud",
+        "template": "nextcloud"
+      }
+    ],
+    "connections": []
+  },
   "recommendedEngine": "pro",
   "manifest": {
     "name": "weppa.solo-nextcloud",
@@ -36,7 +48,8 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/nextcloud/project.yaml",
-    "sha256": "a732c423bc4a42822b4a8c16cf5cefb9882da0d5b39315e064d1df4c90bc85e6",
+    "sha256": "baeaaacbd0bf46c476fe33e901c2f0ea2856a8c411156521204a9d64a882458a",
+    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
     "files": [
       {
         "path": "project.yaml",

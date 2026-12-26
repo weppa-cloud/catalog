@@ -29,6 +29,18 @@
       }
     }
   },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "app",
+        "family": "sitio",
+        "name": "WordPress",
+        "template": "wordpress"
+      }
+    ],
+    "connections": []
+  },
   "recommendedEngine": "lite",
   "manifest": {
     "name": "weppa.solo-wordpress",
@@ -36,7 +48,8 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/wordpress/project.yaml",
-    "sha256": "60fec8e2865ee9b9217142fe2620c055963df589910e4315889397428f0df5ff",
+    "sha256": "2fe4a07f70e706a0a6b993ebc8da9cd4a5a3a4aca8e3558f2281734dfa3abdf9",
+    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
     "files": [
       {
         "path": "project.yaml",

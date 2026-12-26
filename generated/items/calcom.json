@@ -29,6 +29,18 @@
       }
     }
   },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "app",
+        "family": "app",
+        "name": "Cal.com",
+        "template": "calcom"
+      }
+    ],
+    "connections": []
+  },
   "recommendedEngine": "pro",
   "manifest": {
     "name": "weppa.solo-calcom",
@@ -36,7 +48,8 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/calcom/project.yaml",
-    "sha256": "87e8f898e7117e907ec73cc90d627f6345e311904ff20d9da7df21333c8c7750",
+    "sha256": "81755a6cade9c08ffa1986edf97388f5d6501a64c6c7d6cdeed49b76a2d28782",
+    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
     "files": [
       {
         "path": "project.yaml",

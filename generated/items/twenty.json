@@ -29,6 +29,18 @@
       }
     }
   },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "app",
+        "family": "app",
+        "name": "Twenty",
+        "template": "twenty"
+      }
+    ],
+    "connections": []
+  },
   "recommendedEngine": "pro",
   "manifest": {
     "name": "weppa.solo-twenty",
@@ -36,7 +48,8 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/twenty/project.yaml",
-    "sha256": "1300a63a8e268566dcf98860bcd1e51987d52711a29e67c12d15e79eb3642f3d",
+    "sha256": "68d3210b681748ab50684632c882d56cb297564ec6e3b70a5ab7fc20cc6b9ccc",
+    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
     "files": [
       {
         "path": "project.yaml",

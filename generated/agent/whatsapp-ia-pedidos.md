@@ -1,6 +1,6 @@
 # Desplegar Toma pedidos por WhatsApp con IA con Weppa
 
-Manifiesto `weppa.whatsapp-ia-pedidos` · versión `1.0.1` · formato `weppa.co/v1alpha2`.
+Manifiesto `weppa.whatsapp-ia-pedidos` · versión `1.0.2` · formato `weppa.co/v1alpha2`.
 
 Sin certificación vinculada a este paquete.
 
@@ -16,7 +16,7 @@ Sin certificación vinculada a este paquete.
 
 ## Archivos del paquete
 
-- [project.yaml](../../projects/whatsapp-ia-pedidos/project.yaml) · SHA-256 `7688f6eb1584e289c2a63992d9a10589ce4aeceda2f8326be927fb4c81192fca`
+- [project.yaml](../../projects/whatsapp-ia-pedidos/project.yaml) · SHA-256 `6b9c07a3e745ecf12feb047ad966794caf5078c6b25951933701760cb8102c54`
 - [whatsapp-tutorial.files/automatizaciones/asistente-whatsapp.mjs](../../projects/whatsapp-ia-pedidos/whatsapp-tutorial.files/automatizaciones/asistente-whatsapp.mjs) · SHA-256 `039d73f1080666f9c1ad4a0486d1d2649a0a8c0cdc9e0491278d17ded6653a51`
 - [whatsapp-tutorial.files/automatizaciones/automations.json](../../projects/whatsapp-ia-pedidos/whatsapp-tutorial.files/automatizaciones/automations.json) · SHA-256 `98cd4fbfbadcc170cc2e60b253c48a56a688c734737c326f78abe072c4f09b6a`
 - [whatsapp-tutorial.files/semillas/etiquetas.json](../../projects/whatsapp-ia-pedidos/whatsapp-tutorial.files/semillas/etiquetas.json) · SHA-256 `2cb5fb5b8b868063261cc2e8037faba83c28df15c20e811625edcf317b347d7b`

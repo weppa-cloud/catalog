@@ -29,6 +29,18 @@
       }
     }
   },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "app",
+        "family": "auto",
+        "name": "n8n",
+        "recipe": "app-n8n"
+      }
+    ],
+    "connections": []
+  },
   "recommendedEngine": "lite",
   "manifest": {
     "name": "weppa.solo-n8n",
@@ -36,7 +48,8 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/app-n8n/project.yaml",
-    "sha256": "ac1cbbd1b88088e4c4e7fab0567222fb1f1527366f17f4f1086e30199dcc1b75",
+    "sha256": "305963dade76432705cc533fe29634c4117ef86bb141daa9acfbc4fd6f241cff",
+    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
     "files": [
       {
         "path": "project.yaml",

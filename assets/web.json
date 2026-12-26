@@ -35,7 +35,14 @@
       "Ventas y clientes"
     ]
   },
-  "m1-next-postgres-auth": {"steps": {"pegar-clave-base": "En Weppa, en las claves de tu app web, escribe la clave de tu base, tu correo de Weppa y una clave de arranque de 24 caracteres o más que inventas tú", "handoff": "Abre la dirección de tu app y regístrate con tu correo y tu clave de arranque. Solo tú invitas, y cada invitación sirve una vez. Para publicar un cambio, pídeselo a tu agente"},"checks": {"registro": "Nadie entra sin iniciar sesión ni se registra sin invitación, y sin tu clave de arranque nadie puede quedar como dueño. Un usuario de prueba se registra, entra y crea, edita y borra un dato"},
+  "m1-next-postgres-auth": {
+    "steps": {
+      "pegar-clave-base": "En Weppa, en las claves de tu app web, escribe la clave de tu base, tu correo de Weppa y una clave de arranque de 24 caracteres o más que inventas tú",
+      "handoff": "Abre la dirección de tu app y regístrate con tu correo y tu clave de arranque. Solo tú invitas, y cada invitación sirve una vez. Para publicar un cambio, pídeselo a tu agente"
+    },
+    "checks": {
+      "registro": "Nadie entra sin iniciar sesión ni se registra sin invitación, y sin tu clave de arranque nadie puede quedar como dueño. Un usuario de prueba se registra, entra y crea, edita y borra un dato"
+    },
     "profiles": [
       "creador",
       "tecnico"
@@ -61,7 +68,10 @@
     ],
     "categories": [
       "Datos"
-    ]
+    ],
+    "links": {
+      "calls-base": "La aplicación guarda y lee cuentas y datos en PostgreSQL"
+    }
   },
   "m2-front-api-postgres": {
     "profiles": [
@@ -88,7 +98,10 @@
     ],
     "categories": [
       "Datos"
-    ]
+    ],
+    "links": {
+      "web-calls-base": "La aplicación guarda y lee cuentas y datos en PostgreSQL"
+    }
   },
   "m5-agente-postgres-colas": {
     "profiles": [
@@ -115,7 +128,10 @@
     ],
     "categories": [
       "IA y agentes"
-    ]
+    ],
+    "links": {
+      "calls-base": "El agente guarda y lee su cola de trabajos en PostgreSQL"
+    }
   },
   "n8n-atencion": {
     "profiles": [
@@ -145,7 +161,12 @@
     ],
     "categories": [
       "Atención y chat"
-    ]
+    ],
+    "links": {
+      "flujos-calls-bandeja": "n8n responde y etiqueta mensajes en Chatwoot",
+      "bandeja-notifies-flujos": "Chatwoot avisa a n8n cuando llega un mensaje",
+      "flujos-egress-openai": "n8n pide a OpenAI que redacte la respuesta"
+    }
   },
   "odoo-facturacion-dian": {
     "profiles": [
@@ -213,9 +234,15 @@
     ],
     "categories": [
       "Ventas y clientes"
-    ]
+    ],
+    "links": {
+      "sitio-notifies-avisos": "El sitio avisa cuando alguien envía el formulario"
+    }
   },
-  "whatsapp-ia-pedidos": {"steps": {"handoff": null},
+  "whatsapp-ia-pedidos": {
+    "steps": {
+      "handoff": null
+    },
     "profiles": [
       "consultor"
     ],
@@ -244,7 +271,8 @@
     },
     "externals": {
       "hojas": "Hoja de Google",
-      "openai": "OpenAI"
+      "openai": "OpenAI",
+      "whatsapp-web": "WhatsApp"
     },
     "asks": [
       "Un número de WhatsApp y escanear su código QR",
@@ -257,7 +285,17 @@
     ],
     "categories": [
       "Ventas y clientes"
-    ]
+    ],
+    "links": {
+      "whatsapp-calls-bandeja": "Evolution API entrega en Chatwoot los mensajes de WhatsApp",
+      "bandeja-notifies-whatsapp": "Chatwoot avisa a Evolution API para enviar las respuestas",
+      "bandeja-notifies-asistente": "Chatwoot avisa al asistente cuando escribe un cliente",
+      "asistente-calls-bandeja": "El asistente responde y pasa a una persona en Chatwoot",
+      "asistente-calls-erp": "El asistente consulta productos y crea cotizaciones en Odoo",
+      "asistente-egress-hoja": "El asistente lee tus preguntas y reglas en la hoja de Google",
+      "asistente-egress-openai": "El asistente pide a OpenAI que redacte la respuesta",
+      "whatsapp-egress-whatsapp-web": "Evolution API envía y recibe los mensajes de tu número"
+    }
   },
   "app-odoo-20": {
     "categories": [

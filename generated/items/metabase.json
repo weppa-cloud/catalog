@@ -29,6 +29,18 @@
       }
     }
   },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "app",
+        "family": "dato",
+        "name": "Metabase",
+        "template": "metabase"
+      }
+    ],
+    "connections": []
+  },
   "recommendedEngine": "pro",
   "manifest": {
     "name": "weppa.solo-metabase",
@@ -36,7 +48,8 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/metabase/project.yaml",
-    "sha256": "bc03d2367aa8cf67607d4888489553f988bf31c9ec95b732a8c3947611330160",
+    "sha256": "6b37dadc2cb17db840e9113ba195707859d24c637521d4eeb3bd81c22c78d2c5",
+    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
     "files": [
       {
         "path": "project.yaml",

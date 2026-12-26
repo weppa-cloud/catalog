@@ -29,6 +29,18 @@
       }
     }
   },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "app",
+        "family": "dato",
+        "name": "Grafana",
+        "template": "grafana"
+      }
+    ],
+    "connections": []
+  },
   "recommendedEngine": "lite",
   "manifest": {
     "name": "weppa.solo-grafana",
@@ -36,7 +48,8 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/grafana/project.yaml",
-    "sha256": "4197036c0c596b7805054dc012cd9d429820746d11afbfd1182713451f023c29",
+    "sha256": "37842d7bfc4ca69b2e4b5fe45b0adeb51e38cc733b4d9869ae89bff235af96d9",
+    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
     "files": [
       {
         "path": "project.yaml",

@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Grafo de un proyecto",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "pieces",
+    "connections"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "0.1-draft"
+    },
+    "pieces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "family",
+          "name"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "family": {
+            "enum": [
+              "motor",
+              "app",
+              "chat",
+              "dato",
+              "sitio",
+              "auto",
+              "externo"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "recipe": {
+            "type": "string"
+          },
+          "template": {
+            "type": "string"
+          },
+          "host": {
+            "type": "string"
+          },
+          "domainInput": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "connections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "from",
+          "to",
+          "type",
+          "purpose"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "calls",
+              "notifies",
+              "egress",
+              "mcp"
+            ]
+          },
+          "via": {
+            "enum": [
+              "public-url",
+              "automations",
+              "account-db"
+            ]
+          },
+          "purpose": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

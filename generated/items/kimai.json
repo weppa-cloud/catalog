@@ -29,6 +29,18 @@
       }
     }
   },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "app",
+        "family": "app",
+        "name": "Kimai",
+        "template": "kimai"
+      }
+    ],
+    "connections": []
+  },
   "recommendedEngine": "lite",
   "manifest": {
     "name": "weppa.solo-kimai",
@@ -36,7 +48,8 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/kimai/project.yaml",
-    "sha256": "0fff2b18730029533bec915f55b9d5ff658404ad3f67fcb5de5a8080fc4c9b6c",
+    "sha256": "21dfc02ab309534296406d16fdaa14ac24cea6fbd0aaaaeb8eaa193f8df0dec5",
+    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
     "files": [
       {
         "path": "project.yaml",

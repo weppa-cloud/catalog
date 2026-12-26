@@ -57,7 +57,12 @@
     ],
     "categories": [
       "Atención y chat"
-    ]
+    ],
+    "links": {
+      "flujos-calls-bandeja": "n8n responde y etiqueta mensajes en Chatwoot",
+      "bandeja-notifies-flujos": "Chatwoot avisa a n8n cuando llega un mensaje",
+      "flujos-egress-openai": "n8n pide a OpenAI que redacte la respuesta"
+    }
   },
   "categories": [
     "Atención y chat"
@@ -86,6 +91,54 @@
       }
     }
   },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "bandeja",
+        "family": "chat",
+        "name": "Chatwoot",
+        "recipe": "app-chatwoot"
+      },
+      {
+        "id": "flujos",
+        "family": "auto",
+        "name": "n8n",
+        "recipe": "app-n8n"
+      },
+      {
+        "id": "openai",
+        "family": "externo",
+        "name": "OpenAI",
+        "host": "api.openai.com"
+      }
+    ],
+    "connections": [
+      {
+        "id": "flujos-calls-bandeja",
+        "from": "flujos",
+        "to": "bandeja",
+        "type": "calls",
+        "via": "public-url",
+        "purpose": "n8n responde y etiqueta mensajes en Chatwoot"
+      },
+      {
+        "id": "bandeja-notifies-flujos",
+        "from": "bandeja",
+        "to": "flujos",
+        "type": "notifies",
+        "via": "public-url",
+        "purpose": "Chatwoot avisa a n8n cuando llega un mensaje"
+      },
+      {
+        "id": "flujos-egress-openai",
+        "from": "flujos",
+        "to": "openai",
+        "type": "egress",
+        "purpose": "n8n pide a OpenAI que redacte la respuesta"
+      }
+    ]
+  },
   "recommendedEngine": "pro",
   "manifest": {
     "name": "weppa.n8n-atencion",
@@ -93,7 +146,8 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "projects/n8n-atencion/project.yaml",
-    "sha256": "e8d4c14890f5bba7ef4f27c908f5e20c4e9ad50a0a57c6a389ae674fc2a6e3fe",
+    "sha256": "cc1981351b7beb105414a4c0f0115706b455bb7fb127880eb676bf87b3cfd55c",
+    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
     "files": [
       {
         "path": "g-n8n.files/semillas/responder.json",

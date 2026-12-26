@@ -29,6 +29,18 @@
       }
     }
   },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "app",
+        "family": "chat",
+        "name": "Open WebUI",
+        "template": "open-webui"
+      }
+    ],
+    "connections": []
+  },
   "recommendedEngine": "pro",
   "manifest": {
     "name": "weppa.solo-open-webui",
@@ -36,7 +48,8 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/open-webui/project.yaml",
-    "sha256": "d4cfce5c17ac7671524849f223f38bbe28145ec0ecd5a376be0b871e0a095e67",
+    "sha256": "fec1d6bdc71538030bd986bb2d68653ed059b3c1d61223a4df2a9b3eb224bda3",
+    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
     "files": [
       {
         "path": "project.yaml",

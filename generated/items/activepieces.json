@@ -29,6 +29,18 @@
       }
     }
   },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "app",
+        "family": "auto",
+        "name": "Activepieces",
+        "template": "activepieces"
+      }
+    ],
+    "connections": []
+  },
   "recommendedEngine": "pro",
   "manifest": {
     "name": "weppa.solo-activepieces",
@@ -36,7 +48,8 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/activepieces/project.yaml",
-    "sha256": "0eb8abf1148cb13e6f467c3f92aba662e880f296305860637a2fea08dacf9d68",
+    "sha256": "74011447c6b5396e84ba1df6b6df4e54a239abd7dc03aa20500ea8ac3f68a89f",
+    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
     "files": [
       {
         "path": "project.yaml",
