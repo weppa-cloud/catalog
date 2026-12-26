@@ -29,6 +29,18 @@
       }
     }
   },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "app",
+        "family": "dato",
+        "name": "Redis",
+        "recipe": "app-redis"
+      }
+    ],
+    "connections": []
+  },
   "recommendedEngine": "lite",
   "manifest": {
     "name": "weppa.solo-redis",
@@ -36,7 +48,8 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/app-redis/project.yaml",
-    "sha256": "3baeb4892021aab46393c49bf417d9e0a25e98933f5e9233c18e4bae4d224795",
+    "sha256": "4ea1649db297da537bc6126d362fe318161bc5156d48bd1dd2fbd7892890638d",
+    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
     "files": [
       {
         "path": "project.yaml",

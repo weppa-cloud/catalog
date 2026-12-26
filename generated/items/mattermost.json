@@ -29,6 +29,18 @@
       }
     }
   },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "app",
+        "family": "chat",
+        "name": "Mattermost",
+        "template": "mattermost"
+      }
+    ],
+    "connections": []
+  },
   "recommendedEngine": "lite",
   "manifest": {
     "name": "weppa.solo-mattermost",
@@ -36,7 +48,8 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/mattermost/project.yaml",
-    "sha256": "6e24ddeae72305978dfe249ab4cc27b82c931290b240988f55fe3d29b5a4c8b0",
+    "sha256": "22b84e98262de102b6e7bc46cec305414cde31ecefd0751f3519ae3fac94d18a",
+    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
     "files": [
       {
         "path": "project.yaml",

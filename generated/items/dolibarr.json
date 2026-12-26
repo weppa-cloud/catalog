@@ -29,6 +29,18 @@
       }
     }
   },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "app",
+        "family": "app",
+        "name": "Dolibarr",
+        "template": "dolibarr"
+      }
+    ],
+    "connections": []
+  },
   "recommendedEngine": "lite",
   "manifest": {
     "name": "weppa.solo-dolibarr",
@@ -36,7 +48,8 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/dolibarr/project.yaml",
-    "sha256": "ee71566643ea16873739a68359a35ae54f55bc607d4ba5d1506d8d52b7c821af",
+    "sha256": "113afdc366c0473d2f730cfebb5b5dbfa69e2fc7fa12229131a49ab5462bf8e8",
+    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
     "files": [
       {
         "path": "project.yaml",

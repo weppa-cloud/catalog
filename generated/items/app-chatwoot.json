@@ -29,6 +29,18 @@
       }
     }
   },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "app",
+        "family": "chat",
+        "name": "Chatwoot",
+        "recipe": "app-chatwoot"
+      }
+    ],
+    "connections": []
+  },
   "recommendedEngine": "pro",
   "manifest": {
     "name": "weppa.solo-chatwoot",
@@ -36,7 +48,8 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/app-chatwoot/project.yaml",
-    "sha256": "2adf6fe7dd6accc14b0e7527abaaa58351beb8c8b82041a7c6c7262a7d6d8cfb",
+    "sha256": "0dc6959edfdf4e35a63a27d9f31543096d6d6daf2d39b66ba422d778c5c69282",
+    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
     "files": [
       {
         "path": "project.yaml",

@@ -40,6 +40,51 @@ for (const [id, icon] of Object.entries(visuals.icons)) {
     throw new Error(`Logo inválido: ${id}`);
   }
 }
+// La familia de cada pieza depende de su receta o plantilla, no de la ficha.
+const families = JSON.parse(readFileSync(join(root, 'assets/families.json'), 'utf8'));
+// Ids de piezas y conexiones ya publicados: renombrar o quitar uno exige editar este archivo.
+const lockedIds = JSON.parse(readFileSync(join(root, 'assets/ids.json'), 'utf8'));
+const DRAWN = ['calls', 'notifies', 'egress', 'mcp'];
+
+function buildGraph(id, title, spec) {
+  const texts = web[id] ?? {};
+  const apps = Object.entries(spec.apps ?? {});
+  const automations = Object.keys(spec.automations ?? {});
+  const solo = apps.length + automations.length === 1;
+  const links = spec.links ?? [];
+  const piece = (pieceId, family, extra) => {
+    if (!Object.hasOwn(visuals.families, family) && family !== 'externo') throw new Error(`Familia inválida: ${id} ${pieceId}`);
+    const domain = links.find((link) => link.type === 'routes' && link.to === pieceId)?.from;
+    return {id: pieceId, family, name: texts.nodes?.[pieceId]?.name ?? (solo ? title : pieceId), ...extra, ...(domain && {domainInput: domain})};
+  };
+  const pieceList = [
+    ...apps.map(([pieceId, {recipe, template}]) => {
+      const family = families[recipe ?? template];
+      if (!family) throw new Error(`Receta sin familia en assets/families.json: ${recipe ?? template}`);
+      return piece(pieceId, family, recipe ? {recipe} : {template});
+    }),
+    ...automations.map((pieceId) => piece(pieceId, 'auto', {})),
+    ...Object.entries(spec.externals ?? {}).map(([pieceId, {host}]) => ({id: pieceId, family: 'externo', name: texts.externals?.[pieceId] ?? host, host})),
+  ];
+  const known = new Set(pieceList.map((one) => one.id));
+  const drawn = links.filter((link) => DRAWN.includes(link.type));
+  // Las conexiones salen en el orden en que la ficha escribe sus textos.
+  const order = Object.keys(texts.links ?? {});
+  const connections = drawn.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id)).map(({id: linkId, from, to, type, via}) => {
+    const purpose = texts.links?.[linkId];
+    if (!linkId || !known.has(from) || !known.has(to)) throw new Error(`Conexión inválida: ${id} ${linkId}`);
+    if (typeof purpose !== 'string' || !purpose.trim()) throw new Error(`Falta web.links.${linkId} en ${id}`);
+    return {id: linkId, from, to, type, ...(via && {via}), purpose};
+  });
+  const extra = Object.keys(texts.links ?? {}).filter((linkId) => !drawn.some((link) => link.id === linkId));
+  if (extra.length) throw new Error(`assets/web.json: ${id} no tiene las conexiones ${extra}`);
+  const current = {pieces: [...known].sort(), connections: connections.map((one) => one.id).sort()};
+  if (JSON.stringify(current) !== JSON.stringify(lockedIds[id])) {
+    throw new Error(`Los ids de ${id} no coinciden con assets/ids.json. No renombres ids publicados. Actual: ${JSON.stringify(current)}`);
+  }
+  return {schemaVersion: '0.1-draft', pieces: pieceList, connections};
+}
+
 for (const [id, card] of Object.entries(visuals.cards)) {
   for (const {family, icon} of Object.values(card.nodes)) {
     if (!Object.hasOwn(visuals.families, family) || (icon !== null && !Object.hasOwn(visuals.icons, icon))) {
@@ -101,7 +146,7 @@ function detail({id, nivel, path, manifest, files, title, knownIssue, requiremen
   const card = id;
   if (names.has(metadata.name)) throw new Error(`Nombre de manifiesto repetido: ${metadata.name}`);
   names.add(metadata.name);
-  const sha256 = hash(JSON.stringify({files, pieces}));
+  const sha256 = hash(JSON.stringify({files}));
   const evidencePath = `evidence/${id}-${metadata.version}.md`;
   if (certification && (knownIssue || certification.version !== metadata.version || certification.sha256 !== sha256)) {
     throw new Error(`La certificación no corresponde al paquete publicado: ${id}`);
@@ -110,6 +155,7 @@ function detail({id, nivel, path, manifest, files, title, knownIssue, requiremen
     throw new Error(`La evidencia no es un archivo: ${evidencePath}`);
   }
   const parts = Object.keys(spec.apps ?? {}).length + Object.keys(spec.automations ?? {}).length;
+  const graph = buildGraph(id, title, spec);
   return {
     id,
     title,
@@ -132,14 +178,16 @@ function detail({id, nivel, path, manifest, files, title, knownIssue, requiremen
     useWhen: metadata.card.use_when,
     minimumManifestLevel: nivel,
     certification: certification ? {...certification, evidencePath} : null,
-    visuals: visuals.cards[id] ?? null,
+    visuals: {nodes: Object.fromEntries(graph.pieces.filter((one) => one.family !== 'externo')
+      .map((one) => [one.id, {family: one.family, icon: Object.hasOwn(visuals.icons, one.recipe ?? one.template ?? '') ? one.recipe ?? one.template : null}]))},
+    graph,
     // El mayor tamaño mínimo de sus apps; si ninguna lo declara, null.
     recommendedEngine: Object.values(spec.apps ?? {})
       .map((app) => app.size?.min ?? piecesData.items.find((piece) => piece.id === (app.recipe ?? app.template))?.minSize)
       .reduce((top, size) => SIZES.indexOf(size) > SIZES.indexOf(top) ? size : top, null),
     manifest: {
       name: metadata.name, version: metadata.version, apiVersion,
-      formatVersion: VERSION, path, sha256, files,
+      formatVersion: VERSION, path, sha256, piecesSha256: hash(JSON.stringify(pieces)), files,
     },
     inputs: spec.inputs ?? {},
     secretNames: Object.keys(spec.secrets ?? {}),
@@ -187,6 +235,8 @@ for (const [id, {nodes = {}}] of Object.entries(web)) {
   const unknown = Object.keys(nodes).filter((node) => !item?.visuals?.nodes?.[node]);
   if (unknown.length) throw new Error(`assets/web.json: ${id} no tiene las piezas ${unknown}`);
 }
+const staleIds = Object.keys(lockedIds).filter((id) => !details.some((item) => item.id === id));
+if (staleIds.length) throw new Error(`assets/ids.json: fichas que ya no existen: ${staleIds}`);
 const orphan = Object.keys(content).filter((id) => !details.some((item) => item.id === id));
 if (orphan.length) throw new Error(`Contenido sin ficha: ${orphan.join(', ')}`);
 

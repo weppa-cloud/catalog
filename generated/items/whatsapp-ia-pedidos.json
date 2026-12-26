@@ -65,7 +65,8 @@
     },
     "externals": {
       "hojas": "Hoja de Google",
-      "openai": "OpenAI"
+      "openai": "OpenAI",
+      "whatsapp-web": "WhatsApp"
     },
     "asks": [
       "Un número de WhatsApp y escanear su código QR",
@@ -78,7 +79,17 @@
     ],
     "categories": [
       "Ventas y clientes"
-    ]
+    ],
+    "links": {
+      "whatsapp-egress-whatsapp-web": "Evolution API envía y recibe los mensajes de tu número",
+      "whatsapp-calls-bandeja": "Evolution API entrega en Chatwoot los mensajes de WhatsApp",
+      "bandeja-notifies-asistente": "Chatwoot avisa al asistente cuando escribe un cliente",
+      "asistente-egress-hoja": "El asistente lee tus preguntas y reglas en la hoja de Google",
+      "asistente-egress-openai": "El asistente pide a OpenAI que redacte la respuesta",
+      "asistente-calls-erp": "El asistente consulta productos y crea cotizaciones en Odoo",
+      "asistente-calls-bandeja": "El asistente responde y pasa a una persona en Chatwoot",
+      "bandeja-notifies-whatsapp": "Chatwoot avisa a Evolution API para enviar las respuestas"
+    }
   },
   "categories": [
     "Ventas y clientes"
@@ -119,19 +130,129 @@
       }
     }
   },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "bandeja",
+        "family": "chat",
+        "name": "Chatwoot",
+        "recipe": "app-chatwoot"
+      },
+      {
+        "id": "whatsapp",
+        "family": "app",
+        "name": "Evolution API",
+        "template": "evolution-api"
+      },
+      {
+        "id": "erp",
+        "family": "app",
+        "name": "Odoo 20",
+        "recipe": "app-odoo-20"
+      },
+      {
+        "id": "asistente",
+        "family": "auto",
+        "name": "Asistente con IA"
+      },
+      {
+        "id": "whatsapp-web",
+        "family": "externo",
+        "name": "WhatsApp",
+        "host": "web.whatsapp.com"
+      },
+      {
+        "id": "hojas",
+        "family": "externo",
+        "name": "Hoja de Google",
+        "host": "docs.google.com"
+      },
+      {
+        "id": "openai",
+        "family": "externo",
+        "name": "OpenAI",
+        "host": "api.openai.com"
+      }
+    ],
+    "connections": [
+      {
+        "id": "whatsapp-egress-whatsapp-web",
+        "from": "whatsapp",
+        "to": "whatsapp-web",
+        "type": "egress",
+        "purpose": "Evolution API envía y recibe los mensajes de tu número"
+      },
+      {
+        "id": "whatsapp-calls-bandeja",
+        "from": "whatsapp",
+        "to": "bandeja",
+        "type": "calls",
+        "via": "public-url",
+        "purpose": "Evolution API entrega en Chatwoot los mensajes de WhatsApp"
+      },
+      {
+        "id": "bandeja-notifies-asistente",
+        "from": "bandeja",
+        "to": "asistente",
+        "type": "notifies",
+        "via": "automations",
+        "purpose": "Chatwoot avisa al asistente cuando escribe un cliente"
+      },
+      {
+        "id": "asistente-egress-hoja",
+        "from": "asistente",
+        "to": "hojas",
+        "type": "egress",
+        "purpose": "El asistente lee tus preguntas y reglas en la hoja de Google"
+      },
+      {
+        "id": "asistente-egress-openai",
+        "from": "asistente",
+        "to": "openai",
+        "type": "egress",
+        "purpose": "El asistente pide a OpenAI que redacte la respuesta"
+      },
+      {
+        "id": "asistente-calls-erp",
+        "from": "asistente",
+        "to": "erp",
+        "type": "calls",
+        "via": "automations",
+        "purpose": "El asistente consulta productos y crea cotizaciones en Odoo"
+      },
+      {
+        "id": "asistente-calls-bandeja",
+        "from": "asistente",
+        "to": "bandeja",
+        "type": "calls",
+        "via": "automations",
+        "purpose": "El asistente responde y pasa a una persona en Chatwoot"
+      },
+      {
+        "id": "bandeja-notifies-whatsapp",
+        "from": "bandeja",
+        "to": "whatsapp",
+        "type": "notifies",
+        "via": "public-url",
+        "purpose": "Chatwoot avisa a Evolution API para enviar las respuestas"
+      }
+    ]
+  },
   "recommendedEngine": "pro",
   "manifest": {
     "name": "weppa.whatsapp-ia-pedidos",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "projects/whatsapp-ia-pedidos/project.yaml",
-    "sha256": "b3c4e5c5b2e66f34c61f9712c422b415218e35e03518c1bf893bafc8762e56e6",
+    "sha256": "78ff88aaa03bd9a7e7a1e9917589398cac36a8ee272f38a9657fe163e4d30f84",
+    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
     "files": [
       {
         "path": "project.yaml",
-        "bytes": 8410,
-        "sha256": "7688f6eb1584e289c2a63992d9a10589ce4aeceda2f8326be927fb4c81192fca"
+        "bytes": 8559,
+        "sha256": "6b9c07a3e745ecf12feb047ad966794caf5078c6b25951933701760cb8102c54"
       },
       {
         "path": "whatsapp-tutorial.files/automatizaciones/asistente-whatsapp.mjs",
@@ -206,6 +327,9 @@
     "asistente"
   ],
   "externals": {
+    "whatsapp-web": {
+      "host": "web.whatsapp.com"
+    },
     "hojas": {
       "host": "docs.google.com"
     },
@@ -333,6 +457,12 @@
       "to": "hoja",
       "type": "reads_input",
       "id": "asistente-reads-hoja"
+    },
+    {
+      "from": "whatsapp",
+      "to": "whatsapp-web",
+      "type": "egress",
+      "id": "whatsapp-egress-whatsapp-web"
     }
   ],
   "steps": [

@@ -34,7 +34,7 @@ El índice incluye `candidates` para las apps aprobadas sin receta que esperan u
 
 ## Gráficos
 
-`assets/visuals.json` asigna una familia gráfica a cada nodo: app, conversación, datos, automatización o página. El aspecto lo define la marca de Weppa, no este repositorio.
+`generated/items/<id>.json` trae el grafo en `graph`: piezas, familia y conexiones con sentido ([formato](schemas/graph.schema.json)). Las piezas salen del manifiesto y la familia, de su receta (`assets/families.json`). El aspecto lo define la marca de Weppa, no este repositorio.
 
 Si un nodo tiene `icon: null`, usa las dos letras de su app en `letters`. No se repiten entre apps. La clave es el ID de la ficha de la app. En un proyecto, busca el nodo en `apps` del detalle y usa su `recipe` o `template`. El código propio y las automatizaciones no llevan letras.
 

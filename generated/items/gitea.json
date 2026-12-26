@@ -29,6 +29,18 @@
       }
     }
   },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "app",
+        "family": "app",
+        "name": "Gitea",
+        "template": "gitea"
+      }
+    ],
+    "connections": []
+  },
   "recommendedEngine": "lite",
   "manifest": {
     "name": "weppa.solo-gitea",
@@ -36,7 +48,8 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/gitea/project.yaml",
-    "sha256": "fec343511bf1018291ead43bc6a529ba5cb902bbe9ff2a8b1938ac72911b1734",
+    "sha256": "483e4c153030c85a5947fa9664d277924f6d295a504a5f66fa2be023f4f2fd62",
+    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
     "files": [
       {
         "path": "project.yaml",

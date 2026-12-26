@@ -29,6 +29,18 @@
       }
     }
   },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "app",
+        "family": "sitio",
+        "name": "Next.js",
+        "template": "nextjs"
+      }
+    ],
+    "connections": []
+  },
   "recommendedEngine": "lite",
   "manifest": {
     "name": "weppa.solo-nextjs",
@@ -36,7 +48,8 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/nextjs/project.yaml",
-    "sha256": "c97dfccea93702943c31f5cb1d7d254c659fecb61f1c82ad6ea84c420487216a",
+    "sha256": "8a0ac994d10a9bf9d46fbe7a376a054f3b0bf588baa13340ee42b5db8f58720a",
+    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
     "files": [
       {
         "path": "project.yaml",

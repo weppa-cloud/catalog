@@ -55,7 +55,10 @@
     ],
     "categories": [
       "Ventas y clientes"
-    ]
+    ],
+    "links": {
+      "sitio-notifies-avisos": "Tu sitio te avisa por correo cuando alguien envía el formulario"
+    }
   },
   "categories": [
     "Ventas y clientes"
@@ -87,6 +90,33 @@
       }
     }
   },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "sitio",
+        "family": "sitio",
+        "name": "Weppa Site",
+        "recipe": "app-weppa-site",
+        "domainInput": "dominio"
+      },
+      {
+        "id": "avisos",
+        "family": "auto",
+        "name": "Aviso por correo"
+      }
+    ],
+    "connections": [
+      {
+        "id": "sitio-notifies-avisos",
+        "from": "sitio",
+        "to": "avisos",
+        "type": "notifies",
+        "via": "public-url",
+        "purpose": "Tu sitio te avisa por correo cuando alguien envía el formulario"
+      }
+    ]
+  },
   "recommendedEngine": "lite",
   "manifest": {
     "name": "weppa.sitio-con-avisos",
@@ -94,7 +124,8 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "projects/sitio-con-avisos/project.yaml",
-    "sha256": "0d347d30c1be28163c77fc362ad0ea21741dfb4ef72df44bb60697511f863b20",
+    "sha256": "c8c2eccd56574b2f1916b47b57aa65d8e1e6f48a244f1caa104fd1428e75ed15",
+    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
     "files": [
       {
         "path": "f-site.files/automatizaciones/automations.json",

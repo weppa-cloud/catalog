@@ -29,6 +29,18 @@
       }
     }
   },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "app",
+        "family": "chat",
+        "name": "Ollama",
+        "template": "ollama"
+      }
+    ],
+    "connections": []
+  },
   "recommendedEngine": "max",
   "manifest": {
     "name": "weppa.solo-ollama",
@@ -36,7 +48,8 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/ollama/project.yaml",
-    "sha256": "86faec2e59c4e9c9a56358b336990b2e0c1fb8a109d8e2763438f680326fd32f",
+    "sha256": "49857543576a27704642f3cd9833e8e56cf72242b0ea6775742a97be619c6c78",
+    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
     "files": [
       {
         "path": "project.yaml",

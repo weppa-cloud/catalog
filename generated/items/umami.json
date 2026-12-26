@@ -29,6 +29,18 @@
       }
     }
   },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "app",
+        "family": "dato",
+        "name": "Umami",
+        "template": "umami"
+      }
+    ],
+    "connections": []
+  },
   "recommendedEngine": "lite",
   "manifest": {
     "name": "weppa.solo-umami",
@@ -36,7 +48,8 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/umami/project.yaml",
-    "sha256": "4a5b41577c74e21e5e204b236e0b968979b0ca9c5ea0ee1d6fa6b34a0c71312f",
+    "sha256": "434d4be6a35162f75ecc9cbe1d6a4b227fcb8639d35ed050a7060e6643d1d356",
+    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
     "files": [
       {
         "path": "project.yaml",

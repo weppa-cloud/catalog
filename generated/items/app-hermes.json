@@ -29,6 +29,18 @@
       }
     }
   },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "app",
+        "family": "chat",
+        "name": "Hermes",
+        "recipe": "app-hermes"
+      }
+    ],
+    "connections": []
+  },
   "recommendedEngine": "pro",
   "manifest": {
     "name": "weppa.solo-hermes",
@@ -36,7 +48,8 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/app-hermes/project.yaml",
-    "sha256": "93e5c75178fbe93ac56778f297d8bbcd7467a20d102267d0f4669117436eb074",
+    "sha256": "32c3f0ee61141ea689f0828033bfc8e30dd12c86048e2cf9d2d39e7ed9524f67",
+    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
     "files": [
       {
         "path": "project.yaml",

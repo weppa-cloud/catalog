@@ -34,7 +34,10 @@
     ],
     "categories": [
       "Datos"
-    ]
+    ],
+    "links": {
+      "calls-base": "Tu app guarda y lee cuentas y datos en PostgreSQL"
+    }
   },
   "categories": [
     "Datos"
@@ -61,10 +64,37 @@
         "icon": null
       },
       "web": {
-        "family": "sitio",
+        "family": "app",
         "icon": null
       }
     }
+  },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "base",
+        "family": "dato",
+        "name": "PostgreSQL",
+        "recipe": "app-postgres-17"
+      },
+      {
+        "id": "web",
+        "family": "app",
+        "name": "Tu app",
+        "recipe": "app-custom"
+      }
+    ],
+    "connections": [
+      {
+        "id": "calls-base",
+        "from": "web",
+        "to": "base",
+        "type": "calls",
+        "via": "account-db",
+        "purpose": "Tu app guarda y lee cuentas y datos en PostgreSQL"
+      }
+    ]
   },
   "recommendedEngine": "lite",
   "manifest": {
@@ -73,7 +103,8 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "projects/m1-next-postgres-auth/project.yaml",
-    "sha256": "ace49518cddf62adcc8cf00f5f2ae3fd2ad60d6a1ca8824a34b2ad1cfe60102c",
+    "sha256": "a1d74d3c0ac4565f6a38bdb45cf4955ceed29b757250e20a288e9fc92e1ecfc4",
+    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
     "files": [
       {
         "path": "codigo/.dockerignore",

@@ -29,6 +29,18 @@
       }
     }
   },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "app",
+        "family": "auto",
+        "name": "Langflow",
+        "template": "langflow"
+      }
+    ],
+    "connections": []
+  },
   "recommendedEngine": "pro",
   "manifest": {
     "name": "weppa.solo-langflow",
@@ -36,7 +48,8 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/langflow/project.yaml",
-    "sha256": "1ff7116432e6fa0a731a665a9ae17fccc63e1961b2c20766b32d8ab6ee3f07c7",
+    "sha256": "96b49d874bf5e8909fe8fffc8eef9e2a7e7627e50ab71c0f4f1dff37510b85d0",
+    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
     "files": [
       {
         "path": "project.yaml",

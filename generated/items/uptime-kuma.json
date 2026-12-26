@@ -29,6 +29,18 @@
       }
     }
   },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "app",
+        "family": "app",
+        "name": "Uptime Kuma",
+        "template": "uptime-kuma"
+      }
+    ],
+    "connections": []
+  },
   "recommendedEngine": "lite",
   "manifest": {
     "name": "weppa.solo-uptime-kuma",
@@ -36,7 +48,8 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/uptime-kuma/project.yaml",
-    "sha256": "83fb66098bd26659e217dd248b231622a663e89d134c05b9e53f9d5d9df93141",
+    "sha256": "d822bff2ff2d6d128f097ed460c6d89fc5040a9bec3e2960e87c56834ebc2126",
+    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
     "files": [
       {
         "path": "project.yaml",

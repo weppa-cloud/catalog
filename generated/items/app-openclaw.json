@@ -29,6 +29,18 @@
       }
     }
   },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "app",
+        "family": "chat",
+        "name": "OpenClaw",
+        "recipe": "app-openclaw"
+      }
+    ],
+    "connections": []
+  },
   "recommendedEngine": "pro",
   "manifest": {
     "name": "weppa.solo-openclaw",
@@ -36,7 +48,8 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/app-openclaw/project.yaml",
-    "sha256": "a99fd5bb8cde3748665c0c7282c43ac69be27c857485b61219abbe3275a20589",
+    "sha256": "4b8fc24ac07e974fe09decc2c48a2d464902c3d2764b33a2e886eedbffc0f707",
+    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
     "files": [
       {
         "path": "project.yaml",

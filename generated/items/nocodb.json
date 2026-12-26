@@ -29,6 +29,18 @@
       }
     }
   },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "app",
+        "family": "dato",
+        "name": "NocoDB",
+        "template": "nocodb"
+      }
+    ],
+    "connections": []
+  },
   "recommendedEngine": "lite",
   "manifest": {
     "name": "weppa.solo-nocodb",
@@ -36,7 +48,8 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/nocodb/project.yaml",
-    "sha256": "2805f02bb3a26193a81b48e22a2dff7d108cf524fd95874e3e621226deb4ebda",
+    "sha256": "5d3b176c63ec2b46827e12a7fdb79c44ff57cfea877fecc0ffbd6ccab9ae6f47",
+    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
     "files": [
       {
         "path": "project.yaml",

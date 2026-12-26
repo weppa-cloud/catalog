@@ -29,6 +29,18 @@
       }
     }
   },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "app",
+        "family": "app",
+        "name": "WAHA",
+        "template": "waha"
+      }
+    ],
+    "connections": []
+  },
   "recommendedEngine": "lite",
   "manifest": {
     "name": "weppa.solo-waha",
@@ -36,7 +48,8 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/waha/project.yaml",
-    "sha256": "c52de80647b075fd45b0dbca142fda25721e0ab39bbb249c935720ad942e7799",
+    "sha256": "950eb3ea70b210716cacc1c3d6e96c3637c1aeabd32bfd317ba7fb73eecbdad0",
+    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
     "files": [
       {
         "path": "project.yaml",

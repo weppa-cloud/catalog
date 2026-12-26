@@ -42,4 +42,6 @@ Cada acción de un paso (`do:`) tiene su frase en `assets/steps.json`. Si añade
 
 Cada ficha tiene **una sola** categoría en `categories` de `assets/web.json`.
 
+Cada conexión `calls`, `notifies`, `egress` o `mcp` lleva su «para qué» en `web.links.<id>` de `assets/web.json`. Los ids de piezas y conexiones quedan fijados en `assets/ids.json`: no renombres un id publicado. Una receta nueva declara su familia en `assets/families.json`.
+
 `assets/web.json` puede reescribir lo que ve el dueño sin tocar el paquete: `steps.<id>` (texto, o `null` para quitarlo) y `checks.<id>`.

@@ -29,6 +29,18 @@
       }
     }
   },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "app",
+        "family": "auto",
+        "name": "Flowise",
+        "template": "flowise"
+      }
+    ],
+    "connections": []
+  },
   "recommendedEngine": "lite",
   "manifest": {
     "name": "weppa.solo-flowise",
@@ -36,7 +48,8 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/flowise/project.yaml",
-    "sha256": "440c25381b950217236b520116d1a6030c44414a4aaeac7fca6428cbe7685d5f",
+    "sha256": "1a47a5d6b1d19c4c150223d7fba3a935cdfc91bceacb66d62adae057c8729bb8",
+    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
     "files": [
       {
         "path": "project.yaml",

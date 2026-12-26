@@ -29,6 +29,18 @@
       }
     }
   },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "app",
+        "family": "app",
+        "name": "listmonk",
+        "template": "listmonk"
+      }
+    ],
+    "connections": []
+  },
   "recommendedEngine": "lite",
   "manifest": {
     "name": "weppa.solo-listmonk",
@@ -36,7 +48,8 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/listmonk/project.yaml",
-    "sha256": "2d34e640ae5e719c4c496ec3fe89f0cd8a23e060b3cab2b3611fa43e68d3100f",
+    "sha256": "71c35c50a2452325d3f75c9d8e23003effd9259206f4c3708efcd4899f46ceb6",
+    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
     "files": [
       {
         "path": "project.yaml",

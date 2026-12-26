@@ -29,6 +29,18 @@
       }
     }
   },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "app",
+        "family": "dato",
+        "name": "PostgreSQL",
+        "recipe": "app-postgres-17"
+      }
+    ],
+    "connections": []
+  },
   "recommendedEngine": "lite",
   "manifest": {
     "name": "weppa.solo-postgres-17",
@@ -36,7 +48,8 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "generated/manifests/app-postgres-17/project.yaml",
-    "sha256": "1a8862351beaa168d00b139f5e43638f89789ddb5c90e08544f9c72e84eee79d",
+    "sha256": "bb1966412f85e636812c4c1e79a71c8a41491b23ca894767fb027db936a15a21",
+    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
     "files": [
       {
         "path": "project.yaml",

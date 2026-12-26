@@ -26,7 +26,10 @@
     ],
     "categories": [
       "IA y agentes"
-    ]
+    ],
+    "links": {
+      "calls-base": "Tu API guarda y lee su cola de trabajos en PostgreSQL"
+    }
   },
   "categories": [
     "IA y agentes"
@@ -53,10 +56,37 @@
         "icon": null
       },
       "api": {
-        "family": "auto",
+        "family": "app",
         "icon": null
       }
     }
+  },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "base",
+        "family": "dato",
+        "name": "PostgreSQL",
+        "recipe": "app-postgres-17"
+      },
+      {
+        "id": "api",
+        "family": "app",
+        "name": "Tu API",
+        "recipe": "app-custom"
+      }
+    ],
+    "connections": [
+      {
+        "id": "calls-base",
+        "from": "api",
+        "to": "base",
+        "type": "calls",
+        "via": "account-db",
+        "purpose": "Tu API guarda y lee su cola de trabajos en PostgreSQL"
+      }
+    ]
   },
   "recommendedEngine": "lite",
   "manifest": {
@@ -65,7 +95,8 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.4.0",
     "path": "projects/m5-agente-postgres-colas/project.yaml",
-    "sha256": "ba5d251dce74899dbfe3c00974760aac10d7f230647dbbf974b4b500ce8e2ef3",
+    "sha256": "220a32b640f68f94190b8437666cba7d23c98ae7b8851deb70bd3c71a68c6d17",
+    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
     "files": [
       {
         "path": "codigo/.dockerignore",
