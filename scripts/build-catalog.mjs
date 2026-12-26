@@ -59,7 +59,10 @@ function buildGraph(id, title, spec) {
   };
   const pieceList = [
     ...apps.map(([pieceId, {recipe, template}]) => {
-      const family = families[recipe ?? template];
+      // Solo la app propia no dice qué es la pieza: ahí la ficha puede declararlo.
+      const declared = texts.nodes?.[pieceId]?.family;
+      if (declared && recipe !== 'app-custom') throw new Error(`assets/web.json: ${id} ${pieceId} toma la familia de su receta`);
+      const family = declared ?? families[recipe ?? template];
       if (!family) throw new Error(`Receta sin familia en assets/families.json: ${recipe ?? template}`);
       return piece(pieceId, family, recipe ? {recipe} : {template});
     }),

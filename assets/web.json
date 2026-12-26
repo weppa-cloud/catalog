@@ -58,7 +58,8 @@
       },
       "web": {
         "name": "Tu app",
-        "description": "La página y el ingreso"
+        "description": "La página y el ingreso",
+        "family": "sitio"
       }
     },
     "asks": [
@@ -85,7 +86,8 @@
     "nodes": {
       "web": {
         "name": "Web y API",
-        "description": "La página, las cuentas y los archivos"
+        "description": "La página, las cuentas y los archivos",
+        "family": "sitio"
       },
       "base": {
         "name": "PostgreSQL",
@@ -118,7 +120,8 @@
       },
       "api": {
         "name": "Tu API",
-        "description": "Recibe los trabajos y los hace"
+        "description": "Recibe los trabajos y los hace",
+        "family": "auto"
       }
     },
     "asks": [

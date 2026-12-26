@@ -16,7 +16,8 @@
       },
       "api": {
         "name": "Tu API",
-        "description": "Recibe los trabajos y los hace"
+        "description": "Recibe los trabajos y los hace",
+        "family": "auto"
       }
     },
     "asks": [
@@ -56,7 +57,7 @@
         "icon": null
       },
       "api": {
-        "family": "app",
+        "family": "auto",
         "icon": null
       }
     }
@@ -72,7 +73,7 @@
       },
       {
         "id": "api",
-        "family": "app",
+        "family": "auto",
         "name": "Tu API",
         "recipe": "app-custom"
       }

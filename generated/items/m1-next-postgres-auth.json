@@ -24,7 +24,8 @@
       },
       "web": {
         "name": "Tu app",
-        "description": "La página y el ingreso"
+        "description": "La página y el ingreso",
+        "family": "sitio"
       }
     },
     "asks": [
@@ -64,7 +65,7 @@
         "icon": null
       },
       "web": {
-        "family": "app",
+        "family": "sitio",
         "icon": null
       }
     }
@@ -80,7 +81,7 @@
       },
       {
         "id": "web",
-        "family": "app",
+        "family": "sitio",
         "name": "Tu app",
         "recipe": "app-custom"
       }
