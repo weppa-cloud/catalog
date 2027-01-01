@@ -5,7 +5,8 @@
   "scripts": {
     "validate": "node scripts/validate-projects.ts",
     "build": "node scripts/build-catalog.mjs",
-    "check": "npm run validate && node scripts/build-catalog.mjs --check"
+    "claims": "node --test tests/m4-claims.test.ts",
+    "check": "npm run validate && node scripts/build-catalog.mjs --check && npm run claims"
   },
   "dependencies": {
     "js-yaml": "5.5.0"

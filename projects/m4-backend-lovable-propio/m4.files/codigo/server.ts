@@ -4,6 +4,7 @@ import { bearer } from "npm:better-auth@1.7.31/plugins";
 import { getMigrations } from "npm:better-auth@1.7.31/db/migration";
 import pg from "npm:pg@8.13.1";
 import { SignJWT } from "npm:jose@5.9.6";
+import { claimsOf, type SessionUser } from "./claims.ts";
 
 const env = (k: string, d?: string) => Deno.env.get(k) ?? d ?? (() => { throw new Error("falta " + k); })();
 const db = { host: env("DATABASE_HOST"), user: env("DATABASE_USER", "app"), password: env("DATABASE_PASSWORD"), database: env("DATABASE_NAME", "app") };
@@ -54,7 +55,7 @@ const fdir = new URL("./functions/", import.meta.url).pathname, port = env("PORT
 const closed = ["127.0.0.1:3001", "localhost:3001", "0.0.0.0:3001", "[::1]:3001", `${db.host}:5432`].join(",");
 function runFunctions() {
   new Deno.Command(Deno.execPath(), {
-    args: ["run", "--no-prompt", "--no-lock", "--node-modules-dir=none", "--v8-flags=--max-old-space-size=256", "--allow-net", `--deny-net=${closed}`, "--allow-env",
+    args: ["run", "--no-prompt", "--node-modules-dir=none", "--v8-flags=--max-old-space-size=256", "--allow-net", `--deny-net=${closed}`, "--allow-env",
       `--allow-read=${fdir},${new URL("./std-serve.ts", import.meta.url).pathname}`, new URL("./functions.ts", import.meta.url).pathname],
     clearEnv: true,
     env: { HOME: "/tmp", DENO_DIR: env("DENO_DIR", "/tmp/deno"), SUPABASE_URL: `http://127.0.0.1:${port}`, SUPABASE_ANON_KEY: "public" },
@@ -62,21 +63,21 @@ function runFunctions() {
 }
 runFunctions();
 
-const sign = (u: { id: string; email: string }) => new SignJWT({ sub: u.id, email: u.email, role: "authenticated" })
+const sign = (u: SessionUser) => new SignJWT(claimsOf(u))
   .setProtectedHeader({ alg: "HS256" }).setExpirationTime("60s").sign(new TextEncoder().encode(jwtSecret));
 
 /** SQL como el usuario de la petición: valen las políticas RLS de Lovable. */
-async function asUser(user: { id: string; email: string } | undefined, sql: string, args: unknown[]) {
+async function asUser(user: SessionUser | undefined, sql: string, args: unknown[]) {
   const c = await pool.connect();
   try {
     await c.query("begin");
     await c.query(`set local role ${user ? "authenticated" : "anon"}`);
-    await c.query("select set_config('request.jwt.claims',$1,true)", [JSON.stringify(user ? { sub: user.id, email: user.email, role: "authenticated" } : {})]);
+    await c.query("select set_config('request.jwt.claims',$1,true)", [JSON.stringify(user ? claimsOf(user) : {})]);
     const r = await c.query(sql, args); await c.query("commit"); return r;
   } catch (e) { await c.query("rollback"); throw e; } finally { c.release(); }
 }
 
-async function storage(req: Request, path: string, user?: { id: string; email: string }) {
+async function storage(req: Request, path: string, user?: SessionUser) {
   // Se decodifica antes de partir: "..%2F" no puede saltarse la comprobación.
   let [mode, ...rest] = path.split("/").map(decodeURIComponent).join("/").split("/");
   if (mode !== "public" && mode !== "authenticated") { rest = [mode, ...rest]; mode = ""; }

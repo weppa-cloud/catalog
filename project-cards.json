@@ -54,7 +54,9 @@
     "title": "Backend abierto para apps hechas con IA",
     "requirements": [
       "Aporta el repositorio de tu app para copiar sus migraciones y funciones.",
-      "Tu app debe cambiar el registro e ingreso al cliente de Better Auth; no migra usuarios de Supabase."
+      "Tu app debe cambiar el registro e ingreso al cliente de Better Auth; no migra usuarios de Supabase.",
+      "El registro queda abierto por defecto: cualquiera con la dirección puede crear una cuenta. Para cerrarlo, pon ALLOW_SIGNUP=false en el manifiesto y vuelve a desplegar. El correo no se verifica al registrarse.",
+      "Cada archivo pesa hasta 10 MB; no hay tope por usuario, así que una cuenta puede llenar el disco."
     ]
   }
 }

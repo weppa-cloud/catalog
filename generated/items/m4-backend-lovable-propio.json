@@ -32,7 +32,9 @@
   "agentPrompt": "Despliega «Backend abierto para apps hechas con IA» con Weppa: https://weppa.ai/d/m4-backend-lovable-propio",
   "requirements": [
     "Aporta el repositorio de tu app para copiar sus migraciones y funciones.",
-    "Tu app debe cambiar el registro e ingreso al cliente de Better Auth; no migra usuarios de Supabase."
+    "Tu app debe cambiar el registro e ingreso al cliente de Better Auth; no migra usuarios de Supabase.",
+    "El registro queda abierto por defecto: cualquiera con la dirección puede crear una cuenta. Para cerrarlo, pon ALLOW_SIGNUP=false en el manifiesto y vuelve a desplegar. El correo no se verifica al registrarse.",
+    "Cada archivo pesa hasta 10 MB; no hay tope por usuario, así que una cuenta puede llenar el disco."
   ],
   "origin": "project-manifest",
   "manifestValidation": "passed",
@@ -70,18 +72,18 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.5.0",
     "path": "projects/m4-backend-lovable-propio/project.yaml",
-    "sha256": "f7dabca02b51fc2aabdddf1fc8d7af2dbc074f1402d7c92f9bcbb512ab73d672",
+    "sha256": "9b4498a7f5d1ccf532d17cb571bd17c5feffe9d0de6e2bb778e3464460807c36",
     "piecesSha256": "2fe599bbe1c4428a7d2eb2084cd376d3d6ccd9771a74141caa0d4396c4b7be22",
     "files": [
       {
         "path": "m4.files/codigo/.dockerignore",
-        "bytes": 26,
-        "sha256": "627df81a2daade4ef73c8c929efb6bb0869e4d9494b1c843a60c2496c8be884b"
+        "bytes": 52,
+        "sha256": "24c4db44e58f30b9258ad58177e5ae3d54caa9c71957473875b813087d60d864"
       },
       {
         "path": "m4.files/codigo/Dockerfile",
-        "bytes": 1347,
-        "sha256": "e899a1e613009ee15b21299ea1c3d12efa5b3cb8d03c01f24c671732feb12210"
+        "bytes": 1337,
+        "sha256": "eb938c57d12c305c2f255b0ed3cbb55bdb48271b133c542603315ea7593679df"
       },
       {
         "path": "m4.files/codigo/base.sql",
@@ -89,9 +91,19 @@
         "sha256": "3ca4335d6a41b8de914d8ff63c44644bfdfe68b63761b58881b69fbbd8c44a2d"
       },
       {
+        "path": "m4.files/codigo/claims.ts",
+        "bytes": 360,
+        "sha256": "74419eb61c2c88feaeccfed5c487d9e1f70e7521d2e0266b2ee60fa9794af2d6"
+      },
+      {
         "path": "m4.files/codigo/deno.json",
         "bytes": 371,
         "sha256": "61c7ab21574c64089af46da412d0c894007ce17d1dff32c815ffba33d90ab646"
+      },
+      {
+        "path": "m4.files/codigo/deno.lock",
+        "bytes": 8688,
+        "sha256": "b36c4e8864872f4988563b193dd2b998b9e5cf47a5ced39d07c65ee80f43586f"
       },
       {
         "path": "m4.files/codigo/functions/hola/index.ts",
@@ -120,13 +132,13 @@
       },
       {
         "path": "m4.files/codigo/server.ts",
-        "bytes": 13550,
-        "sha256": "4750f75ba25115c5df397ac88b91529f8d24f8aa9c3e43256b80989aa2e0f6b2"
+        "bytes": 13456,
+        "sha256": "b428b492f6f8ccf8a0991b72fdb94cedc0b7f299cad8527fefe607d9114f5b23"
       },
       {
         "path": "m4.files/codigo/start.sh",
-        "bytes": 776,
-        "sha256": "10bd7d8d44adf129107e0c7ed4d378464b96fbfbace75b8c88fdb869076af0bb"
+        "bytes": 766,
+        "sha256": "70ed334e0677320d856a661a4fd9680193b00d63db4744ec6e47b51eabd98287"
       },
       {
         "path": "m4.files/codigo/std-serve.ts",

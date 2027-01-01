@@ -8,6 +8,8 @@ Sin certificación vinculada a este paquete.
 
 - Aporta el repositorio de tu app para copiar sus migraciones y funciones.
 - Tu app debe cambiar el registro e ingreso al cliente de Better Auth; no migra usuarios de Supabase.
+- El registro queda abierto por defecto: cualquiera con la dirección puede crear una cuenta. Para cerrarlo, pon ALLOW_SIGNUP=false en el manifiesto y vuelve a desplegar. El correo no se verifica al registrarse.
+- Cada archivo pesa hasta 10 MB; no hay tope por usuario, así que una cuenta puede llenar el disco.
 
 1. Comprueba si Weppa está disponible en tu cliente MCP. Si falta, agrega el servidor remoto [Weppa](https://mcp.weppa.co/mcp) con transporte Streamable HTTP y pide al usuario que autorice su cuenta mediante OAuth. Usa la [guía de conexión](https://weppa.ai/es/docs/empezar/) para el cliente que corresponda. Retoma cuando la conexión esté disponible.
 2. Abre [el manifiesto](../../projects/m4-backend-lovable-propio/project.yaml) y [la ficha técnica con el inventario de archivos](../items/m4-backend-lovable-propio.json). Resuelve las rutas relativas en el mismo commit de GitHub que sirvió esta página. Verifica las huellas antes de crear recursos. Si falta un archivo, no coincide la revisión o no puedes resolver un requisito, informa el problema antes de continuar.
@@ -16,17 +18,19 @@ Sin certificación vinculada a este paquete.
 
 ## Archivos del paquete
 
-- [m4.files/codigo/.dockerignore](../../projects/m4-backend-lovable-propio/m4.files/codigo/.dockerignore) · SHA-256 `627df81a2daade4ef73c8c929efb6bb0869e4d9494b1c843a60c2496c8be884b`
-- [m4.files/codigo/Dockerfile](../../projects/m4-backend-lovable-propio/m4.files/codigo/Dockerfile) · SHA-256 `e899a1e613009ee15b21299ea1c3d12efa5b3cb8d03c01f24c671732feb12210`
+- [m4.files/codigo/.dockerignore](../../projects/m4-backend-lovable-propio/m4.files/codigo/.dockerignore) · SHA-256 `24c4db44e58f30b9258ad58177e5ae3d54caa9c71957473875b813087d60d864`
+- [m4.files/codigo/Dockerfile](../../projects/m4-backend-lovable-propio/m4.files/codigo/Dockerfile) · SHA-256 `eb938c57d12c305c2f255b0ed3cbb55bdb48271b133c542603315ea7593679df`
 - [m4.files/codigo/base.sql](../../projects/m4-backend-lovable-propio/m4.files/codigo/base.sql) · SHA-256 `3ca4335d6a41b8de914d8ff63c44644bfdfe68b63761b58881b69fbbd8c44a2d`
+- [m4.files/codigo/claims.ts](../../projects/m4-backend-lovable-propio/m4.files/codigo/claims.ts) · SHA-256 `74419eb61c2c88feaeccfed5c487d9e1f70e7521d2e0266b2ee60fa9794af2d6`
 - [m4.files/codigo/deno.json](../../projects/m4-backend-lovable-propio/m4.files/codigo/deno.json) · SHA-256 `61c7ab21574c64089af46da412d0c894007ce17d1dff32c815ffba33d90ab646`
+- [m4.files/codigo/deno.lock](../../projects/m4-backend-lovable-propio/m4.files/codigo/deno.lock) · SHA-256 `b36c4e8864872f4988563b193dd2b998b9e5cf47a5ced39d07c65ee80f43586f`
 - [m4.files/codigo/functions/hola/index.ts](../../projects/m4-backend-lovable-propio/m4.files/codigo/functions/hola/index.ts) · SHA-256 `1fe3cdbe83a7f8f391a10d81a6503676f4d795e5be3f808e7a0a9618b38b6a65`
 - [m4.files/codigo/functions.ts](../../projects/m4-backend-lovable-propio/m4.files/codigo/functions.ts) · SHA-256 `09c04848bdfba491056d8a63938745b6ef2a10868916d7393cae53eef986c8ba`
 - [m4.files/codigo/migrations/001_ejemplo.sql](../../projects/m4-backend-lovable-propio/m4.files/codigo/migrations/001_ejemplo.sql) · SHA-256 `7ad6d65a20fcd3291a7028d86750e1fc8c24cd02b87ad10e3fac6ab17391da56`
 - [m4.files/codigo/migrations/LEEME.md](../../projects/m4-backend-lovable-propio/m4.files/codigo/migrations/LEEME.md) · SHA-256 `f99d81c6e6ea40e8531b5492f2bd25aece4efb2c7b2f4f96f8caf9c9f153a3b6`
 - [m4.files/codigo/rls.sql](../../projects/m4-backend-lovable-propio/m4.files/codigo/rls.sql) · SHA-256 `b5c28ebdce62989cac3bba72995d4cffa30fbb69b9752c325bd8dac0f1eda01b`
-- [m4.files/codigo/server.ts](../../projects/m4-backend-lovable-propio/m4.files/codigo/server.ts) · SHA-256 `4750f75ba25115c5df397ac88b91529f8d24f8aa9c3e43256b80989aa2e0f6b2`
-- [m4.files/codigo/start.sh](../../projects/m4-backend-lovable-propio/m4.files/codigo/start.sh) · SHA-256 `10bd7d8d44adf129107e0c7ed4d378464b96fbfbace75b8c88fdb869076af0bb`
+- [m4.files/codigo/server.ts](../../projects/m4-backend-lovable-propio/m4.files/codigo/server.ts) · SHA-256 `b428b492f6f8ccf8a0991b72fdb94cedc0b7f299cad8527fefe607d9114f5b23`
+- [m4.files/codigo/start.sh](../../projects/m4-backend-lovable-propio/m4.files/codigo/start.sh) · SHA-256 `70ed334e0677320d856a661a4fd9680193b00d63db4744ec6e47b51eabd98287`
 - [m4.files/codigo/std-serve.ts](../../projects/m4-backend-lovable-propio/m4.files/codigo/std-serve.ts) · SHA-256 `445ebf6968d0e6b467265c1aa1e565f73e22fbd11101b2200be87821cf8a86d1`
 - [m4.files/codigo/sync.sql](../../projects/m4-backend-lovable-propio/m4.files/codigo/sync.sql) · SHA-256 `6438e407af606d7122a75017b0baad3dd143912928ae6c9f68c935f92116fbf8`
 - [m4.files/codigo/web/index.html](../../projects/m4-backend-lovable-propio/m4.files/codigo/web/index.html) · SHA-256 `68be693fc11d0b54ce2bc3a1ed4ddee1f74c7eab0572187c696b9636f3697bce`

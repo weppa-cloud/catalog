@@ -20,6 +20,6 @@ WORKDIR /app
 COPY --chmod=755 . .
 RUN rm -rf web
 COPY --from=web --chmod=755 /w/dist /app/public
-RUN deno cache --no-lock --node-modules-dir=none server.ts functions.ts $(find functions -name index.ts) && chown -R 1000:1000 /deno-dir
+RUN deno cache --node-modules-dir=none server.ts functions.ts $(find functions -name index.ts) && chown -R 1000:1000 /deno-dir
 USER 1000
 CMD ["sh", "start.sh"]

@@ -13,4 +13,4 @@ if ! command -v postgrest >/dev/null; then
   tar -xJf /tmp/pgrst.tar.xz -C /tmp
   export POSTGREST_BIN=/tmp/postgrest
 fi
-exec deno run --no-lock --node-modules-dir=none -A server.ts
+exec deno run --node-modules-dir=none -A server.ts
