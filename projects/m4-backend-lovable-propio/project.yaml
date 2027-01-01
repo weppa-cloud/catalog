@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=./schema.json
+apiVersion: weppa.co/v1alpha2
+kind: Project
+metadata:
+  name: weppa.backend-lovable-abierto
+  version: 1.0.6
+  card:
+    outcome: "Backend abierto con datos, usuarios, archivos y funciones para tu app de Lovable o Bolt"
+    use_when: "Quieres tus datos en tu cuenta de Weppa y aceptas cambiar el registro e ingreso de tu app"
+spec:
+  inputs:
+    web:
+      type: url
+      label: "Dirección publicada de tu app web"
+  secrets:
+    db_password:
+      issuer: api
+      generate:
+        format: hex
+    auth_secret:
+      issuer: api
+      generate:
+        format: base64url
+  apps:
+    api:
+      recipe: app-custom
+      image: "denoland/deno:alpine-2.9.9@sha256:745ae2e79e43783b1847e2ab2af42d1ce86ae16ac8c48957ced7c227483b4ff4"
+      size:
+        min: lite
+      code:
+        dir: "m4.files/codigo/"
+        start: "sh start.sh"
+      env:
+        DATABASE_HOST: "{{app.api.namespace}}-db"
+        DATABASE_USER: "app"
+        DATABASE_NAME: "app"
+        NODE_ENV: "production"
+        ALLOW_SIGNUP: "true"
+        MAX_UPLOAD_MB: "10"
+        PUBLIC_URL: "{{app.api.url}}"
+        WEB_ORIGIN: "{{input.web}}"
+        FILES_DIR: "/data/files"
+  links:
+    - id: api-reads-input-web
+      from: api
+      to: web
+      type: reads_input
+    - id: api-uses-secret-db
+      from: api
+      to: db_password
+      type: uses_secret
+      as: DATABASE_PASSWORD
+    - id: api-uses-secret-auth
+      from: api
+      to: auth_secret
+      type: uses_secret
+      as: BETTER_AUTH_SECRET
+  steps:
+    - id: entregar-repo
+      who: owner
+      target: api
+      do: manual
+      text: "Compartir el repositorio de la app para copiar supabase/migrations y supabase/functions"
+    - id: desplegar
+      who: agent
+      target: api
+      do: deploy-code
+      text: "Imagen de codigo/ por digest. El agente crea con resources_create_or_update: base <app>-db (part-db-postgres, clave db-password con guion); Deployment y Service de la api con el nombre de la app, env PORT=8080, Service 80 hacia 8080; disco <app>-data en /data, runAsUser 1000"
+      dependsOn:
+        - entregar-repo
+    - id: adaptar-web
+      who: owner
+      target: api
+      do: manual
+      text: "Con tu agente: apuntar supabase-js a la nueva dirección y cambiar supabase.auth por el cliente de Better Auth"
+      dependsOn:
+        - desplegar
+    - id: probar
+      who: owner
+      target: api
+      do: test
+      text: "Registrar dos usuarios y comprobar que cada uno ve solo sus datos y sus archivos; sin sesión, las funciones responden 401. El registro está abierto (ALLOW_SIGNUP=true): cualquiera con la URL puede crear cuenta. Si nadie más debe registrarse, poner ALLOW_SIGNUP en false"
+      dependsOn:
+        - adaptar-web
+    - id: entrega
+      who: owner
+      target: api
+      do: manual
+      text: "Entrega: el manifiesto cuida servidor, base y claves. Tus tablas, políticas, usuarios y archivos son tuyos. No migra usuarios de Supabase: se registran de nuevo"
+      dependsOn:
+        - probar
+  checks:
+    - id: salud
+      kind: ready
+      target: api
+      expect: "La ruta de salud responde y llega a la base"
+    - id: aislamiento
+      kind: e2e
+      target: api
+      expect: "Un usuario guarda un dato y un archivo; otro usuario no puede leerlos ni cambiarlos; sin sesión, las funciones y las subidas responden 401"
+      covers:
+        - api:code
+        - desplegar
+        - api-uses-secret-db
+        - probar

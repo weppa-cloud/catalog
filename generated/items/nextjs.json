@@ -46,10 +46,10 @@
     "name": "weppa.solo-nextjs",
     "version": "1.0.0",
     "apiVersion": "weppa.co/v1alpha2",
-    "formatVersion": "4.4.0",
+    "formatVersion": "4.5.0",
     "path": "generated/manifests/nextjs/project.yaml",
     "sha256": "8a0ac994d10a9bf9d46fbe7a376a054f3b0bf588baa13340ee42b5db8f58720a",
-    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
+    "piecesSha256": "2fe599bbe1c4428a7d2eb2084cd376d3d6ccd9771a74141caa0d4396c4b7be22",
     "files": [
       {
         "path": "project.yaml",

@@ -3,7 +3,7 @@ apiVersion: weppa.co/v1alpha2
 kind: Project
 metadata:
   name: weppa.web-postgres-login
-  version: 1.0.8
+  version: 1.0.9
   card:
     outcome: "Tu app web con usuarios y datos en tu propio Postgres"
     use_when: "Quieres un ejemplo de app Next.js con login por invitación y base propia"
@@ -17,6 +17,10 @@ spec:
       issuer: base
       ask:
         help: "La clave inicial de tu base, en Claves de esa app"
+    bootstrap_token:
+      issuer: owner
+      ask:
+        help: "Un código de 24 o más caracteres que inventas tú; lo usas para registrarte"
     auth_secret:
       issuer: web
       generate:
@@ -54,6 +58,11 @@ spec:
       to: db_password
       type: uses_secret
       as: DATABASE_PASSWORD
+    - id: usa-token-arranque
+      from: web
+      to: bootstrap_token
+      type: uses_secret
+      as: BOOTSTRAP_TOKEN
     - id: usa-clave-sesion
       from: web
       to: auth_secret
@@ -69,6 +78,13 @@ spec:
       target: usa-clave-base
       do: paste-secret
       text: "El dueño pega, en UN solo formulario de claves de la app web (no de la base), nombre db-password (guion), con DATABASE_PASSWORD (clave inicial), DATABASE_USER y OWNER_EMAIL (su correo de Weppa) y BOOTSTRAP_TOKEN (24+ caracteres que inventa él; Weppa no lo genera)"
+    - id: pegar-token-arranque
+      who: owner
+      target: usa-token-arranque
+      do: paste-secret
+      text: "Va en el MISMO formulario db-password del paso anterior, no en otro: es su campo BOOTSTRAP_TOKEN. El agente lo monta en la app web con secretKeyRef (name db-password, key BOOTSTRAP_TOKEN) y nunca lee su valor. Sin él, el dueño no puede registrarse"
+      dependsOn:
+        - pegar-clave-base
     - id: desplegar
       who: agent
       target: web
@@ -76,6 +92,7 @@ spec:
       text: "Imagen de codigo/ (GitHub Actions) por digest; el start no se usa. Deployment y Service se llaman como la app; Service 80 hacia 8080. runAsUser 1000, allowPrivilegeEscalation false, drop ALL, seccomp RuntimeDefault, automountServiceAccountToken false. 1 GiB, sondas /api/health"
       dependsOn:
         - pegar-clave-base
+        - pegar-token-arranque
     - id: handoff
       who: owner
       target: web

@@ -88,10 +88,10 @@
     "name": "weppa.odoo-dian",
     "version": "1.0.1",
     "apiVersion": "weppa.co/v1alpha2",
-    "formatVersion": "4.4.0",
+    "formatVersion": "4.5.0",
     "path": "projects/odoo-facturacion-dian/project.yaml",
     "sha256": "d5aa4d4185e274046a669ba6ea8911183b36b436bfb4f0ab7165f53804603e87",
-    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
+    "piecesSha256": "2fe599bbe1c4428a7d2eb2084cd376d3d6ccd9771a74141caa0d4396c4b7be22",
     "files": [
       {
         "path": "facturacion-dian.files/semillas/modulos.txt",

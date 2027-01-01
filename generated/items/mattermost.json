@@ -46,10 +46,10 @@
     "name": "weppa.solo-mattermost",
     "version": "1.0.0",
     "apiVersion": "weppa.co/v1alpha2",
-    "formatVersion": "4.4.0",
+    "formatVersion": "4.5.0",
     "path": "generated/manifests/mattermost/project.yaml",
     "sha256": "22b84e98262de102b6e7bc46cec305414cde31ecefd0751f3519ae3fac94d18a",
-    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
+    "piecesSha256": "2fe599bbe1c4428a7d2eb2084cd376d3d6ccd9771a74141caa0d4396c4b7be22",
     "files": [
       {
         "path": "project.yaml",

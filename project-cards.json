@@ -42,5 +42,19 @@
       "La conexión de WhatsApp usa Evolution API, una integración no oficial. WhatsApp puede bloquear el número.",
       "Motor recomendado para Chatwoot: Pro, según el tamaño base de su receta."
     ]
+  },
+  "m3-lovable-supabase-partner": {
+    "title": "Tu app web con tu propio Supabase",
+    "requirements": [
+      "Necesitas un proyecto de Supabase en tu cuenta y su clave publicable (nunca la secreta).",
+      "Supabase queda a tu cargo: plan, copias y claves. Weppa opera solo la web."
+    ]
+  },
+  "m4-backend-lovable-propio": {
+    "title": "Backend abierto para apps hechas con IA",
+    "requirements": [
+      "Aporta el repositorio de tu app para copiar sus migraciones y funciones.",
+      "Tu app debe cambiar el registro e ingreso al cliente de Better Auth; no migra usuarios de Supabase."
+    ]
   }
 }

@@ -1,0 +1,121 @@
+# yaml-language-server: $schema=./schema.json
+apiVersion: weppa.co/v1alpha2
+kind: Project
+metadata:
+  name: weppa.web-con-supabase
+  version: 1.0.0
+  card:
+    outcome: "Tu app web en Weppa con usuarios y datos en tu cuenta de Supabase"
+    use_when: "Empiezas una app hecha con IA y quieres que Supabase sea tuyo"
+spec:
+  inputs:
+    supabase_url:
+      type: url
+      label: "Dirección de tu proyecto de Supabase (Connect, Project URL)"
+    supabase_publishable:
+      type: text
+      label: "Clave publicable de tu proyecto (empieza por sb_publishable). No pegues la secreta"
+  apps:
+    web:
+      recipe: app-custom
+      size:
+        min: lite
+      image: "node@sha256:0a7108bf6c7bf5de370ffb1a3ed6be93d405b43ff159f681a8d18c0e2bc2e402"
+      code:
+        dir: "codigo/"
+        start: "npm ci && npm run build && npm start"
+      env:
+        VITE_SUPABASE_URL: "{{input.supabase_url}}"
+        VITE_SUPABASE_PUBLISHABLE_KEY: "{{input.supabase_publishable}}"
+  externals:
+    supabase:
+      host: supabase.co
+  links:
+    - id: web-reads-url
+      from: web
+      to: supabase_url
+      type: reads_input
+    - id: web-reads-publishable
+      from: web
+      to: supabase_publishable
+      type: reads_input
+    - id: web-egress-supabase
+      from: web
+      to: supabase
+      type: egress
+  steps:
+    - id: cuenta
+      who: owner
+      target: web
+      do: manual
+      text: "Crear en Supabase, con tu cuenta, un proyecto nuevo (o elegir uno). Guarda la contraseña de la base: no se la pases al agente"
+    - id: repo
+      who: owner
+      target: web
+      do: manual
+      text: "Crear en tu GitHub un repositorio con la carpeta supabase/ de este proyecto"
+      dependsOn:
+        - cuenta
+    - id: correo
+      who: owner
+      target: web-egress-supabase
+      do: manual
+      text: "En Supabase, Authentication: poner tu servidor de correo (SMTP) o desactivar Confirm email. Sin eso, solo tu equipo puede registrarse"
+      dependsOn:
+        - cuenta
+    - id: migraciones
+      who: owner
+      target: web-egress-supabase
+      do: manual
+      text: "En Supabase, conectar tu repositorio de GitHub y activar Deploy to production: aplica supabase/migrations y las funciones"
+      dependsOn:
+        - repo
+    - id: desplegar
+      who: agent
+      target: web
+      do: deploy-code
+      dependsOn:
+        - migraciones
+        - correo
+    - id: volver
+      who: owner
+      target: web-egress-supabase
+      do: manual
+      text: "En Supabase, Authentication, URL Configuration: poner la dirección de tu app como Site URL"
+      dependsOn:
+        - desplegar
+    - id: probar
+      who: owner
+      target: web
+      do: test
+      text: "Registrarte, salir, entrar, guardar una tarea y recargar. Con otro usuario no debe verse"
+      dependsOn:
+        - volver
+    - id: entrega
+      who: owner
+      target: web
+      do: manual
+      text: "Queda a tu cargo el proyecto de Supabase: plan, pausa del plan gratis, copias y claves. Weppa opera solo la web"
+      dependsOn:
+        - probar
+  checks:
+    - id: web-lista
+      kind: ready
+      target: web
+      expect: "La página responde 200"
+    - id: supabase-vivo
+      kind: ready
+      target: web-egress-supabase
+      expect: "Con la clave publicable, auth health responde 200"
+    - id: tabla-aplicada
+      kind: ready
+      target: web-egress-supabase
+      expect: "Con la clave publicable, la tabla todos responde 200 y no 404"
+    - id: guardar
+      kind: e2e
+      target: web
+      expect: "Un usuario nuevo guarda una tarea y la ve al recargar"
+      covers:
+        - "web:code"
+        - migraciones
+        - probar
