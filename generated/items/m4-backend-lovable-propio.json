@@ -1,0 +1,314 @@
+{
+  "id": "m4-backend-lovable-propio",
+  "title": "Backend abierto para apps hechas con IA",
+  "web": {
+    "profiles": [
+      "creador",
+      "tecnico"
+    ],
+    "goals": [
+      "app"
+    ],
+    "order": 9,
+    "nodes": {
+      "api": {
+        "name": "Backend abierto",
+        "description": "Datos, usuarios, archivos y funciones"
+      }
+    },
+    "asks": [
+      "La dirección publicada de tu app web"
+    ],
+    "categories": [
+      "Datos"
+    ],
+    "links": {}
+  },
+  "categories": [
+    "Datos"
+  ],
+  "agentUrl": "https://weppa.ai/d/m4-backend-lovable-propio",
+  "agentPath": "generated/agent/m4-backend-lovable-propio.md",
+  "agentPrompt": "Despliega «Backend abierto para apps hechas con IA» con Weppa: https://weppa.ai/d/m4-backend-lovable-propio",
+  "requirements": [
+    "Aporta el repositorio de tu app para copiar sus migraciones y funciones.",
+    "Tu app debe cambiar el registro e ingreso al cliente de Better Auth; no migra usuarios de Supabase.",
+    "El registro queda abierto por defecto: cualquiera con la dirección puede crear una cuenta. Para cerrarlo, pon ALLOW_SIGNUP=false en el manifiesto y vuelve a desplegar. El correo no se verifica al registrarse.",
+    "Cada archivo pesa hasta 10 MB; no hay tope por usuario, así que una cuenta puede llenar el disco."
+  ],
+  "origin": "project-manifest",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "verificationLabel": "Sin certificación",
+  "kind": "app",
+  "outcome": "Backend abierto con datos, usuarios, archivos y funciones para tu app de Lovable o Bolt",
+  "useWhen": "Quieres tus datos en tu cuenta de Weppa y aceptas cambiar el registro e ingreso de tu app",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "visuals": {
+    "nodes": {
+      "api": {
+        "family": "app",
+        "icon": null
+      }
+    }
+  },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "api",
+        "family": "app",
+        "name": "Backend abierto",
+        "recipe": "app-custom"
+      }
+    ],
+    "connections": []
+  },
+  "recommendedEngine": "lite",
+  "manifest": {
+    "name": "weppa.backend-lovable-abierto",
+    "version": "1.0.6",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.5.0",
+    "path": "projects/m4-backend-lovable-propio/project.yaml",
+    "sha256": "e384a8eb43ff06d68aa483859c8cb50b17d4584dfb3657730273a27253d40f6b",
+    "piecesSha256": "2fe599bbe1c4428a7d2eb2084cd376d3d6ccd9771a74141caa0d4396c4b7be22",
+    "files": [
+      {
+        "path": "m4.files/codigo/.dockerignore",
+        "bytes": 61,
+        "sha256": "af949157fbd92b6aaeef95bbfd97035650e75e61c073e539250dc1fc01f3e13c"
+      },
+      {
+        "path": "m4.files/codigo/Dockerfile",
+        "bytes": 1346,
+        "sha256": "88dd37e923d06ffa4e73a08e7df131fa38113ee642e0bb5973a8484f374edaf4"
+      },
+      {
+        "path": "m4.files/codigo/base.sql",
+        "bytes": 2260,
+        "sha256": "3ca4335d6a41b8de914d8ff63c44644bfdfe68b63761b58881b69fbbd8c44a2d"
+      },
+      {
+        "path": "m4.files/codigo/claims.ts",
+        "bytes": 360,
+        "sha256": "74419eb61c2c88feaeccfed5c487d9e1f70e7521d2e0266b2ee60fa9794af2d6"
+      },
+      {
+        "path": "m4.files/codigo/deno.json",
+        "bytes": 371,
+        "sha256": "61c7ab21574c64089af46da412d0c894007ce17d1dff32c815ffba33d90ab646"
+      },
+      {
+        "path": "m4.files/codigo/deno.lock",
+        "bytes": 8688,
+        "sha256": "b36c4e8864872f4988563b193dd2b998b9e5cf47a5ced39d07c65ee80f43586f"
+      },
+      {
+        "path": "m4.files/codigo/functions/hola/index.ts",
+        "bytes": 273,
+        "sha256": "1fe3cdbe83a7f8f391a10d81a6503676f4d795e5be3f808e7a0a9618b38b6a65"
+      },
+      {
+        "path": "m4.files/codigo/functions.ts",
+        "bytes": 1081,
+        "sha256": "09c04848bdfba491056d8a63938745b6ef2a10868916d7393cae53eef986c8ba"
+      },
+      {
+        "path": "m4.files/codigo/migrations/001_ejemplo.sql",
+        "bytes": 2123,
+        "sha256": "7ad6d65a20fcd3291a7028d86750e1fc8c24cd02b87ad10e3fac6ab17391da56"
+      },
+      {
+        "path": "m4.files/codigo/migrations/LEEME.md",
+        "bytes": 245,
+        "sha256": "f99d81c6e6ea40e8531b5492f2bd25aece4efb2c7b2f4f96f8caf9c9f153a3b6"
+      },
+      {
+        "path": "m4.files/codigo/rls.sql",
+        "bytes": 983,
+        "sha256": "b5c28ebdce62989cac3bba72995d4cffa30fbb69b9752c325bd8dac0f1eda01b"
+      },
+      {
+        "path": "m4.files/codigo/server.ts",
+        "bytes": 13456,
+        "sha256": "b428b492f6f8ccf8a0991b72fdb94cedc0b7f299cad8527fefe607d9114f5b23"
+      },
+      {
+        "path": "m4.files/codigo/start.sh",
+        "bytes": 766,
+        "sha256": "70ed334e0677320d856a661a4fd9680193b00d63db4744ec6e47b51eabd98287"
+      },
+      {
+        "path": "m4.files/codigo/std-serve.ts",
+        "bytes": 189,
+        "sha256": "445ebf6968d0e6b467265c1aa1e565f73e22fbd11101b2200be87821cf8a86d1"
+      },
+      {
+        "path": "m4.files/codigo/sync.sql",
+        "bytes": 739,
+        "sha256": "6438e407af606d7122a75017b0baad3dd143912928ae6c9f68c935f92116fbf8"
+      },
+      {
+        "path": "m4.files/codigo/web/index.html",
+        "bytes": 333,
+        "sha256": "68be693fc11d0b54ce2bc3a1ed4ddee1f74c7eab0572187c696b9636f3697bce"
+      },
+      {
+        "path": "m4.files/codigo/web/package-lock.json",
+        "bytes": 64677,
+        "sha256": "1f0bbc516a95cea1fe92a4e6fdcab8ea20846e615b52a1ba53292443d22435bf"
+      },
+      {
+        "path": "m4.files/codigo/web/package.json",
+        "bytes": 314,
+        "sha256": "9c494ecb9bd1c36f7f07c09d22ba405c24b395dea4ad3f5e200d8966a5e2051e"
+      },
+      {
+        "path": "m4.files/codigo/web/src/App.jsx",
+        "bytes": 6257,
+        "sha256": "7a10e142144855ccff9904fe4f36c9ebb522b7fb511fc0728aa7dae0abacb2e7"
+      },
+      {
+        "path": "m4.files/codigo/web/src/main.jsx",
+        "bytes": 159,
+        "sha256": "61f05f5c0cb08c842c7f1889c5c78825bca28cf22ae062e473ea9d72c8c013c9"
+      },
+      {
+        "path": "m4.files/codigo/web/src/style.css",
+        "bytes": 502,
+        "sha256": "48cea226d1afba9fec163328969516cb45371e33ffd6afe4fa97f30547da3873"
+      },
+      {
+        "path": "m4.files/codigo/web/vite.config.js",
+        "bytes": 159,
+        "sha256": "99fbb8ce7e92c85f103f41fad1ab7a8a8f0fd70393e47a162064c7d4adf002da"
+      },
+      {
+        "path": "project.yaml",
+        "bytes": 3841,
+        "sha256": "084d5fb643cbfa46954b4327e6e3d3e1eea6d104aa088a0d6fe281869970d33a"
+      }
+    ]
+  },
+  "inputs": {
+    "web": {
+      "type": "url",
+      "label": "Dirección publicada de tu app web"
+    }
+  },
+  "secretNames": [
+    "db_password",
+    "auth_secret"
+  ],
+  "apps": [
+    {
+      "id": "api",
+      "recipe": "app-custom"
+    }
+  ],
+  "automations": [],
+  "externals": {},
+  "links": [
+    {
+      "id": "api-reads-input-web",
+      "from": "api",
+      "to": "web",
+      "type": "reads_input"
+    },
+    {
+      "id": "api-uses-secret-db",
+      "from": "api",
+      "to": "db_password",
+      "type": "uses_secret",
+      "as": "DATABASE_PASSWORD"
+    },
+    {
+      "id": "api-uses-secret-auth",
+      "from": "api",
+      "to": "auth_secret",
+      "type": "uses_secret",
+      "as": "BETTER_AUTH_SECRET"
+    }
+  ],
+  "steps": [
+    {
+      "id": "entregar-repo",
+      "who": "owner",
+      "action": "manual",
+      "text": "Compartir el repositorio de la app para copiar supabase/migrations y supabase/functions",
+      "target": "api"
+    },
+    {
+      "id": "actualizar-lock",
+      "who": "agent",
+      "action": "deploy-code",
+      "text": "Desplegar el código",
+      "target": "api",
+      "dependsOn": [
+        "entregar-repo"
+      ]
+    },
+    {
+      "id": "desplegar",
+      "who": "agent",
+      "action": "deploy-code",
+      "text": "Desplegar el código",
+      "target": "api",
+      "dependsOn": [
+        "actualizar-lock"
+      ]
+    },
+    {
+      "id": "adaptar-web",
+      "who": "owner",
+      "action": "manual",
+      "text": "Con tu agente: apuntar supabase-js a la nueva dirección y cambiar supabase.auth por el cliente de Better Auth",
+      "target": "api",
+      "dependsOn": [
+        "desplegar"
+      ]
+    },
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "text": "Registrar dos usuarios y comprobar que cada uno ve solo sus datos y sus archivos; sin sesión, las funciones responden 401. El registro está abierto (ALLOW_SIGNUP=true): cualquiera con la URL puede crear cuenta. Si nadie más debe registrarse, poner ALLOW_SIGNUP en false",
+      "target": "api",
+      "dependsOn": [
+        "adaptar-web"
+      ]
+    },
+    {
+      "id": "entrega",
+      "who": "owner",
+      "action": "manual",
+      "text": "Entrega: el manifiesto cuida servidor, base y claves. Tus tablas, políticas, usuarios y archivos son tuyos. No migra usuarios de Supabase: se registran de nuevo",
+      "target": "api",
+      "dependsOn": [
+        "probar"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "salud",
+      "kind": "ready",
+      "target": "api",
+      "expect": "La ruta de salud responde y llega a la base"
+    },
+    {
+      "id": "aislamiento",
+      "kind": "e2e",
+      "target": "api",
+      "expect": "Un usuario guarda un dato y un archivo; otro usuario no puede leerlos ni cambiarlos; sin sesión, las funciones y las subidas responden 401",
+      "covers": [
+        "api:code",
+        "desplegar",
+        "api-uses-secret-db",
+        "probar"
+      ]
+    }
+  ]
+}

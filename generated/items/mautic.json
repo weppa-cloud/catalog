@@ -46,10 +46,10 @@
     "name": "weppa.solo-mautic",
     "version": "1.0.0",
     "apiVersion": "weppa.co/v1alpha2",
-    "formatVersion": "4.4.0",
+    "formatVersion": "4.5.0",
     "path": "generated/manifests/mautic/project.yaml",
     "sha256": "54e9a4d7311269e2656b8579aa1758c8ecb9f13beb51e0c491214e9d9d373ca4",
-    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
+    "piecesSha256": "2fe599bbe1c4428a7d2eb2084cd376d3d6ccd9771a74141caa0d4396c4b7be22",
     "files": [
       {
         "path": "project.yaml",

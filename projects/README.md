@@ -1,4 +1,4 @@
-# Guía del manifiesto de proyecto (v4.4)
+# Guía del manifiesto de proyecto (v4.5)
 
 ## 1. Para qué sirve
 
@@ -126,6 +126,26 @@ Cada app usa `recipe` (un `id` del catálogo con `tipo: receta`) o `template` (c
 En un flujo de n8n, las credenciales van solo por `id` y `name`, sin `data`.
 
 **Código propio** (`app-custom*`): `image` con digest, `code: {dir: "codigo/", start: "…"}` y `env` sin claves.
+
+**Front de un sitio** (`app-weppa-site`, opcional, v4.5): el bloque `front` describe cómo se construye y qué llama el front, sin nombrar proveedor. Cada sitio del proyecto puede llevar el suyo; juntos son el nodo Front. Describe: ningún programa monta el proyecto desde él.
+
+```yaml
+    sitio:
+      recipe: app-weppa-site
+      front:
+        build: npm run build          # opcional; sin ella, output ya viene construida
+        output: dist                  # carpeta que se publica: relativa, dentro del proyecto
+        variables:                    # solo nombres públicos; valor o marcador
+          VITE_API_URL: "{{app.api.url}}"
+          VITE_SUPABASE_ANON_KEY: pk-publica
+        routes:                       # caminos del mismo dominio que van a otra app
+          /api: api
+```
+
+- `output`: sin `..` ni `/` inicial. Si existe, no puede salir del proyecto (R43); si no existe, `build` la genera; sin `build` debe existir.
+- `variables`: se rechaza (R44) un nombre con `SECRET`, `TOKEN`, `PASSWORD`, `PASSWD`, `PRIVATE` o `CREDENTIAL` entre sus partes separadas por `_`, o que termine en `KEY`; excepto `…KEY` con `PUBLIC`, `PUBLISHABLE` o `ANON` (p. ej. `VITE_SUPABASE_ANON_KEY`). El valor no puede parecer una clave (un JWT `eyJ…` de Supabase tampoco pasa; usa la clave publicable `sb_publishable_…`) ni llevar `{{secret.…}}` ni `{{app.<id>.connectionEnv}}`.
+- En una variable solo vale `{{app.<id>.url}}` (R46), y exige un link `calls` del sitio a esa app (R46). `routes` apunta a apps del proyecto (R46) y no reemplaza al link `routes` del dominio, que sigue siendo el único que lo une al sitio.
+- El bloque solo va en una app `app-weppa-site` (R42) y no nombra Workers, Pages, D1, KV, R2 ni un proveedor (R45).
 
 **Agentes** (`app-hermes`, `app-openclaw`, `app-custom-agent`):
 

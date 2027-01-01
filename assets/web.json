@@ -486,5 +486,57 @@
     "categories": [
       "Atención y chat"
     ]
+  },
+  "m3-lovable-supabase-partner": {
+    "profiles": [
+      "creador",
+      "tecnico"
+    ],
+    "goals": [
+      "app"
+    ],
+    "order": 8,
+    "nodes": {
+      "web": {
+        "name": "Tu app web",
+        "description": "La página, en Weppa"
+      }
+    },
+    "externals": {
+      "supabase": "Tu Supabase"
+    },
+    "asks": [
+      "La dirección de tu proyecto de Supabase",
+      "Su clave publicable"
+    ],
+    "categories": [
+      "Datos"
+    ],
+    "links": {
+      "web-egress-supabase": "Tu app usa el Supabase de tu cuenta para usuarios y datos"
+    }
+  },
+  "m4-backend-lovable-propio": {
+    "profiles": [
+      "creador",
+      "tecnico"
+    ],
+    "goals": [
+      "app"
+    ],
+    "order": 9,
+    "nodes": {
+      "api": {
+        "name": "Backend abierto",
+        "description": "Datos, usuarios, archivos y funciones"
+      }
+    },
+    "asks": [
+      "La dirección publicada de tu app web"
+    ],
+    "categories": [
+      "Datos"
+    ],
+    "links": {}
   }
 }

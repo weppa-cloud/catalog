@@ -1,6 +1,6 @@
 # Desplegar Tu app web, solo para quien invites con Weppa
 
-Manifiesto `weppa.web-postgres-login` · versión `1.0.8` · formato `weppa.co/v1alpha2`.
+Manifiesto `weppa.web-postgres-login` · versión `1.0.9` · formato `weppa.co/v1alpha2`.
 
 Sin certificación vinculada a este paquete. **Con un error conocido.** El dueño no puede completar el registro con el token de arranque.
 
@@ -28,4 +28,4 @@ Sin certificación vinculada a este paquete. **Con un error conocido.** El dueñ
 - [codigo/next.config.mjs](../../projects/m1-next-postgres-auth/codigo/next.config.mjs) · SHA-256 `22419a1ded75ca0dcbbcd050b23d0c93b3c9dd782c159e58bacee75102ec7356`
 - [codigo/package-lock.json](../../projects/m1-next-postgres-auth/codigo/package-lock.json) · SHA-256 `074cf54b595222d7b361812d8ec0c58991fc5e15fb564c91b789448d77db94ee`
 - [codigo/package.json](../../projects/m1-next-postgres-auth/codigo/package.json) · SHA-256 `f4a008f62a9c359fa747ab7451ebfcc75ba3b01fa0f0df59e6642d061e8cee22`
-- [project.yaml](../../projects/m1-next-postgres-auth/project.yaml) · SHA-256 `56cf4f1bd5501447760f6d7f7abf29e4b0467e574e4ff7cf2ac60d1c5492561f`
+- [project.yaml](../../projects/m1-next-postgres-auth/project.yaml) · SHA-256 `29d068a3e50deb2dde2467253a363af5825adf159067775dc3db14ddd560c4df`

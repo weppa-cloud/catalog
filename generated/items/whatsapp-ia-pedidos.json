@@ -244,10 +244,10 @@
     "name": "weppa.whatsapp-ia-pedidos",
     "version": "1.0.2",
     "apiVersion": "weppa.co/v1alpha2",
-    "formatVersion": "4.4.0",
+    "formatVersion": "4.5.0",
     "path": "projects/whatsapp-ia-pedidos/project.yaml",
     "sha256": "78ff88aaa03bd9a7e7a1e9917589398cac36a8ee272f38a9657fe163e4d30f84",
-    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
+    "piecesSha256": "2fe599bbe1c4428a7d2eb2084cd376d3d6ccd9771a74141caa0d4396c4b7be22",
     "files": [
       {
         "path": "project.yaml",

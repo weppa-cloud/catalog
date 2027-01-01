@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
-// @ts-nocheck — port del validador del paquete 4.4 (#8773): misma lógica de reglas R1–R40, sin tipos; R41 es nueva.
+// @ts-nocheck — port del validador del paquete 4.4 (#8773): misma lógica de reglas R1–R40, sin tipos; R41 y R42–R46 (bloque front) son nuevas.
 // Uso: node scripts/validate-projects.ts [projects/<id>[/project.yaml]]   Salida: 0 todo OK, 1 algún manifiesto falla, 2 uso inválido.
-// Manifiesto v4.4. Cada error empieza con su regla [Rn] y termina con «Cómo corregir» (especificacion.md §8). Lee schema.json, pieces.json y verbs.json de projects/.
+// Manifiesto v4.5 (bloque front). Cada error empieza con su regla [Rn] y termina con «Cómo corregir» (especificacion.md §8). Lee schema.json, pieces.json y verbs.json de projects/.
 import { readFileSync, readdirSync, existsSync, statSync, lstatSync, realpathSync, mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
@@ -14,7 +14,7 @@ const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const PROJECTS = join(REPO, "projects");
 const ID_RE = /^[a-z0-9][a-z0-9-]{0,39}$/;
 export { yaml };
-export const VERSION = "4.4.0";
+export const VERSION = "4.5.0";
 const SCHEMA = JSON.parse(readFileSync(join(PROJECTS, "schema.json"), "utf8"));
 const CATALOGO = JSON.parse(readFileSync(join(PROJECTS, "pieces.json"), "utf8"));
 const VERBOS = JSON.parse(readFileSync(join(PROJECTS, "verbs.json"), "utf8"));
@@ -254,6 +254,45 @@ function grafo(m, carpeta, err, aviso) {
         : tipo === "secret" ? ref in secrets && de.some((l) => l.auth === ref || l.to === ref)
         : tipo === "input" ? ref in inputs && de.some((l) => l.type === "reads_input" && l.to === ref) : false;
       if (!ok) err(`[R22] ${donde}: marcador ${marca} sin link declarado desde «${dueno}»`);
+  }
+
+  // Bloque front: describe cómo se construye y qué llama el front de un sitio; no lo monta nadie desde aquí.
+  const NOMBRE_SECRETO = /^(SECRET|TOKEN|PASSWORD|PASSWD|PRIVATE|CREDENTIAL)$/;
+  const PUBLICA = /^(PUBLIC|PUBLISHABLE|ANON)$/;
+  const PROVEEDOR = /(?<![A-Za-z0-9])(workers?|pages|d1|kv|r2|cloudflare|wrangler|vercel|netlify)(?![A-Za-z0-9])/i; // `_` y `-` separan: D1_DB cuenta
+  const proveedor = (donde, t) => { if (PROVEEDOR.test(t)) err(`[R45] ${donde}: «${t}» nombra un proveedor o un servicio de proveedor`); };
+  for (const [id, a] of Object.entries(apps)) {
+    const f = a.front;
+    if (!f) continue;
+    const en = `apps.${id}.front`;
+    if (a.recipe !== "app-weppa-site") err(`[R42] ${en}: el bloque front solo va en una app app-weppa-site`);
+    for (const k of Object.keys(f)) proveedor(`${en}.${k}`, k);
+    if (f.build) proveedor(`${en}.build`, f.build);
+    if (f.output !== undefined) {
+      const o = f.output, p = resolve(carpeta, o);
+      if (typeof o !== "string" || !o || o.startsWith("/") || o.split("/").includes("..")) err(`[R43] ${en}.output: «${o}» debe ser una carpeta relativa que no salga del proyecto`);
+      else {
+        proveedor(`${en}.output`, o);
+        if (existsSync(p)) { if (!dentro(p, carpeta)) err(`[R43] ${en}.output: «${o}» apunta fuera de la carpeta del manifiesto`); }
+        else if (!f.build) err(`[R43] ${en}.output: «${o}» no existe y no hay build que la genere`);
+      }
+    } else if (f.build) err(`[R43] ${en}: build sin output; di qué carpeta se publica`);
+    for (const [n, v] of Object.entries(f.variables ?? {})) {
+      const t = n.split("_"), ultimo = t[t.length - 1];
+      const nombre = t.some((x) => NOMBRE_SECRETO.test(x)) || (ultimo.endsWith("KEY") && !t.some((x) => PUBLICA.test(x)));
+      if (nombre) err(`[R44] ${en}.variables.${n}: el nombre parece de una clave; las variables del front quedan a la vista de cualquiera`);
+      if (SECRETOS.test(v)) err(`[R44] ${en}.variables.${n}: el valor parece una clave`);
+      if (/\{\{\s*secret\./.test(v) || /\{\{\s*app\.[^.}]+\.connectionEnv\s*\}\}/.test(v)) err(`[R44] ${en}.variables.${n}: un marcador de clave o de conexión no va en el front`);
+      proveedor(`${en}.variables.${n}`, n);
+      proveedor(`${en}.variables.${n}`, v.replace(/\{\{[^{}]*\}\}/g, ""));
+      desconocidos(v, `${en}.variables.${n}`);
+      for (const [marca, ref, attr] of v.matchAll(/\{\{\s*app\.([^.}\s]+)\.([^{}]*?)\s*\}\}/g).map((x) => [x[0], x[1], x[2]])) {
+        if (attr !== "url") err(`[R46] ${en}.variables.${n}: ${marca} solo puede ser {{app.<id>.url}}; host, namespace y conexión no van a la vista`);
+        if (!Object.hasOwn(apps, ref)) err(`[R46] ${en}.variables.${n}: ${marca} nombra una app que no está en el proyecto`);
+        else if (ref !== id && !links.some((l) => l.type === "calls" && l.from === id && l.to === ref)) err(`[R46] ${en}.variables.${n}: ${marca} exige un link calls de «${id}» a «${ref}»`);
+      }
+    }
+    for (const [camino, destino] of Object.entries(f.routes ?? {})) if (!Object.hasOwn(apps, destino)) err(`[R46] ${en}.routes.${camino}: la app «${destino}» no está en el proyecto`);
   }
 
   // Claves de conexión: solo con el marcador connectionEnv
@@ -540,6 +579,11 @@ export const ARREGLO = {
   R38: "corrige automations.json o el .mjs según el código de error (recetas/app-automations/guia.md) y vuelve a validar. En egress va el host sin esquema: {{app.<id>.host}}.",
   R39: "cambia target o usa el verbo que corresponde a ese destino (guía §6).",
   R41: "usa solo marcadores {{app.<id>.<url|host|namespace|connectionEnv>}}, {{input.<id>}} o {{secret.<id>}}; una URL o clave externa va como input o secret declarado.",
+  R42: "quita el bloque front de esa app, o ponlo en una app con recipe: app-weppa-site.",
+  R43: "output es una carpeta relativa dentro del proyecto (sin «..» ni «/» inicial); si la genera build, declara build; si no, la carpeta debe existir.",
+  R44: "en front.variables van solo nombres públicos (VITE_API_URL, VITE_SUPABASE_ANON_KEY) y valores sin claves; una clave va como secret de la app, no en el front.",
+  R45: "describe la construcción, la carpeta y las rutas sin nombrar Workers, Pages, D1, KV, R2 ni un proveedor: eso lo decide quien monta el proyecto.",
+  R46: "declara un link calls del sitio a la app que nombra la variable, y que cada ruta de front.routes apunte a una app del proyecto.",
   R40: "agrega un paso confirm del dueño con target igual al id de ese link, o baja permission a view.",
 };
 

@@ -526,6 +526,46 @@
          "type": "string",
          "maxLength": 160
         }
+       },
+       "front": {
+        "description": "Solo apps recipe app-weppa-site. Describe cómo se construye y qué llama el front, sin nombrar proveedor.",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "build": {
+          "description": "Orden de construcción. Sin ella, output ya viene construida.",
+          "type": "string",
+          "maxLength": 160
+         },
+         "output": {
+          "description": "Carpeta que se publica: relativa al proyecto, sin salir de él.",
+          "type": "string",
+          "maxLength": 160
+         },
+         "variables": {
+          "description": "Solo nombres públicos; el valor o un marcador {{app.<id>.url}}.",
+          "type": "object",
+          "propertyNames": {
+           "type": "string",
+           "pattern": "^[A-Z_][A-Z0-9_]*$"
+          },
+          "additionalProperties": {
+           "type": "string",
+           "maxLength": 160
+          }
+         },
+         "routes": {
+          "description": "Caminos del mismo dominio que van a otra app del proyecto: camino -> id de app.",
+          "type": "object",
+          "propertyNames": {
+           "type": "string",
+           "pattern": "^/[A-Za-z0-9/_-]*$"
+          },
+          "additionalProperties": {
+           "$ref": "#/$defs/id"
+          }
+         }
+        }
        }
       },
       "oneOf": [

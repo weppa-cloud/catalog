@@ -1,0 +1,292 @@
+{
+  "id": "m3-lovable-supabase-partner",
+  "title": "Tu app web con tu propio Supabase",
+  "web": {
+    "profiles": [
+      "creador",
+      "tecnico"
+    ],
+    "goals": [
+      "app"
+    ],
+    "order": 8,
+    "nodes": {
+      "web": {
+        "name": "Tu app web",
+        "description": "La página, en Weppa"
+      }
+    },
+    "externals": {
+      "supabase": "Tu Supabase"
+    },
+    "asks": [
+      "La dirección de tu proyecto de Supabase",
+      "Su clave publicable"
+    ],
+    "categories": [
+      "Datos"
+    ],
+    "links": {
+      "web-egress-supabase": "Tu app usa el Supabase de tu cuenta para usuarios y datos"
+    }
+  },
+  "categories": [
+    "Datos"
+  ],
+  "agentUrl": "https://weppa.ai/d/m3-lovable-supabase-partner",
+  "agentPath": "generated/agent/m3-lovable-supabase-partner.md",
+  "agentPrompt": "Despliega «Tu app web con tu propio Supabase» con Weppa: https://weppa.ai/d/m3-lovable-supabase-partner",
+  "requirements": [
+    "Necesitas un proyecto de Supabase en tu cuenta y su clave publicable (nunca la secreta).",
+    "Supabase queda a tu cargo: plan, copias y claves. Weppa opera solo la web."
+  ],
+  "origin": "project-manifest",
+  "manifestValidation": "passed",
+  "verification": "not-established",
+  "verificationLabel": "Sin certificación",
+  "kind": "app",
+  "outcome": "Tu app web en Weppa con usuarios y datos en tu cuenta de Supabase",
+  "useWhen": "Empiezas una app hecha con IA y quieres que Supabase sea tuyo",
+  "minimumManifestLevel": "v0",
+  "certification": null,
+  "visuals": {
+    "nodes": {
+      "web": {
+        "family": "app",
+        "icon": null
+      }
+    }
+  },
+  "graph": {
+    "schemaVersion": "0.1-draft",
+    "pieces": [
+      {
+        "id": "web",
+        "family": "app",
+        "name": "Tu app web",
+        "recipe": "app-custom"
+      },
+      {
+        "id": "supabase",
+        "family": "externo",
+        "name": "Tu Supabase",
+        "host": "supabase.co"
+      }
+    ],
+    "connections": [
+      {
+        "id": "web-egress-supabase",
+        "from": "web",
+        "to": "supabase",
+        "type": "egress",
+        "purpose": "Tu app usa el Supabase de tu cuenta para usuarios y datos"
+      }
+    ]
+  },
+  "recommendedEngine": "lite",
+  "manifest": {
+    "name": "weppa.web-con-supabase",
+    "version": "1.0.0",
+    "apiVersion": "weppa.co/v1alpha2",
+    "formatVersion": "4.5.0",
+    "path": "projects/m3-lovable-supabase-partner/project.yaml",
+    "sha256": "3e68c131f85714864e6714c859262d923cf54fcfcc4cd4504c2ff9965c19bcaa",
+    "piecesSha256": "2fe599bbe1c4428a7d2eb2084cd376d3d6ccd9771a74141caa0d4396c4b7be22",
+    "files": [
+      {
+        "path": "codigo/index.html",
+        "bytes": 435,
+        "sha256": "e84f9cede1e5aaec923e48ccdfe3aab882946087bcb4816397dcc978ffb6f48a"
+      },
+      {
+        "path": "codigo/package-lock.json",
+        "bytes": 29676,
+        "sha256": "db0a2e8956bd80746b6fa8b89f949bb3397ee72f544deba583cf3449fa0814c3"
+      },
+      {
+        "path": "codigo/package.json",
+        "bytes": 204,
+        "sha256": "20aac5998b6fbfa23ec1b4ca6c1cdf2c3a663c090c2b9c4593e1131455c41c75"
+      },
+      {
+        "path": "codigo/serve.mjs",
+        "bytes": 1167,
+        "sha256": "015e4700a778eba559fe62067d75fdc1a180bd3f5b0270b6a687ce99550149ff"
+      },
+      {
+        "path": "codigo/src/main.js",
+        "bytes": 1115,
+        "sha256": "22996a4254cd2b0a5d9c45e11b72ee7e5253fdefb5997a5a8b20035f28ac21c2"
+      },
+      {
+        "path": "codigo/supabase/migrations/20261220000000_todos.sql",
+        "bytes": 542,
+        "sha256": "80b481b7dcc0ef869cf79119171a00d623f4abe1c7d0a81ea676967b4973066a"
+      },
+      {
+        "path": "codigo/vite.config.js",
+        "bytes": 430,
+        "sha256": "ab6079c51f1bd0317431c45a77c48c09e6daca9ca3fcb8cb5de3d01964e3b66c"
+      },
+      {
+        "path": "project.yaml",
+        "bytes": 3633,
+        "sha256": "3d45ea8434c08d5c654228c40bdaf3bfac635875c274b2acd126f528e7acfebc"
+      }
+    ]
+  },
+  "inputs": {
+    "supabase_url": {
+      "type": "url",
+      "label": "Dirección de tu proyecto de Supabase (Connect, Project URL)"
+    },
+    "supabase_publishable": {
+      "type": "text",
+      "label": "Clave publicable de tu proyecto (empieza por sb_publishable). No pegues la secreta"
+    }
+  },
+  "secretNames": [],
+  "apps": [
+    {
+      "id": "web",
+      "recipe": "app-custom"
+    }
+  ],
+  "automations": [],
+  "externals": {
+    "supabase": {
+      "host": "supabase.co"
+    }
+  },
+  "links": [
+    {
+      "id": "web-reads-url",
+      "from": "web",
+      "to": "supabase_url",
+      "type": "reads_input"
+    },
+    {
+      "id": "web-reads-publishable",
+      "from": "web",
+      "to": "supabase_publishable",
+      "type": "reads_input"
+    },
+    {
+      "id": "web-egress-supabase",
+      "from": "web",
+      "to": "supabase",
+      "type": "egress"
+    }
+  ],
+  "steps": [
+    {
+      "id": "cuenta",
+      "who": "owner",
+      "action": "manual",
+      "text": "Crear en Supabase, con tu cuenta, un proyecto nuevo (o elegir uno). Guarda la contraseña de la base: no se la pases al agente",
+      "target": "web"
+    },
+    {
+      "id": "repo",
+      "who": "owner",
+      "action": "manual",
+      "text": "Crear en tu GitHub un repositorio con la carpeta supabase/ de este proyecto",
+      "target": "web",
+      "dependsOn": [
+        "cuenta"
+      ]
+    },
+    {
+      "id": "correo",
+      "who": "owner",
+      "action": "manual",
+      "text": "En Supabase, Authentication: poner tu servidor de correo (SMTP) o desactivar Confirm email. Sin eso, solo tu equipo puede registrarse",
+      "target": "web-egress-supabase",
+      "dependsOn": [
+        "cuenta"
+      ]
+    },
+    {
+      "id": "migraciones",
+      "who": "owner",
+      "action": "manual",
+      "text": "En Supabase, conectar tu repositorio de GitHub y activar Deploy to production: aplica supabase/migrations y las funciones",
+      "target": "web-egress-supabase",
+      "dependsOn": [
+        "repo"
+      ]
+    },
+    {
+      "id": "desplegar",
+      "who": "agent",
+      "action": "deploy-code",
+      "text": "Desplegar el código",
+      "target": "web",
+      "dependsOn": [
+        "migraciones",
+        "correo"
+      ]
+    },
+    {
+      "id": "volver",
+      "who": "owner",
+      "action": "manual",
+      "text": "En Supabase, Authentication, URL Configuration: poner la dirección de tu app como Site URL",
+      "target": "web-egress-supabase",
+      "dependsOn": [
+        "desplegar"
+      ]
+    },
+    {
+      "id": "probar",
+      "who": "owner",
+      "action": "test",
+      "text": "Registrarte, salir, entrar, guardar una tarea y recargar. Con otro usuario no debe verse",
+      "target": "web",
+      "dependsOn": [
+        "volver"
+      ]
+    },
+    {
+      "id": "entrega",
+      "who": "owner",
+      "action": "manual",
+      "text": "Queda a tu cargo el proyecto de Supabase: plan, pausa del plan gratis, copias y claves. Weppa opera solo la web",
+      "target": "web",
+      "dependsOn": [
+        "probar"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "web-lista",
+      "kind": "ready",
+      "target": "web",
+      "expect": "La página responde 200"
+    },
+    {
+      "id": "supabase-vivo",
+      "kind": "ready",
+      "target": "web-egress-supabase",
+      "expect": "Con la clave publicable, auth health responde 200"
+    },
+    {
+      "id": "tabla-aplicada",
+      "kind": "ready",
+      "target": "web-egress-supabase",
+      "expect": "Con la clave publicable, la tabla todos responde 200 y no 404"
+    },
+    {
+      "id": "guardar",
+      "kind": "e2e",
+      "target": "web",
+      "expect": "Un usuario nuevo guarda una tarea y la ve al recargar",
+      "covers": [
+        "web:code",
+        "migraciones",
+        "probar"
+      ]
+    }
+  ]
+}

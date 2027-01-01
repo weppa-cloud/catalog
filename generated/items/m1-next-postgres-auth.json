@@ -99,12 +99,12 @@
   "recommendedEngine": "lite",
   "manifest": {
     "name": "weppa.web-postgres-login",
-    "version": "1.0.8",
+    "version": "1.0.9",
     "apiVersion": "weppa.co/v1alpha2",
-    "formatVersion": "4.4.0",
+    "formatVersion": "4.5.0",
     "path": "projects/m1-next-postgres-auth/project.yaml",
-    "sha256": "a1d74d3c0ac4565f6a38bdb45cf4955ceed29b757250e20a288e9fc92e1ecfc4",
-    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
+    "sha256": "eeeb9cd31cc866d1bfbf4fd271b16693b4d853f45037b62e040c49bf85ac79d8",
+    "piecesSha256": "2fe599bbe1c4428a7d2eb2084cd376d3d6ccd9771a74141caa0d4396c4b7be22",
     "files": [
       {
         "path": "codigo/.dockerignore",
@@ -193,8 +193,8 @@
       },
       {
         "path": "project.yaml",
-        "bytes": 3423,
-        "sha256": "56cf4f1bd5501447760f6d7f7abf29e4b0467e574e4ff7cf2ac60d1c5492561f"
+        "bytes": 4133,
+        "sha256": "29d068a3e50deb2dde2467253a363af5825adf159067775dc3db14ddd560c4df"
       }
     ]
   },
@@ -206,6 +206,7 @@
   },
   "secretNames": [
     "db_password",
+    "bootstrap_token",
     "auth_secret"
   ],
   "apps": [
@@ -238,6 +239,13 @@
       "as": "DATABASE_PASSWORD"
     },
     {
+      "id": "usa-token-arranque",
+      "from": "web",
+      "to": "bootstrap_token",
+      "type": "uses_secret",
+      "as": "BOOTSTRAP_TOKEN"
+    },
+    {
       "id": "usa-clave-sesion",
       "from": "web",
       "to": "auth_secret",
@@ -260,13 +268,24 @@
       "target": "usa-clave-base"
     },
     {
+      "id": "pegar-token-arranque",
+      "who": "owner",
+      "action": "paste-secret",
+      "text": "Va en el MISMO formulario db-password del paso anterior, no en otro: es su campo BOOTSTRAP_TOKEN. El agente lo monta en la app web con secretKeyRef (name db-password, key BOOTSTRAP_TOKEN) y nunca lee su valor. Sin él, el dueño no puede registrarse",
+      "target": "usa-token-arranque",
+      "dependsOn": [
+        "pegar-clave-base"
+      ]
+    },
+    {
       "id": "desplegar",
       "who": "agent",
       "action": "deploy-code",
       "text": "Desplegar el código",
       "target": "web",
       "dependsOn": [
-        "pegar-clave-base"
+        "pegar-clave-base",
+        "pegar-token-arranque"
       ]
     },
     {

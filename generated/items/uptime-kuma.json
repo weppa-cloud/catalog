@@ -46,10 +46,10 @@
     "name": "weppa.solo-uptime-kuma",
     "version": "1.0.0",
     "apiVersion": "weppa.co/v1alpha2",
-    "formatVersion": "4.4.0",
+    "formatVersion": "4.5.0",
     "path": "generated/manifests/uptime-kuma/project.yaml",
     "sha256": "d822bff2ff2d6d128f097ed460c6d89fc5040a9bec3e2960e87c56834ebc2126",
-    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
+    "piecesSha256": "2fe599bbe1c4428a7d2eb2084cd376d3d6ccd9771a74141caa0d4396c4b7be22",
     "files": [
       {
         "path": "project.yaml",

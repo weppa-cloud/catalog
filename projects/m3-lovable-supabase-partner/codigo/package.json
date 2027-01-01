@@ -1,0 +1,7 @@
+{
+  "name": "m3-web",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "vite build", "start": "node serve.mjs" },
+  "dependencies": { "@supabase/supabase-js": "2.120.1", "vite": "8.4.4" }
+}

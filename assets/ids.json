@@ -295,5 +295,20 @@
       "app"
     ],
     "connections": []
+  },
+  "m3-lovable-supabase-partner": {
+    "pieces": [
+      "supabase",
+      "web"
+    ],
+    "connections": [
+      "web-egress-supabase"
+    ]
+  },
+  "m4-backend-lovable-propio": {
+    "pieces": [
+      "api"
+    ],
+    "connections": []
   }
 }

@@ -1,11 +1,11 @@
 # Catálogo de Weppa
 
-Los manifiestos describen Projects y Apps. Cada carpeta de `projects/` contiene un `project.yaml` y los archivos de su paquete. Ambos grupos usan el formato 4.4, `weppa.co/v1alpha2` y `kind: Project`.
+Los manifiestos describen Projects y Apps. Cada carpeta de `projects/` contiene un `project.yaml` y los archivos de su paquete. Ambos grupos usan el formato 4.5, `weppa.co/v1alpha2` y `kind: Project`.
 
 [Abre el visor de Weppa](https://visor.weppa.co/?utm_source=github-repo).
 
 <!-- catalog-count:start -->
-Manifiestos: 44 (6 proyectos y 38 apps). Apps candidatas: 5.
+Manifiestos: 46 (6 proyectos y 40 apps). Apps candidatas: 5.
 <!-- catalog-count:end -->
 
 ## Consulta

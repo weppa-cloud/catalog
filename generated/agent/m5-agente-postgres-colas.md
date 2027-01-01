@@ -1,6 +1,6 @@
 # Desplegar Una API que trabaja en segundo plano con Weppa
 
-Manifiesto `weppa.backend-agentes` · versión `1.1.2` · formato `weppa.co/v1alpha2`.
+Manifiesto `weppa.backend-agentes` · versión `1.1.3` · formato `weppa.co/v1alpha2`.
 
 Sin certificación vinculada a este paquete. **Con un error conocido.** El dueño no puede completar el registro con el token de arranque.
 
@@ -21,4 +21,4 @@ Sin certificación vinculada a este paquete. **Con un error conocido.** El dueñ
 - [codigo/server.mjs](../../projects/m5-agente-postgres-colas/codigo/server.mjs) · SHA-256 `4080bc37268c60b3d006fb9e660ead3e06dd3abd54a6e3e4a88a7e8e1a5127c3`
 - [codigo/start.mjs](../../projects/m5-agente-postgres-colas/codigo/start.mjs) · SHA-256 `fee42f66e255c0532140af7ca7db451982972c517416f71166cd040763c075b3`
 - [codigo/worker.mjs](../../projects/m5-agente-postgres-colas/codigo/worker.mjs) · SHA-256 `ea51963b183390a5530af33807bb8ff6b09f96c557b91de12ef5626a8ec89c17`
-- [project.yaml](../../projects/m5-agente-postgres-colas/project.yaml) · SHA-256 `6af5a30d9e4f512eb2dde97e7cf150267421eda5c6a8d42551cc182398c4b011`
+- [project.yaml](../../projects/m5-agente-postgres-colas/project.yaml) · SHA-256 `69962fcdd1119945194ca576d0f6f79362711542136f673e67e07a21d18377a5`

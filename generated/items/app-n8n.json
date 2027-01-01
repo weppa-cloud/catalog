@@ -46,10 +46,10 @@
     "name": "weppa.solo-n8n",
     "version": "1.0.0",
     "apiVersion": "weppa.co/v1alpha2",
-    "formatVersion": "4.4.0",
+    "formatVersion": "4.5.0",
     "path": "generated/manifests/app-n8n/project.yaml",
     "sha256": "305963dade76432705cc533fe29634c4117ef86bb141daa9acfbc4fd6f241cff",
-    "piecesSha256": "05c59622f5bf45eb2bab92a88197ea75fde905c48fbdc5172a898ff37b8c84d9",
+    "piecesSha256": "2fe599bbe1c4428a7d2eb2084cd376d3d6ccd9771a74141caa0d4396c4b7be22",
     "files": [
       {
         "path": "project.yaml",
