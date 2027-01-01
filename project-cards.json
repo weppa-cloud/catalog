@@ -39,8 +39,7 @@
   "whatsapp-ia-pedidos": {
     "title": "Toma pedidos por WhatsApp con IA",
     "requirements": [
-      "La conexión de WhatsApp usa Evolution API, una integración no oficial. WhatsApp puede bloquear el número.",
-      "Motor recomendado para Chatwoot: Pro, según el tamaño base de su receta."
+      "La conexión de WhatsApp usa Evolution API, una integración no oficial. WhatsApp puede bloquear el número."
     ]
   },
   "m3-lovable-supabase-partner": {

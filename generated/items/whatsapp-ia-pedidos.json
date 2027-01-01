@@ -98,8 +98,7 @@
   "agentPath": "generated/agent/whatsapp-ia-pedidos.md",
   "agentPrompt": "Despliega «Toma pedidos por WhatsApp con IA» con Weppa: https://weppa.ai/d/whatsapp-ia-pedidos",
   "requirements": [
-    "La conexión de WhatsApp usa Evolution API, una integración no oficial. WhatsApp puede bloquear el número.",
-    "Motor recomendado para Chatwoot: Pro, según el tamaño base de su receta."
+    "La conexión de WhatsApp usa Evolution API, una integración no oficial. WhatsApp puede bloquear el número."
   ],
   "origin": "project-manifest",
   "manifestValidation": "passed",
@@ -242,17 +241,17 @@
   "recommendedEngine": "pro",
   "manifest": {
     "name": "weppa.whatsapp-ia-pedidos",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.5.0",
     "path": "projects/whatsapp-ia-pedidos/project.yaml",
-    "sha256": "78ff88aaa03bd9a7e7a1e9917589398cac36a8ee272f38a9657fe163e4d30f84",
+    "sha256": "b84fa7b16793c5ab0a587ec88867c029e3d3724ef9da1f62c3525c086e628436",
     "piecesSha256": "2fe599bbe1c4428a7d2eb2084cd376d3d6ccd9771a74141caa0d4396c4b7be22",
     "files": [
       {
         "path": "project.yaml",
-        "bytes": 8559,
-        "sha256": "6b9c07a3e745ecf12feb047ad966794caf5078c6b25951933701760cb8102c54"
+        "bytes": 8530,
+        "sha256": "338753968bb74a4c3954dd59d3377b904180a8d1259e333e8161a5e312d04c97"
       },
       {
         "path": "whatsapp-tutorial.files/automatizaciones/asistente-whatsapp.mjs",
