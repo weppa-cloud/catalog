@@ -2,7 +2,7 @@ apiVersion: weppa.co/v1alpha2
 kind: Project
 metadata:
   name: weppa.whatsapp-ia-pedidos
-  version: 1.0.2
+  version: 1.0.3
   card:
     outcome: "Un asistente de WhatsApp que responde, manda fotos y cotiza desde Odoo, con pase a una persona"
     use_when: "El negocio vende por WhatsApp y quiere atender con IA sobre su catálogo de Odoo y una hoja de preguntas"
@@ -57,8 +57,6 @@ spec:
       digest: sha256:b2712c06caf333c7a7ade3bbbdd25f70c32abb74537ec75f786c24c99675deb3
     erp:
       recipe: app-odoo-20
-      size:
-        min: pro
       seeds:
         - kind: odoo.modules
           file: whatsapp-tutorial.files/semillas/modulos.txt
