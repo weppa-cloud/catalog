@@ -18,8 +18,8 @@ Sin certificación vinculada a este paquete.
 
 ## Archivos del paquete
 
-- [m4.files/codigo/.dockerignore](../../projects/m4-backend-lovable-propio/m4.files/codigo/.dockerignore) · SHA-256 `24c4db44e58f30b9258ad58177e5ae3d54caa9c71957473875b813087d60d864`
-- [m4.files/codigo/Dockerfile](../../projects/m4-backend-lovable-propio/m4.files/codigo/Dockerfile) · SHA-256 `eb938c57d12c305c2f255b0ed3cbb55bdb48271b133c542603315ea7593679df`
+- [m4.files/codigo/.dockerignore](../../projects/m4-backend-lovable-propio/m4.files/codigo/.dockerignore) · SHA-256 `af949157fbd92b6aaeef95bbfd97035650e75e61c073e539250dc1fc01f3e13c`
+- [m4.files/codigo/Dockerfile](../../projects/m4-backend-lovable-propio/m4.files/codigo/Dockerfile) · SHA-256 `88dd37e923d06ffa4e73a08e7df131fa38113ee642e0bb5973a8484f374edaf4`
 - [m4.files/codigo/base.sql](../../projects/m4-backend-lovable-propio/m4.files/codigo/base.sql) · SHA-256 `3ca4335d6a41b8de914d8ff63c44644bfdfe68b63761b58881b69fbbd8c44a2d`
 - [m4.files/codigo/claims.ts](../../projects/m4-backend-lovable-propio/m4.files/codigo/claims.ts) · SHA-256 `74419eb61c2c88feaeccfed5c487d9e1f70e7521d2e0266b2ee60fa9794af2d6`
 - [m4.files/codigo/deno.json](../../projects/m4-backend-lovable-propio/m4.files/codigo/deno.json) · SHA-256 `61c7ab21574c64089af46da412d0c894007ce17d1dff32c815ffba33d90ab646`
@@ -40,4 +40,4 @@ Sin certificación vinculada a este paquete.
 - [m4.files/codigo/web/src/main.jsx](../../projects/m4-backend-lovable-propio/m4.files/codigo/web/src/main.jsx) · SHA-256 `61f05f5c0cb08c842c7f1889c5c78825bca28cf22ae062e473ea9d72c8c013c9`
 - [m4.files/codigo/web/src/style.css](../../projects/m4-backend-lovable-propio/m4.files/codigo/web/src/style.css) · SHA-256 `48cea226d1afba9fec163328969516cb45371e33ffd6afe4fa97f30547da3873`
 - [m4.files/codigo/web/vite.config.js](../../projects/m4-backend-lovable-propio/m4.files/codigo/web/vite.config.js) · SHA-256 `99fbb8ce7e92c85f103f41fad1ab7a8a8f0fd70393e47a162064c7d4adf002da`
-- [project.yaml](../../projects/m4-backend-lovable-propio/project.yaml) · SHA-256 `0b889cd741b28150561992eed806739fbc3b5814d6fbeca7be6a466eceea3057`
+- [project.yaml](../../projects/m4-backend-lovable-propio/project.yaml) · SHA-256 `084d5fb643cbfa46954b4327e6e3d3e1eea6d104aa088a0d6fe281869970d33a`

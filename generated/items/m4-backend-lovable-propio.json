@@ -72,18 +72,18 @@
     "apiVersion": "weppa.co/v1alpha2",
     "formatVersion": "4.5.0",
     "path": "projects/m4-backend-lovable-propio/project.yaml",
-    "sha256": "9b4498a7f5d1ccf532d17cb571bd17c5feffe9d0de6e2bb778e3464460807c36",
+    "sha256": "e384a8eb43ff06d68aa483859c8cb50b17d4584dfb3657730273a27253d40f6b",
     "piecesSha256": "2fe599bbe1c4428a7d2eb2084cd376d3d6ccd9771a74141caa0d4396c4b7be22",
     "files": [
       {
         "path": "m4.files/codigo/.dockerignore",
-        "bytes": 52,
-        "sha256": "24c4db44e58f30b9258ad58177e5ae3d54caa9c71957473875b813087d60d864"
+        "bytes": 61,
+        "sha256": "af949157fbd92b6aaeef95bbfd97035650e75e61c073e539250dc1fc01f3e13c"
       },
       {
         "path": "m4.files/codigo/Dockerfile",
-        "bytes": 1337,
-        "sha256": "eb938c57d12c305c2f255b0ed3cbb55bdb48271b133c542603315ea7593679df"
+        "bytes": 1346,
+        "sha256": "88dd37e923d06ffa4e73a08e7df131fa38113ee642e0bb5973a8484f374edaf4"
       },
       {
         "path": "m4.files/codigo/base.sql",
@@ -187,8 +187,8 @@
       },
       {
         "path": "project.yaml",
-        "bytes": 3466,
-        "sha256": "0b889cd741b28150561992eed806739fbc3b5814d6fbeca7be6a466eceea3057"
+        "bytes": 3841,
+        "sha256": "084d5fb643cbfa46954b4327e6e3d3e1eea6d104aa088a0d6fe281869970d33a"
       }
     ]
   },
@@ -241,13 +241,23 @@
       "target": "api"
     },
     {
-      "id": "desplegar",
+      "id": "actualizar-lock",
       "who": "agent",
       "action": "deploy-code",
       "text": "Desplegar el código",
       "target": "api",
       "dependsOn": [
         "entregar-repo"
+      ]
+    },
+    {
+      "id": "desplegar",
+      "who": "agent",
+      "action": "deploy-code",
+      "text": "Desplegar el código",
+      "target": "api",
+      "dependsOn": [
+        "actualizar-lock"
       ]
     },
     {

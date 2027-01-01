@@ -1,5 +1,5 @@
 web/node_modules
 web/dist
-.env*
-.git
-supabase/.temp
+**/.env*
+**/.git
+**/supabase/.temp
